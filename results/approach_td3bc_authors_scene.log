@@ -1,0 +1,442 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/save_util.py:166: UserWarning: Could not deserialize object lr_schedule. Consider using `custom_objects` argument to replace this object.
+Exception: code() argument 13 must be str, not int
+  warnings.warn(
+/home/manjunath/projects/SurgicAI/RL/RL_algo/DemoHerReplayBuffer.py:38: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:252.)
+  observations[key] = th.tensor(observations[key], dtype=th.float32, device=self.device)
+scene profile: authors | client from /home/manjunath/src_authors_fork/scripts/surgical_robotics_challenge | SIM_POS_DIV=10 | needle topic=/ambf/env/Needle/State
+task=Approach algo=TD3_BC episodes=20 max_steps=300
+thresholds (translation, angle rad): [0.3, 0.17453292519943295] | step_size: [0.0005     0.0005     0.0005     0.03490658 0.03490658 0.03490658
+ 0.05      ]
+max episode length is 300
+step size is [0.0005     0.0005     0.0005     0.03490658 0.03490658 0.03490658
+ 0.05      ]
+Set random seed
+reward type is sparse
+Translation threshold: 0.3, angle threshold: 0.17453292519943295
+INFO! No AMBF object namespace found. Attemping rediscovery in 1 second. Attempt:  0 / 5
+INFO! Found Common Object Namespace as:  /ambf/env/
+WARNING FOUND  2 WITH MATCHING NAME:
+/ambf/env/Entry1
+/ambf/env/psm/ghostEntry1
+PLEASE SPECIFY FULL NAME TO GET THE OBJECT HANDLE
+WARNING FOUND  2 WITH MATCHING NAME:
+/ambf/env/Entry2
+/ambf/env/psm/ghostEntry2
+PLEASE SPECIFY FULL NAME TO GET THE OBJECT HANDLE
+WARNING FOUND  2 WITH MATCHING NAME:
+/ambf/env/Entry3
+/ambf/env/psm/ghostEntry3
+PLEASE SPECIFY FULL NAME TO GET THE OBJECT HANDLE
+WARNING FOUND  2 WITH MATCHING NAME:
+/ambf/env/Entry4
+/ambf/env/psm/ghostEntry4
+PLEASE SPECIFY FULL NAME TO GET THE OBJECT HANDLE
+WARNING FOUND  2 WITH MATCHING NAME:
+/ambf/env/Exit1
+/ambf/env/psm/ghostExit1
+PLEASE SPECIFY FULL NAME TO GET THE OBJECT HANDLE
+WARNING FOUND  2 WITH MATCHING NAME:
+/ambf/env/Exit2
+/ambf/env/psm/ghostExit2
+PLEASE SPECIFY FULL NAME TO GET THE OBJECT HANDLE
+WARNING FOUND  2 WITH MATCHING NAME:
+/ambf/env/Exit3
+/ambf/env/psm/ghostExit3
+PLEASE SPECIFY FULL NAME TO GET THE OBJECT HANDLE
+WARNING FOUND  2 WITH MATCHING NAME:
+/ambf/env/Exit4
+/ambf/env/psm/ghostExit4
+PLEASE SPECIFY FULL NAME TO GET THE OBJECT HANDLE
+psm1_target_ik NAMED OBJECT NOT FOUND
+psm1_palm_joint_ik NAMED OBJECT NOT FOUND
+psm1_target_fk NAMED OBJECT NOT FOUND
+psm2_target_ik NAMED OBJECT NOT FOUND
+psm2_palm_joint_ik NAMED OBJECT NOT FOUND
+psm2_target_fk NAMED OBJECT NOT FOUND
+Watch Dog Expired, Resetting /ambf/env/psm1/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Initialized!!!
+loading /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Approach/TD3_BC/final_model.zip
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+Watch Dog Expired, Resetting /ambf/env/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/CameraFrame command
+reset!!!
+Matched degree is 0.856485385832017, distance_trans = 0.2700193124290702, distances_angle = 9.291761003332514
+Attach the needle to the gripper
+Approach the target
+episode   1/20 | success True  | steps  74 | running rate 1/1
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/Needle command
+Watch Dog Expired, Resetting /ambf/env/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode   2/20 | success False | steps 300 | running rate 1/2
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/Needle command
+Watch Dog Expired, Resetting /ambf/env/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Matched degree is 7.245041297227441, distance_trans = 0.2394824437865337, distances_angle = 9.816964217790437
+Attach the needle to the gripper
+Approach the target
+episode   3/20 | success True  | steps  93 | running rate 2/3
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/Needle command
+Watch Dog Expired, Resetting /ambf/env/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode   4/20 | success False | steps 300 | running rate 2/4
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/Needle command
+Watch Dog Expired, Resetting /ambf/env/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Matched degree is 0.08311545892302448, distance_trans = 0.18034607563016722, distances_angle = 9.56252884139505
+Attach the needle to the gripper
+Approach the target
+episode   5/20 | success True  | steps  92 | running rate 3/5
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/Needle command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode   6/20 | success False | steps 300 | running rate 3/6
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/Needle command
+Watch Dog Expired, Resetting /ambf/env/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode   7/20 | success False | steps 300 | running rate 3/7
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/Needle command
+Watch Dog Expired, Resetting /ambf/env/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode   8/20 | success False | steps 300 | running rate 3/8
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/Needle command
+Watch Dog Expired, Resetting /ambf/env/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode   9/20 | success False | steps 300 | running rate 3/9
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/Needle command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode  10/20 | success False | steps 300 | running rate 3/10
+Watch Dog Expired, Resetting /ambf/env/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/CameraFrame command
+reset!!!
+Matched degree is 13.614363809470394, distance_trans = 0.2981187459355337, distances_angle = 3.5376957662144375
+Attach the needle to the gripper
+Approach the target
+episode  11/20 | success True  | steps  72 | running rate 4/11
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/Needle command
+Watch Dog Expired, Resetting /ambf/env/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Matched degree is 5.6450474866999425, distance_trans = 0.29500349781637897, distances_angle = 7.059452720800641
+Attach the needle to the gripper
+Approach the target
+episode  12/20 | success True  | steps 104 | running rate 5/12
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/Needle command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode  13/20 | success False | steps 300 | running rate 5/13
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/Needle command
+Watch Dog Expired, Resetting /ambf/env/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode  14/20 | success False | steps 300 | running rate 5/14
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/Needle command
+Watch Dog Expired, Resetting /ambf/env/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode  15/20 | success False | steps 300 | running rate 5/15
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/Needle command
+Watch Dog Expired, Resetting /ambf/env/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Matched degree is 5.655740231054725, distance_trans = 0.18144691753346656, distances_angle = 9.099776493869504
+Attach the needle to the gripper
+Approach the target
+episode  16/20 | success True  | steps 106 | running rate 6/16
+Watch Dog Expired, Resetting /ambf/env/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode  17/20 | success False | steps 300 | running rate 6/17
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/Needle command
+Watch Dog Expired, Resetting /ambf/env/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode  18/20 | success False | steps 300 | running rate 6/18
+Watch Dog Expired, Resetting /ambf/env/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Matched degree is 0.026971531541045098, distance_trans = 0.21604240470407443, distances_angle = 9.329549951439056
+Attach the needle to the gripper
+Approach the target
+episode  19/20 | success True  | steps  73 | running rate 7/19
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/Needle command
+Watch Dog Expired, Resetting /ambf/env/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Matched degree is 10.449845244996858, distance_trans = 0.2595350917072137, distances_angle = 9.788864828212295
+Attach the needle to the gripper
+Approach the target
+episode  20/20 | success True  | steps 128 | running rate 8/20
+
+SUMMARY
+{
+  "task": "Approach",
+  "algo": "TD3_BC",
+  "episodes": 20,
+  "eval_seed": 42,
+  "successes": 8,
+  "success_rate": 0.4,
+  "wilson95": [
+    0.219,
+    0.613
+  ],
+  "mean_steps": 217.1,
+  "mean_path_mm_successful": 41.85608890000731,
+  "seconds": 194.6,
+  "authors_reported_5_seed_mean": "Success Rate: 0.85 \u00b1 0.10",
+  "note": "one shipped checkpoint, one evaluation seed; the authors' number averages 5 trained seeds"
+}
+
+logs: /home/manjunath/projects/suturing-project/results/Approach_TD3_BC_seed42_20261015_232851.jsonl and /home/manjunath/projects/suturing-project/results/Approach_TD3_BC_seed42_20261015_232851.summary.json

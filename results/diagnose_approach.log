@@ -1,0 +1,59 @@
+thresholds (cm, rad) = [0.3, 0.17453292519943295]  step_size = [0.0005 0.0005 0.0005 0.0349 0.0349 0.0349 0.05  ]
+SURGICAI_SIM_POS_DIV = 10
+
+=== episode 0 ===
+needle position seen by client (m): [-0.0214  0.065   0.0714]
+PSM2 base position in world (m)  : [-0.1     0.1346  0.135 ]
+start (commanded, base frame, m/rad): [-0.0372  0.0121 -0.0804 -2.7039  0.0769  2.0361  0.8   ]
+goal  (base frame, m/rad)           : [-0.0351 -0.0078 -0.105  -4.0022  0.0125  0.7361  0.    ]
+start->goal distance: 3.18 cm, angle 105.3 deg (max reach in 300 steps ~ 15.0 cm per axis)
+step   0 | min dist   3.013 cm | min angle   91.36 deg | jaw 0.795 | mean|a| [0.97 1.   0.82 0.78 0.3  0.76 0.1 ] | predict 0.27s step 0.06s
+step  10 | min dist   2.387 cm | min angle   67.79 deg | jaw 0.777 | mean|a| [0.77 1.   0.78 0.75 0.45 0.71 0.04] | predict 0.47s step 0.21s
+step  20 | min dist   1.858 cm | min angle   47.47 deg | jaw 0.760 | mean|a| [0.01 1.   0.71 0.76 0.02 0.68 0.03] | predict 0.86s step 0.43s
+step  30 | min dist   1.385 cm | min angle   28.22 deg | jaw 0.762 | mean|a| [0.02 1.   0.68 0.75 0.03 0.66 0.  ] | predict 1.38s step 0.91s
+step  40 | min dist   1.012 cm | min angle   10.58 deg | jaw 0.759 | mean|a| [0.02 0.58 0.68 0.78 0.05 0.68 0.02] | predict 1.80s step 1.25s
+step  50 | min dist   0.668 cm | min angle    0.90 deg | jaw 0.727 | mean|a| [0.02 0.26 0.7  0.53 0.03 0.23 0.06] | predict 2.28s step 1.53s
+step  60 | min dist   0.339 cm | min angle    2.16 deg | jaw 0.623 | mean|a| [0.04 0.42 0.67 0.06 0.02 0.04 0.21] | predict 2.65s step 1.80s
+step  70 | min dist   0.191 cm | min angle    3.13 deg | jaw 0.163 | mean|a| [0.03 0.38 0.3  0.02 0.03 0.03 0.92] | predict 2.79s step 1.90s
+step  72 | min dist   0.190 cm | min angle    3.24 deg | jaw 0.063 | mean|a| [0.03 0.34 0.2  0.02 0.03 0.03 0.97] | predict 2.86s step 1.91s
+episode 0: success=True steps=73 predict_total=2.9s env_step_total=1.9s
+
+=== episode 1 ===
+needle position seen by client (m): [-0.023   0.04    0.0713]
+PSM2 base position in world (m)  : [-0.1     0.1346  0.135 ]
+start (commanded, base frame, m/rad): [-0.0372  0.0121 -0.0804 -2.7039  0.0769  2.0361  0.8   ]
+goal  (base frame, m/rad)           : [-0.032   0.0111 -0.1163 -4.0123  0.0731  0.8387  0.    ]
+start->goal distance: 3.63 cm, angle 101.6 deg (max reach in 300 steps ~ 15.0 cm per axis)
+step   0 | min dist   4.038 cm | min angle   86.19 deg | jaw 0.795 | mean|a| [1.   0.98 0.73 0.45 0.06 0.77 0.09] | predict 0.00s step 0.01s
+step  10 | min dist   3.649 cm | min angle   63.30 deg | jaw 0.777 | mean|a| [1.   0.75 0.71 0.66 0.67 0.64 0.04] | predict 0.07s step 0.16s
+step  20 | min dist   3.302 cm | min angle   41.95 deg | jaw 0.757 | mean|a| [0.27 0.04 0.7  0.8  0.21 0.7  0.04] | predict 0.40s step 0.31s
+step  30 | min dist   2.959 cm | min angle   22.49 deg | jaw 0.734 | mean|a| [0.01 0.05 0.69 0.8  0.   0.71 0.05] | predict 0.70s step 0.45s
+step  40 | min dist   2.615 cm | min angle    8.54 deg | jaw 0.706 | mean|a| [0.01 0.15 0.69 0.77 0.03 0.57 0.06] | predict 0.82s step 0.67s
+step  50 | min dist   2.276 cm | min angle    0.77 deg | jaw 0.662 | mean|a| [0.01 0.4  0.68 0.43 0.03 0.1  0.09] | predict 0.98s step 0.86s
+step  60 | min dist   1.943 cm | min angle    1.61 deg | jaw 0.605 | mean|a| [0.01 0.51 0.67 0.08 0.04 0.08 0.11] | predict 1.16s step 1.02s
+step  70 | min dist   1.621 cm | min angle    2.56 deg | jaw 0.525 | mean|a| [0.02 0.49 0.65 0.03 0.03 0.04 0.16] | predict 1.33s step 1.17s
+step  80 | min dist   1.311 cm | min angle    2.76 deg | jaw 0.411 | mean|a| [0.05 0.49 0.63 0.03 0.02 0.02 0.23] | predict 1.49s step 1.32s
+step  90 | min dist   1.025 cm | min angle    2.44 deg | jaw 0.209 | mean|a| [0.07 0.5  0.58 0.04 0.02 0.02 0.4 ] | predict 1.70s step 1.54s
+step 100 | min dist   0.946 cm | min angle    2.46 deg | jaw -0.268 | mean|a| [0.03 0.42 0.19 0.05 0.03 0.02 0.95] | predict 1.87s step 1.67s
+step 110 | min dist   1.089 cm | min angle    2.75 deg | jaw -0.768 | mean|a| [0.01 0.16 0.29 0.03 0.02 0.02 1.  ] | predict 1.94s step 1.79s
+step 120 | min dist   1.339 cm | min angle    3.56 deg | jaw -1.267 | mean|a| [0.01 0.01 0.51 0.06 0.01 0.03 1.  ] | predict 2.20s step 1.95s
+step 130 | min dist   1.642 cm | min angle    5.16 deg | jaw -1.767 | mean|a| [0.01 0.01 0.61 0.09 0.02 0.05 1.  ] | predict 2.62s step 2.26s
+step 140 | min dist   1.976 cm | min angle    7.26 deg | jaw -2.267 | mean|a| [0.02 0.01 0.67 0.11 0.02 0.06 1.  ] | predict 2.99s step 2.53s
+step 150 | min dist   2.331 cm | min angle    9.79 deg | jaw -2.767 | mean|a| [0.02 0.03 0.71 0.13 0.03 0.06 1.  ] | predict 3.33s step 2.82s
+step 160 | min dist   2.700 cm | min angle   12.21 deg | jaw -3.267 | mean|a| [0.02 0.03 0.74 0.13 0.03 0.06 1.  ] | predict 3.46s step 2.96s
+step 170 | min dist   3.081 cm | min angle   14.59 deg | jaw -3.767 | mean|a| [0.02 0.04 0.76 0.13 0.02 0.06 1.  ] | predict 3.78s step 3.19s
+step 180 | min dist   3.472 cm | min angle   17.23 deg | jaw -4.267 | mean|a| [0.02 0.04 0.78 0.14 0.03 0.06 1.  ] | predict 4.12s step 3.39s
+step 190 | min dist   3.872 cm | min angle   20.69 deg | jaw -4.767 | mean|a| [0.02 0.04 0.8  0.17 0.05 0.06 1.  ] | predict 4.45s step 3.65s
+step 200 | min dist   4.278 cm | min angle   24.55 deg | jaw -5.267 | mean|a| [0.01 0.05 0.81 0.2  0.03 0.05 1.  ] | predict 4.58s step 3.80s
+step 210 | min dist   4.688 cm | min angle   28.61 deg | jaw -5.767 | mean|a| [0.   0.04 0.82 0.22 0.01 0.06 1.  ] | predict 4.73s step 3.99s
+step 220 | min dist   5.101 cm | min angle   33.27 deg | jaw -6.267 | mean|a| [0.   0.05 0.82 0.25 0.01 0.06 1.  ] | predict 4.91s step 4.16s
+step 230 | min dist   5.516 cm | min angle   38.36 deg | jaw -6.767 | mean|a| [0.01 0.05 0.83 0.27 0.01 0.05 1.  ] | predict 5.09s step 4.42s
+step 240 | min dist   5.934 cm | min angle   43.79 deg | jaw -7.267 | mean|a| [0.   0.04 0.84 0.29 0.02 0.04 1.  ] | predict 5.23s step 4.57s
+step 250 | min dist   6.356 cm | min angle   49.54 deg | jaw -7.767 | mean|a| [0.   0.04 0.84 0.3  0.02 0.03 1.  ] | predict 5.39s step 4.72s
+step 260 | min dist   6.781 cm | min angle   55.48 deg | jaw -8.267 | mean|a| [0.01 0.04 0.85 0.31 0.03 0.02 1.  ] | predict 5.87s step 5.03s
+step 270 | min dist   7.210 cm | min angle   61.60 deg | jaw -8.767 | mean|a| [0.01 0.04 0.86 0.31 0.02 0.01 1.  ] | predict 5.98s step 5.15s
+step 280 | min dist   7.641 cm | min angle   67.85 deg | jaw -9.268 | mean|a| [0.01 0.04 0.86 0.32 0.02 0.01 1.  ] | predict 6.09s step 5.30s
+step 290 | min dist   8.076 cm | min angle   74.19 deg | jaw -9.768 | mean|a| [0.01 0.05 0.87 0.32 0.02 0.01 1.  ] | predict 6.18s step 5.46s
+episode 1: success=False steps=300 predict_total=6.6s env_step_total=5.7s
+
+DONE. Log file: /home/manjunath/projects/suturing-project/results/diagnose_approach.log

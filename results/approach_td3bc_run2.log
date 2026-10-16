@@ -1,0 +1,560 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/save_util.py:166: UserWarning: Could not deserialize object lr_schedule. Consider using `custom_objects` argument to replace this object.
+Exception: code() argument 13 must be str, not int
+  warnings.warn(
+/home/manjunath/projects/SurgicAI/RL/RL_algo/DemoHerReplayBuffer.py:38: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:252.)
+  observations[key] = th.tensor(observations[key], dtype=th.float32, device=self.device)
+task=Approach algo=TD3_BC episodes=20 max_steps=300
+thresholds (translation, angle rad): [0.3, 0.17453292519943295] | step_size: [0.0005     0.0005     0.0005     0.03490658 0.03490658 0.03490658
+ 0.05      ]
+max episode length is 300
+step size is [0.0005     0.0005     0.0005     0.03490658 0.03490658 0.03490658
+ 0.05      ]
+Set random seed
+reward type is sparse
+Translation threshold: 0.3, angle threshold: 0.17453292519943295
+INFO! No AMBF object namespace found. Attemping rediscovery in 1 second. Attempt:  0 / 5
+INFO! Found Common Object Namespace as:  /ambf/env/
+psm1_target_ik NAMED OBJECT NOT FOUND
+psm1_palm_joint_ik NAMED OBJECT NOT FOUND
+psm1_target_fk NAMED OBJECT NOT FOUND
+kinematics loaded from /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/kinematic/psm_420006.json  and  /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/tool/LARGE_NEEDLE_DRIVER_420006.json
+psm2_target_ik NAMED OBJECT NOT FOUND
+psm2_palm_joint_ik NAMED OBJECT NOT FOUND
+psm2_target_fk NAMED OBJECT NOT FOUND
+Watch Dog Expired, Resetting /ambf/env/psm1/baselink command
+kinematics loaded from /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/kinematic/psm_420006.json  and  /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/tool/LARGE_NEEDLE_DRIVER_420006.json
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Initialized!!!
+loading /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Approach/TD3_BC/final_model.zip
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode   1/20 | success False | steps 300 | running rate 0/1
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode   2/20 | success False | steps 300 | running rate 0/2
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode   3/20 | success False | steps 300 | running rate 0/3
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode   4/20 | success False | steps 300 | running rate 0/4
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode   5/20 | success False | steps 300 | running rate 0/5
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode   6/20 | success False | steps 300 | running rate 0/6
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode   7/20 | success False | steps 300 | running rate 0/7
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode   8/20 | success False | steps 300 | running rate 0/8
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode   9/20 | success False | steps 300 | running rate 0/9
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode  10/20 | success False | steps 300 | running rate 0/10
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command
+Maximum step reaches
+episode  11/20 | success False | steps 300 | running rate 0/11
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselink command

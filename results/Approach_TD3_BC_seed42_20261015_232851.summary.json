@@ -1,0 +1,17 @@
+{
+  "task": "Approach",
+  "algo": "TD3_BC",
+  "episodes": 20,
+  "eval_seed": 42,
+  "successes": 8,
+  "success_rate": 0.4,
+  "wilson95": [
+    0.219,
+    0.613
+  ],
+  "mean_steps": 217.1,
+  "mean_path_mm_successful": 41.85608890000731,
+  "seconds": 194.6,
+  "authors_reported_5_seed_mean": "Success Rate: 0.85 \u00b1 0.10",
+  "note": "one shipped checkpoint, one evaluation seed; the authors' number averages 5 trained seeds"
+}
