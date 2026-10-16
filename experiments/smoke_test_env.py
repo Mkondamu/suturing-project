@@ -19,7 +19,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--surgicai", default="~/projects/SurgicAI", help="path to your SurgicAI fork")
     ap.add_argument("--steps", type=int, default=20, help="number of random steps to take")
+    ap.add_argument("--scene", default="current", choices=["current", "authors"],
+                    help="current = today's SRC scene; authors = the authors' old SRC fork scene")
     args = ap.parse_args()
+    from scene_profile import apply_scene
+    apply_scene(args.scene)
 
     # SurgicAI's scripts import each other by bare name (e.g. `from subtask_env import ...`),
     # so they must run with the RL folder as the working directory and on sys.path.

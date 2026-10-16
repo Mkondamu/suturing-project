@@ -62,7 +62,11 @@ def main():
     ap.add_argument("--max-steps", type=int, default=300, help="step limit per episode (authors use 300)")
     ap.add_argument("--seed", type=int, default=42, help="evaluation seed")
     ap.add_argument("--out", default="~/projects/suturing-project/results", help="folder for the logs")
+    ap.add_argument("--scene", default="current", choices=["current", "authors"],
+                    help="current = today's SRC scene; authors = the authors' old SRC fork scene")
     args = ap.parse_args()
+    from scene_profile import apply_scene
+    apply_scene(args.scene)
 
     rl_dir = os.path.join(os.path.expanduser(args.surgicai), "RL")
     out_dir = os.path.expanduser(args.out)
