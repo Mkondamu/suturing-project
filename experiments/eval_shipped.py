@@ -67,6 +67,11 @@ def main():
     ap.add_argument("--out", default="~/projects/suturing-project/results", help="folder for the logs")
     ap.add_argument("--scene", default="current", choices=["current", "authors"],
                     help="current = today's SRC scene; authors = the authors' old SRC fork scene")
+    ap.add_argument("--trans-tol", type=float, default=None,
+                    help="pass limit on position, in cm as SurgicAI compares it (x100 m). Default: Env_info's 0.3 "
+                         "(3 mm). The paper and the authors' code use 1 mm for Approach, i.e. 0.1")
+    ap.add_argument("--angle-tol-deg", type=float, default=None,
+                    help="pass limit on angle in degrees. Default: Env_info's 10")
     args = ap.parse_args()
     from scene_profile import apply_scene
     apply_scene(args.scene)
@@ -90,12 +95,17 @@ def main():
             step_size = np.array([1.0e-3] * 3 + [np.deg2rad(3)] * 3 + [0.05], dtype=np.float32)
         else:
             step_size = np.asarray(env_info["step_size"], dtype=np.float32)
+        threshold = list(env_info["threshold"])
+        if args.trans_tol is not None:
+            threshold[0] = args.trans_tol
+        if args.angle_tol_deg is not None:
+            threshold[1] = float(np.deg2rad(args.angle_tol_deg))
         print(f"task={args.task} algo={args.algo} episodes={args.episodes} max_steps={args.max_steps}")
-        print(f"thresholds (translation, angle rad): {env_info['threshold']} | step_size: {step_size}")
+        print(f"thresholds (translation cm, angle rad): {threshold} | step_size: {step_size}")
 
         env_cls = getattr(importlib.import_module(f"{args.task}_env"), f"SRC_{args.task.lower()}")
         env = env_cls(seed=args.seed, render_mode="human", reward_type="sparse",
-                      threshold=env_info["threshold"], max_episode_step=args.max_steps, step_size=step_size)
+                      threshold=threshold, max_episode_step=args.max_steps, step_size=step_size)
 
         mod_name, cls_name = MODEL_CLASSES[args.algo]
         model_path = os.path.join(rl_dir, "Evaluation_model", args.task, args.algo, "final_model.zip")
@@ -137,6 +147,7 @@ def main():
         lo, hi = wilson_interval(successes, n)
         summary = {
             "task": args.task, "algo": args.algo, "episodes": n, "eval_seed": args.seed,
+            "threshold_cm_deg": [threshold[0], round(float(np.degrees(threshold[1])), 2)],
             "successes": successes, "success_rate": successes / n, "wilson95": [round(lo, 3), round(hi, 3)],
             "mean_steps": float(np.mean(steps_used)),
             "mean_path_mm_successful": float(np.mean(lengths)) if lengths else None,
