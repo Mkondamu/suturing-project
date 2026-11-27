@@ -60,6 +60,9 @@ def main():
     ap.add_argument("--algo", required=True, choices=sorted(MODEL_CLASSES))
     ap.add_argument("--episodes", type=int, default=20)
     ap.add_argument("--max-steps", type=int, default=300, help="step limit per episode (authors use 300)")
+    ap.add_argument("--step-source", default="authors", choices=["authors", "env_info"],
+                    help="authors = 1 mm / 3 deg / 0.05 jaw per action, as in SurgicAI RL_training_online.py and "
+                         "Model_evaluation.py; env_info = Env_info/<Task>_noise_env_info (0.5 mm / 2 deg), used before Nov 27")
     ap.add_argument("--seed", type=int, default=42, help="evaluation seed")
     ap.add_argument("--out", default="~/projects/suturing-project/results", help="folder for the logs")
     ap.add_argument("--scene", default="current", choices=["current", "authors"],
@@ -82,7 +85,11 @@ def main():
         set_random_seed(args.seed)
         with open(os.path.join(rl_dir, "Env_info", f"{args.task}_noise_env_info"), "rb") as f:
             env_info = pickle.load(f)
-        step_size = np.asarray(env_info["step_size"], dtype=np.float32)
+        if args.step_source == "authors":
+            # SurgicAI trains and evaluates with these (RL_training_online.py / Model_evaluation.py)
+            step_size = np.array([1.0e-3] * 3 + [np.deg2rad(3)] * 3 + [0.05], dtype=np.float32)
+        else:
+            step_size = np.asarray(env_info["step_size"], dtype=np.float32)
         print(f"task={args.task} algo={args.algo} episodes={args.episodes} max_steps={args.max_steps}")
         print(f"thresholds (translation, angle rad): {env_info['threshold']} | step_size: {step_size}")
 
