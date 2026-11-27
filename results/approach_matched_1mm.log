@@ -1,0 +1,220 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/save_util.py:166: UserWarning: Could not deserialize object lr_schedule. Consider using `custom_objects` argument to replace this object.
+Exception: code() argument 13 must be str, not int
+  warnings.warn(
+/home/manjunath/projects/SurgicAI/RL/RL_algo/DemoHerReplayBuffer.py:38: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:252.)
+  observations[key] = th.tensor(observations[key], dtype=th.float32, device=self.device)
+scene profile: current | SIM_POS_DIV=1 | needle topic=/ambf/env/phantom/Needle/State | scene offset=auto
+task=Approach algo=TD3_BC episodes=20 max_steps=300
+thresholds (translation cm, angle rad): [0.1, 0.17453292519943295] | step_size: [0.001      0.001      0.001      0.05235988 0.05235988 0.05235988
+ 0.05      ]
+max episode length is 300
+step size is [0.001      0.001      0.001      0.05235988 0.05235988 0.05235988
+ 0.05      ]
+Set random seed
+reward type is sparse
+Translation threshold: 0.1, angle threshold: 0.17453292519943295
+INFO! No AMBF object namespace found. Attemping rediscovery in 1 second. Attempt:  0 / 5
+INFO! Found Common Object Namespace as:  /ambf/env/
+scene offset vs old SRC (auto): [   0.0307003,    0.154711,    0.643126]
+psm1_target_ik NAMED OBJECT NOT FOUND
+psm1_palm_joint_ik NAMED OBJECT NOT FOUND
+psm1_target_fk NAMED OBJECT NOT FOUND
+kinematics loaded from /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/kinematic/psm_400006.json  and  /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/tool/LARGE_NEEDLE_DRIVER_400006.json
+psm2_target_ik NAMED OBJECT NOT FOUND
+psm2_palm_joint_ik NAMED OBJECT NOT FOUND
+psm2_target_fk NAMED OBJECT NOT FOUND
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+kinematics loaded from /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/kinematic/psm_400006.json  and  /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/tool/LARGE_NEEDLE_DRIVER_400006.json
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Initialized!!!
+loading /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Approach/TD3_BC/final_model.zip
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+reset!!!
+Matched degree is 8.02496295347058, distance_trans = 0.09937218925342078, distances_angle = 2.833693906754588
+Attach the needle to the gripper
+Approach the target
+episode   1/20 | success True  | steps  50 | running rate 1/1
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+reset!!!
+Matched degree is 4.843189042722449, distance_trans = 0.09579207147791975, distances_angle = 6.2307566216264885
+Attach the needle to the gripper
+Approach the target
+episode   2/20 | success True  | steps  67 | running rate 2/2
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+reset!!!
+Matched degree is 14.41114718011944, distance_trans = 0.09660938141140175, distances_angle = 2.6980740812567343
+Attach the needle to the gripper
+Approach the target
+episode   3/20 | success True  | steps  57 | running rate 3/3
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+reset!!!
+Matched degree is 12.809721161023765, distance_trans = 0.0987294792166159, distances_angle = 3.3246560468753974
+Attach the needle to the gripper
+Approach the target
+episode   4/20 | success True  | steps  39 | running rate 4/4
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+reset!!!
+Matched degree is 0.04937607734739217, distance_trans = 0.08045285953428798, distances_angle = 8.858312418115435
+Attach the needle to the gripper
+Approach the target
+episode   5/20 | success True  | steps  55 | running rate 5/5
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+reset!!!
+Maximum step reaches
+episode   6/20 | success False | steps 300 | running rate 5/6
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+reset!!!
+Matched degree is 0.0449487566494746, distance_trans = 0.06454296021522353, distances_angle = 6.958720508357761
+Attach the needle to the gripper
+Approach the target
+episode   7/20 | success True  | steps  38 | running rate 6/7
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+reset!!!
+Matched degree is 10.401717718197844, distance_trans = 0.0942289949251384, distances_angle = 1.9298809242877135
+Attach the needle to the gripper
+Approach the target
+episode   8/20 | success True  | steps  40 | running rate 7/8
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+reset!!!
+Matched degree is 8.027920457768717, distance_trans = 0.09091527565149243, distances_angle = 2.953560548997269
+Attach the needle to the gripper
+Approach the target
+episode   9/20 | success True  | steps  58 | running rate 8/9
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+reset!!!
+Matched degree is 14.409383547162319, distance_trans = 0.09158197073746416, distances_angle = 3.2579206659938906
+Attach the needle to the gripper
+Approach the target
+episode  10/20 | success True  | steps  41 | running rate 9/10
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+reset!!!
+Matched degree is 8.022231299097173, distance_trans = 0.08942472391478476, distances_angle = 9.736885913425748
+Attach the needle to the gripper
+Approach the target
+episode  11/20 | success True  | steps  50 | running rate 10/11
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Matched degree is 4.855860532825896, distance_trans = 0.06491273101143365, distances_angle = 9.480475998599655
+Attach the needle to the gripper
+Approach the target
+episode  12/20 | success True  | steps  66 | running rate 11/12
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+reset!!!
+Maximum step reaches
+episode  13/20 | success False | steps 300 | running rate 11/13
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+reset!!!
+Matched degree is 0.05600297494575781, distance_trans = 0.05784656322897232, distances_angle = 8.667310600325399
+Attach the needle to the gripper
+Approach the target
+episode  14/20 | success True  | steps  67 | running rate 12/14
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+reset!!!
+Matched degree is 13.617568269011038, distance_trans = 0.09715115135434602, distances_angle = 4.071103377482787
+Attach the needle to the gripper
+Approach the target
+episode  15/20 | success True  | steps  71 | running rate 13/15
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+reset!!!
+Matched degree is 5.631875306796005, distance_trans = 0.0838959922231291, distances_angle = 8.804535119139725
+Attach the needle to the gripper
+Approach the target
+episode  16/20 | success True  | steps  63 | running rate 14/16
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+reset!!!
+Matched degree is 10.411287305350227, distance_trans = 0.0933083315830134, distances_angle = 3.4325923915933276
+Attach the needle to the gripper
+Approach the target
+episode  17/20 | success True  | steps  57 | running rate 15/17
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+reset!!!
+Matched degree is 1.6116045482909915, distance_trans = 0.06919846571601557, distances_angle = 9.409721090994053
+Attach the needle to the gripper
+Approach the target
+episode  18/20 | success True  | steps  58 | running rate 16/18
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+reset!!!
+Matched degree is 0.021764520992589787, distance_trans = 0.07373124775532044, distances_angle = 9.502793672848304
+Attach the needle to the gripper
+Approach the target
+episode  19/20 | success True  | steps  49 | running rate 17/19
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+reset!!!
+Matched degree is 8.803535557870095, distance_trans = 0.058978576721429664, distances_angle = 9.60285238246545
+Attach the needle to the gripper
+Approach the target
+episode  20/20 | success True  | steps  66 | running rate 18/20
+
+SUMMARY
+{
+  "task": "Approach",
+  "algo": "TD3_BC",
+  "episodes": 20,
+  "eval_seed": 42,
+  "threshold_cm_deg": [
+    0.1,
+    10.0
+  ],
+  "successes": 18,
+  "success_rate": 0.9,
+  "wilson95": [
+    0.699,
+    0.972
+  ],
+  "mean_steps": 79.6,
+  "mean_path_mm_successful": 74.8170268105136,
+  "seconds": 45.2,
+  "authors_reported_5_seed_mean": "Success Rate: 0.85 \u00b1 0.10",
+  "note": "one shipped checkpoint, one evaluation seed; the authors' number averages 5 trained seeds"
+}
+
+logs: /home/manjunath/projects/suturing-project/results/Approach_TD3_BC_seed42_20261127_155058.jsonl and /home/manjunath/projects/suturing-project/results/Approach_TD3_BC_seed42_20261127_155058.summary.json
