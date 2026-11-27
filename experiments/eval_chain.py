@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Run the full five-stage SurgicAI chain with the authors' shipped policies and log every hand-off.
+
+Stages run in a fixed surgical order (Approach -> Place -> Insert -> Regrasp -> Pullout), because the
+paper's learned high-level controller was never released. Each stage gets up to --max-steps actions;
+if it doesn't pass by then, the episode stops there. The environment is SurgicAI's own
+RL/Low_level_env_complete.py (SRC_low_level), so pass rules and goal points are the authors'.
+
+For every stage the log records the hand-off it received and what it left:
+  start: distance and angle to its goal after its first action, needle pose, both arm goals
+  end:   final distance and angle to its goal, passed or not, steps used
+Episode i always uses start seed (--seed * 1000 + i), so two runs with the same --seed see the same
+needle starts. That gives a replay test and paired comparisons between conditions.
+
+Pass limits (--limits):
+  paper  SurgicAI paper Sec. 3.3: 1 mm/10, 5 mm/10, 5 mm/10, 2 mm/15, 5 mm/20 deg
+  code   authors' RL/Env_info/threshold_high_level_complete.txt: 1 mm/10, 5 mm/10, 1 mm/5, 2 mm/40, 5 mm/5 deg
+Action step (--step-source):
+  authors     1 mm / 3 deg / 0.05 jaw for every stage (RL_training_online.py, Model_evaluation.py)
+  chain_file  the authors' RL/Env_info/high_level_step_size.txt (0.5 mm / 2 deg, Insert 0.2 mm, ...)
+
+Run the matched-scene simulator first, then after `loadsurgicai`:
+    python3 eval_chain.py --episodes 50 --limits paper
+"""
+import argparse
+import importlib
+import json
+import os
+import sys
+import time
+
+import numpy as np
+
+from eval_shipped import MODEL_CLASSES, wilson_interval
+
+STAGES = ["Approach", "Place", "Insert", "Regrasp", "Pullout"]  # env task 1..5
+PAPER_LIMITS = [0.1, 10, 0.5, 10, 0.5, 10, 0.2, 15, 0.5, 20]  # cm, deg per stage
+
+
+def load_limits(kind, rl_dir):
+    if kind == "paper":
+        vals = PAPER_LIMITS
+        return np.array([v if i % 2 == 0 else np.deg2rad(v) for i, v in enumerate(vals)], dtype=np.float32)
+    return np.loadtxt(os.path.join(rl_dir, "Env_info", "threshold_high_level_complete.txt"), dtype=np.float32)
+
+
+def load_steps(kind, rl_dir):
+    if kind == "authors":
+        one = [1.0e-3] * 3 + [np.deg2rad(3)] * 3 + [0.05]
+        return np.array(one * 5, dtype=np.float32)
+    return np.loadtxt(os.path.join(rl_dir, "Env_info", "high_level_step_size.txt"), dtype=np.float32)
+
+
+def errors(env):
+    """Distance (cm, as SurgicAI compares it) and angle (deg) from the active arm to the stage goal."""
+    a, d = env.obs["achieved_goal"], env.obs["desired_goal"]
+    return float(np.linalg.norm(a[0:3] - d[0:3])), float(np.degrees(np.linalg.norm(a[3:6] - d[3:6])))
+
+
+def snapshot(env):
+    trans_cm, angle_deg = errors(env)
+    return {
+        "trans_cm": round(trans_cm, 4), "angle_deg": round(angle_deg, 3),
+        "goal": np.round(env.obs["desired_goal"], 5).tolist(),
+        "needle_world": np.round(env.Frame2Vec(env.needle_kin.get_pose()), 5).tolist(),
+        "psm1_goal": np.round(env.psm_goal_list[0], 5).tolist(),
+        "psm2_goal": np.round(env.psm_goal_list[1], 5).tolist(),
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--surgicai", default="~/projects/SurgicAI", help="path to your SurgicAI fork")
+    ap.add_argument("--algo", default="TD3_BC", choices=sorted(MODEL_CLASSES))
+    ap.add_argument("--episodes", type=int, default=50)
+    ap.add_argument("--first", type=int, default=0, help="first episode index (to resume or split a run)")
+    ap.add_argument("--max-steps", type=int, default=300, help="action limit per stage")
+    ap.add_argument("--limits", default="paper", choices=["paper", "code"])
+    ap.add_argument("--step-source", default="authors", choices=["authors", "chain_file"])
+    ap.add_argument("--seed", type=int, default=42, help="start-set seed; episode i uses seed*1000+i")
+    ap.add_argument("--device", default="cpu", help="torch device for the policies (cpu or cuda)")
+    ap.add_argument("--models", default=None,
+                    help="override checkpoints, e.g. Insert=/path/a.zip,Regrasp=/path/b.zip (for retrained stages)")
+    ap.add_argument("--out", default="~/projects/suturing-project/results")
+    ap.add_argument("--scene", default="current", choices=["current", "authors"])
+    args = ap.parse_args()
+
+    from scene_profile import apply_scene
+    apply_scene(args.scene)
+
+    rl_dir = os.path.join(os.path.expanduser(args.surgicai), "RL")
+    out_dir = os.path.expanduser(args.out)
+    os.makedirs(out_dir, exist_ok=True)
+    os.chdir(rl_dir)
+    sys.path.insert(0, rl_dir)
+
+    limits = load_limits(args.limits, rl_dir)
+    steps = load_steps(args.step_source, rl_dir)
+    print(f"limits ({args.limits}, cm/rad): {limits.round(4).tolist()}")
+    print(f"step size ({args.step_source}): {steps.round(5).tolist()}")
+
+    from Low_level_env_complete import SRC_low_level
+    env = SRC_low_level(seed=args.seed, render_mode="human", reward_type="sparse", threshold=limits,
+                        max_episode_step=args.max_steps * len(STAGES), step_size=steps)
+
+    overrides = dict(kv.split("=", 1) for kv in args.models.split(",")) if args.models else {}
+    mod_name, cls_name = MODEL_CLASSES[args.algo]
+    model_cls = getattr(importlib.import_module(mod_name), cls_name)
+    models = []
+    for stage in STAGES:
+        path = os.path.expanduser(overrides.get(stage, os.path.join(rl_dir, "Evaluation_model", stage, args.algo,
+                                                                    "final_model.zip")))
+        print(f"loading {stage}: {path}")
+        models.append(model_cls.load(path, env=env, device=args.device))
+
+    stamp = time.strftime("%Y%m%d_%H%M%S")
+    base = os.path.join(out_dir, f"chain_{args.algo}_{args.limits}_seed{args.seed}_{stamp}")
+    reached = [0] * len(STAGES)
+    passed = [0] * len(STAGES)
+    full = 0
+    t0 = time.time()
+    with open(base + ".jsonl", "w") as log:
+        for ep in range(args.first, args.first + args.episodes):
+            start_seed = args.seed * 1000 + ep
+            np.random.seed(start_seed)
+            obs, _ = env.reset()
+            record = {"episode": ep, "start_seed": start_seed, "stages": []}
+            for k, stage in enumerate(STAGES):
+                task = k + 1
+                env.task_update(task)
+                reached[k] += 1
+                obs = env.obs
+                start, ok, used = None, False, 0
+                for t in range(args.max_steps):
+                    action, _ = models[k].predict(obs, deterministic=True)
+                    action[-1] = 0  # as the authors' Low_env_init.py: jaw is scripted by the env
+                    obs, _, _, _, _ = env.step(action)
+                    used = t + 1
+                    if t == 0:
+                        start = snapshot(env)
+                    if env.subtask_completion:
+                        ok = True
+                        break
+                end = snapshot(env)
+                record["stages"].append({"stage": stage, "passed": ok, "steps": used, "start": start, "end": end})
+                print(f"  ep {ep:3d} {stage:8s} {'pass' if ok else 'FAIL'} steps {used:3d} | "
+                      f"start {start['trans_cm']:.3f} cm {start['angle_deg']:.1f} deg -> "
+                      f"end {end['trans_cm']:.3f} cm {end['angle_deg']:.1f} deg")
+                if not ok:
+                    break
+                passed[k] += 1
+            success = len(record["stages"]) == len(STAGES) and record["stages"][-1]["passed"]
+            full += int(success)
+            record["success"] = success
+            record["failed_stage"] = None if success else record["stages"][-1]["stage"]
+            log.write(json.dumps(record) + "\n")
+            log.flush()
+            n_done = ep - args.first + 1
+            print(f"episode {ep:3d} | {'FULL SUCCESS' if success else 'failed at ' + record['failed_stage']}"
+                  f" | running {full}/{n_done}")
+
+    n = args.episodes
+    lo, hi = wilson_interval(full, n)
+    summary = {
+        "algo": args.algo, "episodes": n, "first_episode": args.first, "seed": args.seed,
+        "limits": args.limits, "limits_cm_rad": limits.round(5).tolist(),
+        "step_source": args.step_source, "max_steps_per_stage": args.max_steps,
+        "model_overrides": overrides,
+        "full_successes": full, "full_success_rate": full / n, "wilson95": [round(lo, 3), round(hi, 3)],
+        "per_stage": {s: {"reached": reached[i], "passed": passed[i],
+                          "rate_if_reached": round(passed[i] / reached[i], 3) if reached[i] else None}
+                      for i, s in enumerate(STAGES)},
+        "seconds": round(time.time() - t0, 1),
+        "note": "fixed stage order, shipped single-seed checkpoints; the paper's 0.52 used a learned stage chooser",
+    }
+    with open(base + ".summary.json", "w") as f:
+        json.dump(summary, f, indent=2)
+    print("\nSUMMARY")
+    print(json.dumps(summary, indent=2))
+    print(f"\nlogs: {base}.jsonl and {base}.summary.json")
+
+
+if __name__ == "__main__":
+    main()
