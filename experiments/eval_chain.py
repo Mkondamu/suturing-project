@@ -19,6 +19,9 @@ Action step (--step-source):
   authors     1 mm / 3 deg / 0.05 jaw for every stage (RL_training_online.py, Model_evaluation.py)
   chain_file  the authors' RL/Env_info/high_level_step_size.txt (0.5 mm / 2 deg, Insert 0.2 mm, ...)
 
+--trace writes every step to <base>.trace.jsonl (commanded vs measured pose of the active arm, needle
+pose, action), to see where a stage goes wrong. Use it on a few episodes, e.g. --first 0 --episodes 5.
+
 Run the matched-scene simulator first, then after `loadsurgicai`:
     python3 eval_chain.py --episodes 50 --limits paper
 """
@@ -68,6 +71,22 @@ def snapshot(env):
     }
 
 
+def trace_row(env, t, action):
+    """One step of a traced stage: commanded vs measured pose of the active arm, and the needle."""
+    from surgical_robotics_challenge.utils.utilities import convert_mat_to_frame
+    i = env.psm_controller - 1
+    measured = env.Frame2Vec(convert_mat_to_frame(env.psm_list[i].measured_cp()))
+    trans_cm, angle_deg = errors(env)
+    return {
+        "t": t, "arm": i + 1, "trans_cm": round(trans_cm, 4), "angle_deg": round(angle_deg, 3),
+        "action": np.round(action, 4).tolist(),
+        "commanded": np.round(env.psm_goal_list[i][:6], 5).tolist(),
+        "measured": np.round(measured, 5).tolist(),
+        "cmd_minus_meas_mm": round(float(np.linalg.norm(env.psm_goal_list[i][:3] - measured[:3])) * 1000, 3),
+        "needle_world": np.round(env.Frame2Vec(env.needle_kin.get_pose()), 5).tolist(),
+    }
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--surgicai", default="~/projects/SurgicAI", help="path to your SurgicAI fork")
@@ -82,6 +101,8 @@ def main():
     ap.add_argument("--models", default=None,
                     help="override checkpoints, e.g. Insert=/path/a.zip,Regrasp=/path/b.zip (for retrained stages)")
     ap.add_argument("--out", default="~/projects/suturing-project/results")
+    ap.add_argument("--trace", action="store_true",
+                    help="also write every step (commanded vs measured arm pose, needle) to <base>.trace.jsonl")
     ap.add_argument("--scene", default="current", choices=["current", "authors"])
     args = ap.parse_args()
 
@@ -119,6 +140,7 @@ def main():
     passed = [0] * len(STAGES)
     full = 0
     t0 = time.time()
+    trace = open(base + ".trace.jsonl", "w") if args.trace else None
     with open(base + ".jsonl", "w") as log:
         for ep in range(args.first, args.first + args.episodes):
             start_seed = args.seed * 1000 + ep
@@ -136,6 +158,8 @@ def main():
                     action[-1] = 0  # as the authors' Low_env_init.py: jaw is scripted by the env
                     obs, _, _, _, _ = env.step(action)
                     used = t + 1
+                    if trace:
+                        trace.write(json.dumps({"episode": ep, "stage": stage, **trace_row(env, t, action)}) + "\n")
                     if t == 0:
                         start = snapshot(env)
                     if env.subtask_completion:
@@ -155,10 +179,14 @@ def main():
             record["failed_stage"] = None if success else record["stages"][-1]["stage"]
             log.write(json.dumps(record) + "\n")
             log.flush()
+            if trace:
+                trace.flush()
             n_done = ep - args.first + 1
             print(f"episode {ep:3d} | {'FULL SUCCESS' if success else 'failed at ' + record['failed_stage']}"
                   f" | running {full}/{n_done}")
 
+    if trace:
+        trace.close()
     n = args.episodes
     lo, hi = wilson_interval(full, n)
     summary = {
