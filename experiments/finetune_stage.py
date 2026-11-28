@@ -9,7 +9,7 @@ This is the proposal's boundary-matching method (C) and its extra-training contr
   --starts original  the authors' own single-stage env (e.g. Pullout_env.SRC_pullout), i.e. the same
                      starts the shipped policy was trained on. Same budget, so it is control A'.
 
-Both start from the shipped weights (model.set_parameters on Evaluation_model/<Stage>/TD3_BC/final_model.zip)
+Both start from shipped weights (--init, default Evaluation_model/<Stage>/TD3_HER_BC/final_model.zip)
 and use the authors' TD3_HER_BC settings (algorithm_configs_online.py) with the authors' expert demos
 (Expert_traj/<Stage>/all_episodes_merged.pkl) kept in the BC loss, which anchors the policy to its
 original behaviour while it adapts.
@@ -192,9 +192,14 @@ def main():
     ap.add_argument("--learning-starts", type=int, default=0,
                     help="SB3 takes fully RANDOM actions for this many steps before using the policy "
                          "(authors' default 100); 0 = act with the shipped policy from step 1")
-    ap.add_argument("--actor-freeze-steps", type=int, default=3000,
+    ap.add_argument("--actor-freeze-steps", type=int, default=0,
                     help="train only the critic for this many env steps, so it adapts to the new starts before "
                          "the actor is allowed to change")
+    ap.add_argument("--init", default="TD3_HER_BC", choices=["TD3_HER_BC", "TD3_BC"],
+                    help="which shipped checkpoint to start from. TD3_HER_BC (default) was trained with these exact "
+                         "settings and has a trained critic. The shipped TD3_BC was trained with demo_ratio=1.0, "
+                         "which in td3_BC.train skips the critic entirely (pure behaviour cloning): its critic is "
+                         "untrained, so fine-tuning it with an RL loss drives the actor with a random Q")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--out", default="~/projects/suturing-project/results/finetune")
     ap.add_argument("--scene", default="current", choices=["current", "authors"])
@@ -254,7 +259,7 @@ def main():
     params = {**cfg["params"], "tensorboard_log": None, "device": args.device,
               "learning_rate": args.lr, "learning_starts": args.learning_starts}
     model = cfg["class"](**params)
-    shipped = os.path.join(rl_dir, "Evaluation_model", args.stage, "TD3_BC", "final_model.zip")
+    shipped = os.path.join(rl_dir, "Evaluation_model", args.stage, args.init, "final_model.zip")
     model.set_parameters(shipped, exact_match=True, device=model.device)
     print(f"started from shipped weights: {shipped}")
 
