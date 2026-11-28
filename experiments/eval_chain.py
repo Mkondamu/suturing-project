@@ -19,6 +19,9 @@ Action step (--step-source):
   authors     1 mm / 3 deg / 0.05 jaw for every stage (RL_training_online.py, Model_evaluation.py)
   chain_file  the authors' RL/Env_info/high_level_step_size.txt (0.5 mm / 2 deg, Insert 0.2 mm, ...)
 
+--retries N gives each episode N extra stage attempts, a simple stand-in for the paper's unreleased
+high-level controller, which re-chooses a stage after every try (High_level_env.py: up to 200 steps a try).
+
 --trace writes every step to <base>.trace.jsonl (commanded vs measured pose of the active arm, needle
 pose, action), to see where a stage goes wrong. Use it on a few episodes, e.g. --first 0 --episodes 5.
 
@@ -101,6 +104,10 @@ def main():
     ap.add_argument("--models", default=None,
                     help="override checkpoints, e.g. Insert=/path/a.zip,Regrasp=/path/b.zip (for retrained stages)")
     ap.add_argument("--out", default="~/projects/suturing-project/results")
+    ap.add_argument("--retries", type=int, default=0,
+                    help="extra attempts per episode (shared by all stages): a failed stage is re-entered from "
+                         "where it stopped, with its goal recomputed and a fresh --max-steps budget. "
+                         "0 = one try per stage (the baseline)")
     ap.add_argument("--trace", action="store_true",
                     help="also write every step (commanded vs measured arm pose, needle) to <base>.trace.jsonl")
     ap.add_argument("--scene", default="current", choices=["current", "authors"])
@@ -135,10 +142,12 @@ def main():
         models.append(model_cls.load(path, env=env, device=args.device))
 
     stamp = time.strftime("%Y%m%d_%H%M%S")
-    base = os.path.join(out_dir, f"chain_{args.algo}_{args.limits}_seed{args.seed}_{stamp}")
+    tag = f"_retry{args.retries}" if args.retries else ""
+    base = os.path.join(out_dir, f"chain_{args.algo}_{args.limits}{tag}_seed{args.seed}_{stamp}")
     reached = [0] * len(STAGES)
     passed = [0] * len(STAGES)
     full = 0
+    attempts_used = 0
     t0 = time.time()
     trace = open(base + ".trace.jsonl", "w") if args.trace else None
     with open(base + ".jsonl", "w") as log:
@@ -147,33 +156,45 @@ def main():
             np.random.seed(start_seed)
             obs, _ = env.reset()
             record = {"episode": ep, "start_seed": start_seed, "stages": []}
+            retries_left = args.retries
             for k, stage in enumerate(STAGES):
                 task = k + 1
-                env.task_update(task)
                 reached[k] += 1
-                obs = env.obs
-                start, ok, used = None, False, 0
-                for t in range(args.max_steps):
-                    action, _ = models[k].predict(obs, deterministic=True)
-                    action[-1] = 0  # as the authors' Low_env_init.py: jaw is scripted by the env
-                    obs, _, _, _, _ = env.step(action)
-                    used = t + 1
-                    if trace:
-                        trace.write(json.dumps({"episode": ep, "stage": stage, **trace_row(env, t, action)}) + "\n")
-                    if t == 0:
-                        start = snapshot(env)
-                    if env.subtask_completion:
-                        ok = True
+                attempt = 0
+                while True:
+                    if attempt > 0:
+                        env.task = 0  # force task_update to re-enter: resets task_step, so the goal is recomputed
+                    env.task_update(task)
+                    obs = env.obs
+                    start, ok, used = None, False, 0
+                    for t in range(args.max_steps):
+                        action, _ = models[k].predict(obs, deterministic=True)
+                        action[-1] = 0  # as the authors' Low_env_init.py: jaw is scripted by the env
+                        obs, _, _, _, _ = env.step(action)
+                        used = t + 1
+                        if trace:
+                            trace.write(json.dumps({"episode": ep, "stage": stage, "attempt": attempt,
+                                                    **trace_row(env, t, action)}) + "\n")
+                        if t == 0:
+                            start = snapshot(env)
+                        if env.subtask_completion:
+                            ok = True
+                            break
+                    end = snapshot(env)
+                    record["stages"].append({"stage": stage, "attempt": attempt, "passed": ok, "steps": used,
+                                             "start": start, "end": end})
+                    print(f"  ep {ep:3d} {stage:8s} try {attempt} {'pass' if ok else 'FAIL'} steps {used:3d} | "
+                          f"start {start['trans_cm']:.3f} cm {start['angle_deg']:.1f} deg -> "
+                          f"end {end['trans_cm']:.3f} cm {end['angle_deg']:.1f} deg")
+                    if ok or retries_left == 0:
                         break
-                end = snapshot(env)
-                record["stages"].append({"stage": stage, "passed": ok, "steps": used, "start": start, "end": end})
-                print(f"  ep {ep:3d} {stage:8s} {'pass' if ok else 'FAIL'} steps {used:3d} | "
-                      f"start {start['trans_cm']:.3f} cm {start['angle_deg']:.1f} deg -> "
-                      f"end {end['trans_cm']:.3f} cm {end['angle_deg']:.1f} deg")
+                    retries_left -= 1
+                    attempt += 1
                 if not ok:
                     break
                 passed[k] += 1
-            success = len(record["stages"]) == len(STAGES) and record["stages"][-1]["passed"]
+            attempts_used += args.retries - retries_left
+            success = record["stages"][-1]["stage"] == STAGES[-1] and record["stages"][-1]["passed"]
             full += int(success)
             record["success"] = success
             record["failed_stage"] = None if success else record["stages"][-1]["stage"]
@@ -192,7 +213,8 @@ def main():
     summary = {
         "algo": args.algo, "episodes": n, "first_episode": args.first, "seed": args.seed,
         "limits": args.limits, "limits_cm_rad": limits.round(5).tolist(),
-        "step_source": args.step_source, "max_steps_per_stage": args.max_steps,
+        "step_source": args.step_source, "max_steps_per_stage": args.max_steps, "retries": args.retries,
+        "attempts_used": attempts_used,
         "model_overrides": overrides,
         "full_successes": full, "full_success_rate": full / n, "wilson95": [round(lo, 3), round(hi, 3)],
         "per_stage": {s: {"reached": reached[i], "passed": passed[i],
