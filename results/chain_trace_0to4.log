@@ -1,3 +1,15 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/save_util.py:166: UserWarning: Could not deserialize object lr_schedule. Consider using `custom_objects` argument to replace this object.
+Exception: code() argument 13 must be str, not int
+  warnings.warn(
+/home/manjunath/projects/SurgicAI/RL/RL_algo/DemoHerReplayBuffer.py:38: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:252.)
+  observations[key] = th.tensor(observations[key], dtype=th.float32, device=self.device)
+/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/save_util.py:166: UserWarning: Could not deserialize object lr_schedule. Consider using `custom_objects` argument to replace this object.
+Exception: code() argument 13 must be str, not int
+  warnings.warn(
 scene profile: current | SIM_POS_DIV=1 | needle topic=/ambf/env/phantom/Needle/State | scene offset=auto
 limits (paper, cm/rad): [0.10000000149011612, 0.1745000034570694, 0.5, 0.1745000034570694, 0.5, 0.1745000034570694, 0.20000000298023224, 0.26179999113082886, 0.5, 0.3490999937057495]
 step size (authors): [0.0010000000474974513, 0.0010000000474974513, 0.0010000000474974513, 0.05235999822616577, 0.05235999822616577, 0.05235999822616577, 0.05000000074505806, 0.0010000000474974513, 0.0010000000474974513, 0.0010000000474974513, 0.05235999822616577, 0.05235999822616577, 0.05235999822616577, 0.05000000074505806, 0.0010000000474974513, 0.0010000000474974513, 0.0010000000474974513, 0.05235999822616577, 0.05235999822616577, 0.05235999822616577, 0.05000000074505806, 0.0010000000474974513, 0.0010000000474974513, 0.0010000000474974513, 0.05235999822616577, 0.05235999822616577, 0.05235999822616577, 0.05000000074505806, 0.0010000000474974513, 0.0010000000474974513, 0.0010000000474974513, 0.05235999822616577, 0.05235999822616577, 0.05235999822616577, 0.05000000074505806]
@@ -10,34 +22,192 @@ Passing Translation threshold: 0.5, angle threshold: 0.1745329201221466
 Regrasping Translation threshold: 0.20000000298023224, angle threshold: 0.2617993950843811
 Handover Translation threshold: 0.5, angle threshold: 0.3490658402442932
 INFO! No AMBF object namespace found. Attemping rediscovery in 1 second. Attempt:  0 / 5
-INFO! No AMBF object namespace found. Attemping rediscovery in 1 second. Attempt:  1 / 5
-INFO! No AMBF object namespace found. Attemping rediscovery in 1 second. Attempt:  2 / 5
-INFO! No AMBF object namespace found. Attemping rediscovery in 1 second. Attempt:  3 / 5
-INFO! No AMBF object namespace found. Attemping rediscovery in 1 second. Attempt:  4 / 5
-INFO! Found Common Object Namespace as:  
-Needle NAMED OBJECT NOT FOUND
-phantom/Entry1 NAMED OBJECT NOT FOUND
-phantom/Entry2 NAMED OBJECT NOT FOUND
-phantom/Entry3 NAMED OBJECT NOT FOUND
-phantom/Entry4 NAMED OBJECT NOT FOUND
-phantom/Exit1 NAMED OBJECT NOT FOUND
-phantom/Exit2 NAMED OBJECT NOT FOUND
-phantom/Exit3 NAMED OBJECT NOT FOUND
-phantom/Exit4 NAMED OBJECT NOT FOUND
-Traceback (most recent call last):
-  File "/home/manjunath/projects/suturing-project/experiments/eval_chain.py", line 212, in <module>
-    main()
-  File "/home/manjunath/projects/suturing-project/experiments/eval_chain.py", line 124, in main
-    env = SRC_low_level(seed=args.seed, render_mode="human", reward_type="sparse", threshold=limits,
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/manjunath/projects/SurgicAI/RL/Low_level_env_complete.py", line 89, in __init__
-    self.scene_offset = scene_offset(self.scene)
-                        ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/manjunath/projects/SurgicAI/RL/utils/scene_offset.py", line 26, in scene_offset
-    offset = scene.entry1_measured_cp().p - OLD_ENTRY1
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/scene.py", line 71, in entry1_measured_cp
-    return self._entry1.get_pose()
-           ^^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'NoneType' object has no attribute 'get_pose'
+INFO! Found Common Object Namespace as:  /ambf/env/
+scene offset vs old SRC (auto): [   0.0307003,    0.154711,    0.643126]
+psm1_target_ik NAMED OBJECT NOT FOUND
+psm1_palm_joint_ik NAMED OBJECT NOT FOUND
+psm1_target_fk NAMED OBJECT NOT FOUND
+kinematics loaded from /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/kinematic/psm_400006.json  and  /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/tool/LARGE_NEEDLE_DRIVER_400006.json
+psm2_target_ik NAMED OBJECT NOT FOUND
+psm2_palm_joint_ik NAMED OBJECT NOT FOUND
+psm2_target_fk NAMED OBJECT NOT FOUND
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+kinematics loaded from /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/kinematic/psm_400006.json  and  /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/tool/LARGE_NEEDLE_DRIVER_400006.json
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Initialized!!!
+loading Approach: /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Approach/TD3_BC/final_model.zip
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+loading Place: /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Place/TD3_BC/final_model.zip
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+loading Insert: /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Insert/TD3_BC/final_model.zip
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+loading Regrasp: /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Regrasp/TD3_BC/final_model.zip
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+loading Pullout: /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Pullout/TD3_BC/final_model.zip
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep   0 Approach pass steps  68 | start 4.800 cm 84.3 deg -> end 0.068 cm 2.9 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep   0 Place    pass steps  75 | start 3.324 cm 109.3 deg -> end 0.279 cm 22.1 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   0 Insert   pass steps  49 | start 1.337 cm 126.6 deg -> end 0.095 cm 8.7 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep   0 Regrasp  pass steps  67 | start 4.970 cm 62.8 deg -> end 0.135 cm 9.5 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   0 Pullout  FAIL steps 300 | start 3.791 cm 117.8 deg -> end 7.712 cm 128.7 deg
+episode   0 | failed at Pullout | running 0/1
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep   1 Approach pass steps  62 | start 4.304 cm 99.6 deg -> end 0.058 cm 1.3 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+  ep   1 Place    FAIL steps 300 | start 2.388 cm 125.5 deg -> end 3.690 cm 26.4 deg
+episode   1 | failed at Place | running 0/2
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep   2 Approach pass steps  44 | start 3.104 cm 105.7 deg -> end 0.069 cm 7.2 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   2 Place    FAIL steps 300 | start 2.728 cm 133.0 deg -> end 3.654 cm 25.2 deg
+episode   2 | failed at Place | running 0/3
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep   3 Approach pass steps  72 | start 5.132 cm 62.6 deg -> end 0.065 cm 0.9 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep   3 Place    pass steps  65 | start 3.528 cm 93.4 deg -> end 0.792 cm 19.4 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   3 Insert   pass steps  51 | start 1.376 cm 132.4 deg -> end 0.094 cm 9.0 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep   3 Regrasp  pass steps  67 | start 4.960 cm 60.0 deg -> end 0.144 cm 9.3 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   3 Pullout  FAIL steps 300 | start 3.797 cm 110.0 deg -> end 7.761 cm 128.5 deg
+episode   3 | failed at Pullout | running 0/4
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep   4 Approach pass steps  51 | start 3.597 cm 63.0 deg -> end 0.084 cm 2.8 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep   4 Place    pass steps  64 | start 2.455 cm 95.0 deg -> end 0.758 cm 21.1 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   4 Insert   pass steps  50 | start 1.376 cm 129.2 deg -> end 0.137 cm 8.6 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep   4 Regrasp  pass steps  67 | start 4.989 cm 62.4 deg -> end 0.153 cm 9.0 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   4 Pullout  FAIL steps 300 | start 3.778 cm 119.0 deg -> end 7.725 cm 129.2 deg
+episode   4 | failed at Pullout | running 0/5
+
+SUMMARY
+{
+  "algo": "TD3_BC",
+  "episodes": 5,
+  "first_episode": 0,
+  "seed": 42,
+  "limits": "paper",
+  "limits_cm_rad": [
+    0.10000000149011612,
+    0.1745299994945526,
+    0.5,
+    0.1745299994945526,
+    0.5,
+    0.1745299994945526,
+    0.20000000298023224,
+    0.26179999113082886,
+    0.5,
+    0.3490700125694275
+  ],
+  "step_source": "authors",
+  "max_steps_per_stage": 300,
+  "model_overrides": {},
+  "full_successes": 0,
+  "full_success_rate": 0.0,
+  "wilson95": [
+    0.0,
+    0.434
+  ],
+  "per_stage": {
+    "Approach": {
+      "reached": 5,
+      "passed": 5,
+      "rate_if_reached": 1.0
+    },
+    "Place": {
+      "reached": 5,
+      "passed": 3,
+      "rate_if_reached": 0.6
+    },
+    "Insert": {
+      "reached": 3,
+      "passed": 3,
+      "rate_if_reached": 1.0
+    },
+    "Regrasp": {
+      "reached": 3,
+      "passed": 3,
+      "rate_if_reached": 1.0
+    },
+    "Pullout": {
+      "reached": 3,
+      "passed": 0,
+      "rate_if_reached": 0.0
+    }
+  },
+  "seconds": 91.5,
+  "note": "fixed stage order, shipped single-seed checkpoints; the paper's 0.52 used a learned stage chooser"
+}
+
+logs: /home/manjunath/projects/suturing-project/results/chain_TD3_BC_paper_seed42_20261127_170217.jsonl and /home/manjunath/projects/suturing-project/results/chain_TD3_BC_paper_seed42_20261127_170217.summary.json
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
 terminate called without an active exception
