@@ -116,6 +116,9 @@ def main():
     from scene_profile import apply_scene
     apply_scene(args.scene)
 
+    # resolve --models paths before the chdir below, so relative paths work from where you ran the script
+    overrides = {k: os.path.abspath(os.path.expanduser(v)) for k, v in
+                 (kv.split("=", 1) for kv in args.models.split(","))} if args.models else {}
     rl_dir = os.path.join(os.path.expanduser(args.surgicai), "RL")
     out_dir = os.path.expanduser(args.out)
     os.makedirs(out_dir, exist_ok=True)
@@ -131,7 +134,6 @@ def main():
     env = SRC_low_level(seed=args.seed, render_mode="human", reward_type="sparse", threshold=limits,
                         max_episode_step=args.max_steps * len(STAGES), step_size=steps)
 
-    overrides = dict(kv.split("=", 1) for kv in args.models.split(",")) if args.models else {}
     mod_name, cls_name = MODEL_CLASSES[args.algo]
     model_cls = getattr(importlib.import_module(mod_name), cls_name)
     models = []
