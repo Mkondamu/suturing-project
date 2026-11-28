@@ -1,0 +1,43 @@
+scene profile: current | SIM_POS_DIV=1 | needle topic=/ambf/env/phantom/Needle/State | scene offset=auto
+limits (paper, cm/rad): [0.10000000149011612, 0.1745000034570694, 0.5, 0.1745000034570694, 0.5, 0.1745000034570694, 0.20000000298023224, 0.26179999113082886, 0.5, 0.3490999937057495]
+step size (authors): [0.0010000000474974513, 0.0010000000474974513, 0.0010000000474974513, 0.05235999822616577, 0.05235999822616577, 0.05235999822616577, 0.05000000074505806, 0.0010000000474974513, 0.0010000000474974513, 0.0010000000474974513, 0.05235999822616577, 0.05235999822616577, 0.05235999822616577, 0.05000000074505806, 0.0010000000474974513, 0.0010000000474974513, 0.0010000000474974513, 0.05235999822616577, 0.05235999822616577, 0.05235999822616577, 0.05000000074505806, 0.0010000000474974513, 0.0010000000474974513, 0.0010000000474974513, 0.05235999822616577, 0.05235999822616577, 0.05235999822616577, 0.05000000074505806, 0.0010000000474974513, 0.0010000000474974513, 0.0010000000474974513, 0.05235999822616577, 0.05235999822616577, 0.05235999822616577, 0.05000000074505806]
+max episode length is 1500
+Seed set
+reward type is sparse
+Grasping Translation threshold: 0.10000000149011612, angle threshold: 0.1745329201221466
+Inserting Translation threshold: 0.5, angle threshold: 0.1745329201221466
+Passing Translation threshold: 0.5, angle threshold: 0.1745329201221466
+Regrasping Translation threshold: 0.20000000298023224, angle threshold: 0.2617993950843811
+Handover Translation threshold: 0.5, angle threshold: 0.3490658402442932
+INFO! No AMBF object namespace found. Attemping rediscovery in 1 second. Attempt:  0 / 5
+INFO! No AMBF object namespace found. Attemping rediscovery in 1 second. Attempt:  1 / 5
+INFO! No AMBF object namespace found. Attemping rediscovery in 1 second. Attempt:  2 / 5
+INFO! No AMBF object namespace found. Attemping rediscovery in 1 second. Attempt:  3 / 5
+INFO! No AMBF object namespace found. Attemping rediscovery in 1 second. Attempt:  4 / 5
+INFO! Found Common Object Namespace as:  
+Needle NAMED OBJECT NOT FOUND
+phantom/Entry1 NAMED OBJECT NOT FOUND
+phantom/Entry2 NAMED OBJECT NOT FOUND
+phantom/Entry3 NAMED OBJECT NOT FOUND
+phantom/Entry4 NAMED OBJECT NOT FOUND
+phantom/Exit1 NAMED OBJECT NOT FOUND
+phantom/Exit2 NAMED OBJECT NOT FOUND
+phantom/Exit3 NAMED OBJECT NOT FOUND
+phantom/Exit4 NAMED OBJECT NOT FOUND
+Traceback (most recent call last):
+  File "/home/manjunath/projects/suturing-project/experiments/eval_chain.py", line 212, in <module>
+    main()
+  File "/home/manjunath/projects/suturing-project/experiments/eval_chain.py", line 124, in main
+    env = SRC_low_level(seed=args.seed, render_mode="human", reward_type="sparse", threshold=limits,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manjunath/projects/SurgicAI/RL/Low_level_env_complete.py", line 89, in __init__
+    self.scene_offset = scene_offset(self.scene)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manjunath/projects/SurgicAI/RL/utils/scene_offset.py", line 26, in scene_offset
+    offset = scene.entry1_measured_cp().p - OLD_ENTRY1
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/scene.py", line 71, in entry1_measured_cp
+    return self._entry1.get_pose()
+           ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_pose'
+terminate called without an active exception
