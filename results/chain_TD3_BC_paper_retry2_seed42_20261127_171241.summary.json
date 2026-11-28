@@ -1,0 +1,59 @@
+{
+  "algo": "TD3_BC",
+  "episodes": 50,
+  "first_episode": 0,
+  "seed": 42,
+  "limits": "paper",
+  "limits_cm_rad": [
+    0.10000000149011612,
+    0.1745299994945526,
+    0.5,
+    0.1745299994945526,
+    0.5,
+    0.1745299994945526,
+    0.20000000298023224,
+    0.26179999113082886,
+    0.5,
+    0.3490700125694275
+  ],
+  "step_source": "authors",
+  "max_steps_per_stage": 300,
+  "retries": 2,
+  "attempts_used": 92,
+  "model_overrides": {},
+  "full_successes": 4,
+  "full_success_rate": 0.08,
+  "wilson95": [
+    0.032,
+    0.188
+  ],
+  "per_stage": {
+    "Approach": {
+      "reached": 50,
+      "passed": 49,
+      "rate_if_reached": 0.98
+    },
+    "Place": {
+      "reached": 49,
+      "passed": 26,
+      "rate_if_reached": 0.531
+    },
+    "Insert": {
+      "reached": 26,
+      "passed": 24,
+      "rate_if_reached": 0.923
+    },
+    "Regrasp": {
+      "reached": 24,
+      "passed": 24,
+      "rate_if_reached": 1.0
+    },
+    "Pullout": {
+      "reached": 24,
+      "passed": 4,
+      "rate_if_reached": 0.167
+    }
+  },
+  "seconds": 1575.3,
+  "note": "fixed stage order, shipped single-seed checkpoints; the paper's 0.52 used a learned stage chooser"
+}
