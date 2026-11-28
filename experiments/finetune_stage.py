@@ -18,7 +18,7 @@ Training start seeds are 9_000_000 + 100_000 * seed + k, so they never overlap t
 (seed * 1000 + i). Every training episode is logged to <out>/train_episodes.jsonl.
 
 Run the matched-scene simulator first, then after `loadsurgicai`:
-    python3 finetune_stage.py --stage Pullout --starts chain --timesteps 30000
+    python3 finetune_stage.py --stage Pullout --starts chain --timesteps 20000
 and evaluate the result with
     python3 eval_chain.py --episodes 50 --limits paper --models Pullout=<out>/final_model.zip
 """
@@ -44,12 +44,14 @@ AUTHORS_STAGE_LIMITS = {"Approach": (0.3, 10), "Place": (0.5, 10), "Insert": (0.
 class ChainHandoffEnv(gym.Env):
     """Gym env whose episodes are the target stage, started from a live chain hand-off."""
 
-    def __init__(self, inner, stage_idx, upstream_models, max_steps, trans_tol, angle_tol_rad, log, train_seed):
+    def __init__(self, inner, stage_idx, upstream_models, max_steps, trans_tol, angle_tol_rad, log, train_seed,
+                 upstream_max_steps=150):
         self.inner = inner
         self.seed_base = TRAIN_SEED_BASE + train_seed * 100_000   # each training seed sees its own starts
         self.k = stage_idx                      # 0-based index into STAGES
         self.upstream = upstream_models         # frozen shipped policies for stages before k
         self.max_steps = max_steps
+        self.upstream_max_steps = upstream_max_steps
         self.trans_tol = trans_tol
         self.angle_tol = angle_tol_rad
         self.log = log
@@ -74,7 +76,7 @@ class ChainHandoffEnv(gym.Env):
         for j, model in enumerate(self.upstream):
             env.task_update(j + 1)
             obs = env.obs
-            for _ in range(self.max_steps):
+            for _ in range(self.upstream_max_steps):
                 action, _ = model.predict(obs, deterministic=True)
                 action[-1] = 0
                 obs, _, _, _, _ = env.step(action)
@@ -171,10 +173,14 @@ def main():
     ap.add_argument("--surgicai", default="~/projects/SurgicAI")
     ap.add_argument("--stage", default="Pullout", choices=STAGES[1:])
     ap.add_argument("--starts", default="chain", choices=["chain", "original"])
-    ap.add_argument("--timesteps", type=int, default=30000, help="environment steps of fine-tuning")
+    ap.add_argument("--timesteps", type=int, default=20000, help="environment steps of fine-tuning")
     ap.add_argument("--save-freq", type=int, default=5000)
     ap.add_argument("--seed", type=int, default=1, help="training seed (network init / noise); use 1..5")
-    ap.add_argument("--max-steps", type=int, default=300)
+    ap.add_argument("--max-steps", type=int, default=300, help="step limit of the stage being trained")
+    ap.add_argument("--upstream-max-steps", type=int, default=150,
+                    help="step limit for the frozen earlier stages when building a hand-off. In the Nov 27 chain "
+                         "runs every pass took at most 112 steps, so 150 drops no hand-off that would pass and "
+                         "saves time on failed draws")
     ap.add_argument("--trans-tol", type=float, default=None, help="training pass distance, cm (default: authors')")
     ap.add_argument("--angle-tol-deg", type=float, default=None, help="training pass angle, deg (default: authors')")
     ap.add_argument("--device", default="auto")
@@ -220,7 +226,8 @@ def main():
             path = os.path.join(rl_dir, "Evaluation_model", stage, "TD3_BC", "final_model.zip")
             print(f"frozen {stage}: {path}")
             upstream.append(TD3_BC.load(path, env=inner, device="cpu"))
-        env = ChainHandoffEnv(inner, k, upstream, args.max_steps, trans_tol, np.deg2rad(angle_deg), log, args.seed)
+        env = ChainHandoffEnv(inner, k, upstream, args.max_steps, trans_tol, np.deg2rad(angle_deg), log, args.seed,
+                              args.upstream_max_steps)
     else:
         module = importlib.import_module(f"{args.stage}_env")
         cls = getattr(module, f"SRC_{args.stage.lower()}")
