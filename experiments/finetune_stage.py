@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""Fine-tune one shipped SurgicAI stage policy (default Pullout) from the authors' checkpoint.
+
+This is the proposal's boundary-matching method (C) and its extra-training control (A'):
+  --starts chain     every training episode starts from a REAL hand-off: the shipped policies run
+                     Approach -> ... -> the stage before, on SurgicAI's chain env (SRC_low_level), and the
+                     stage being trained takes over from wherever they left the arms and needle.
+                     Episodes whose earlier stages fail are thrown away and a new start is drawn.
+  --starts original  the authors' own single-stage env (e.g. Pullout_env.SRC_pullout), i.e. the same
+                     starts the shipped policy was trained on. Same budget, so it is control A'.
+
+Both start from the shipped weights (model.set_parameters on Evaluation_model/<Stage>/TD3_BC/final_model.zip)
+and use the authors' TD3_HER_BC settings (algorithm_configs_online.py) with the authors' expert demos
+(Expert_traj/<Stage>/all_episodes_merged.pkl) kept in the BC loss, which anchors the policy to its
+original behaviour while it adapts.
+
+Training start seeds are 9_000_000 + 100_000 * seed + k, so they never overlap the evaluation starts of eval_chain.py
+(seed * 1000 + i). Every training episode is logged to <out>/train_episodes.jsonl.
+
+Run the matched-scene simulator first, then after `loadsurgicai`:
+    python3 finetune_stage.py --stage Pullout --starts chain --timesteps 30000
+and evaluate the result with
+    python3 eval_chain.py --episodes 50 --limits paper --models Pullout=<out>/final_model.zip
+"""
+import argparse
+import importlib
+import json
+import os
+import pickle
+import sys
+import time
+
+import gymnasium as gym
+import numpy as np
+
+from eval_chain import STAGES, load_limits, load_steps, errors
+
+TRAIN_SEED_BASE = 9_000_000
+# The authors' single-stage pass limits (RL/Env_info/<Stage>_noise_env_info), cm and deg.
+AUTHORS_STAGE_LIMITS = {"Approach": (0.3, 10), "Place": (0.5, 10), "Insert": (0.1, 5),
+                        "Regrasp": (0.1, 10), "Pullout": (0.5, 5)}
+
+
+class ChainHandoffEnv(gym.Env):
+    """Gym env whose episodes are the target stage, started from a live chain hand-off."""
+
+    def __init__(self, inner, stage_idx, upstream_models, max_steps, trans_tol, angle_tol_rad, log, train_seed):
+        self.inner = inner
+        self.seed_base = TRAIN_SEED_BASE + train_seed * 100_000   # each training seed sees its own starts
+        self.k = stage_idx                      # 0-based index into STAGES
+        self.upstream = upstream_models         # frozen shipped policies for stages before k
+        self.max_steps = max_steps
+        self.trans_tol = trans_tol
+        self.angle_tol = angle_tol_rad
+        self.log = log
+        self.observation_space = inner.observation_space
+        self.action_space = inner.action_space
+        self.draws = 0
+        self.episode = -1
+        self.t = 0
+        self.start = None
+        self.best = None
+
+    def compute_reward(self, achieved_goal, desired_goal, info=None):
+        a = np.asarray(achieved_goal).reshape(-1, 7)
+        d = np.asarray(desired_goal).reshape(-1, 7)
+        trans = np.linalg.norm(a[:, 0:3] - d[:, 0:3], axis=1)
+        ang = np.linalg.norm(a[:, 3:6] - d[:, 3:6], axis=1)
+        return np.where((trans <= self.trans_tol) & (ang <= self.angle_tol), 1.0, 0.0).astype(np.float32)
+
+    def _run_upstream(self):
+        """Run stages before k with the frozen policies. True if all of them passed."""
+        env = self.inner
+        for j, model in enumerate(self.upstream):
+            env.task_update(j + 1)
+            obs = env.obs
+            for _ in range(self.max_steps):
+                action, _ = model.predict(obs, deterministic=True)
+                action[-1] = 0
+                obs, _, _, _, _ = env.step(action)
+                if env.subtask_completion:
+                    break
+            if not env.subtask_completion:
+                return False, STAGES[j]
+        return True, None
+
+    def reset(self, seed=None, options=None):
+        self._finish_episode()
+        while True:
+            start_seed = self.seed_base + self.draws
+            self.draws += 1
+            np.random.seed(start_seed)
+            self.inner.reset()
+            ok, failed = self._run_upstream()
+            if ok:
+                break
+            self.log.write(json.dumps({"start_seed": start_seed, "discarded": True, "upstream_failed": failed}) + "\n")
+            self.log.flush()
+        # env.reset() and the needle draw use the global numpy RNG, and so does SB3's action noise:
+        # re-seed it per training seed so different --seed runs explore differently.
+        np.random.seed((start_seed * 7919 + 12345) % (2 ** 32))
+        self.inner.task_update(self.k + 1)      # as eval_chain.py: first obs is what the env holds at the switch
+        self.episode += 1
+        self.t = 0
+        self.start_seed = start_seed
+        self.start = None
+        self.best = None
+        self.passed = False
+        return self.inner.obs, {"is_success": False}
+
+    def step(self, action):
+        action = np.array(action, dtype=np.float32)
+        action[-1] = 0                          # jaw is scripted by the env, as in eval_chain.py
+        obs, _, _, _, _ = self.inner.step(action)
+        self.t += 1
+        trans, ang = errors(self.inner)
+        if self.t == 1:
+            self.start = (round(trans, 4), round(ang, 3))
+        if self.best is None or max(trans / self.trans_tol, np.radians(ang) / self.angle_tol) < self.best[2]:
+            self.best = (round(trans, 4), round(ang, 3), max(trans / self.trans_tol, np.radians(ang) / self.angle_tol))
+        reward = float(self.compute_reward(obs["achieved_goal"], obs["desired_goal"])[0])
+        terminated = bool(self.inner.subtask_completion)
+        self.passed = self.passed or terminated
+        truncated = (not terminated) and self.t >= self.max_steps
+        return obs, reward, terminated, truncated, {"is_success": terminated}
+
+    def _finish_episode(self):
+        if self.episode < 0 or self.start is None:
+            return
+        trans, ang = errors(self.inner)
+        self.log.write(json.dumps({
+            "episode": self.episode, "start_seed": self.start_seed, "passed": self.passed, "steps": self.t,
+            "start": self.start, "best": self.best[:2], "end": (round(trans, 4), round(ang, 3)),
+        }) + "\n")
+        self.log.flush()
+
+    def close(self):
+        self._finish_episode()
+
+
+class OriginalStartEnv(gym.Wrapper):
+    """The authors' single-stage env with jaw zeroed and a step limit, logged like ChainHandoffEnv."""
+
+    def __init__(self, inner, max_steps, log):
+        super().__init__(inner)
+        self.max_steps, self.log, self.t, self.episode, self.passed = max_steps, log, 0, -1, False
+
+    def compute_reward(self, achieved_goal, desired_goal, info=None):
+        return self.env.unwrapped.compute_reward(achieved_goal, desired_goal, info)
+
+    def reset(self, **kwargs):
+        if self.episode >= 0:
+            self.log.write(json.dumps({"episode": self.episode, "passed": self.passed, "steps": self.t}) + "\n")
+            self.log.flush()
+        self.episode += 1
+        self.t, self.passed = 0, False
+        return self.env.reset(**kwargs)
+
+    def step(self, action):
+        action = np.array(action, dtype=np.float32)
+        action[-1] = 0
+        obs, reward, terminated, truncated, info = self.env.step(action)
+        self.t += 1
+        self.passed = self.passed or bool(info.get("is_success", False))
+        truncated = truncated or (not terminated and self.t >= self.max_steps)
+        return obs, reward, terminated, truncated, info
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--surgicai", default="~/projects/SurgicAI")
+    ap.add_argument("--stage", default="Pullout", choices=STAGES[1:])
+    ap.add_argument("--starts", default="chain", choices=["chain", "original"])
+    ap.add_argument("--timesteps", type=int, default=30000, help="environment steps of fine-tuning")
+    ap.add_argument("--save-freq", type=int, default=5000)
+    ap.add_argument("--seed", type=int, default=1, help="training seed (network init / noise); use 1..5")
+    ap.add_argument("--max-steps", type=int, default=300)
+    ap.add_argument("--trans-tol", type=float, default=None, help="training pass distance, cm (default: authors')")
+    ap.add_argument("--angle-tol-deg", type=float, default=None, help="training pass angle, deg (default: authors')")
+    ap.add_argument("--device", default="auto")
+    ap.add_argument("--out", default="~/projects/suturing-project/results/finetune")
+    ap.add_argument("--scene", default="current", choices=["current", "authors"])
+    args = ap.parse_args()
+
+    from scene_profile import apply_scene
+    apply_scene(args.scene)
+
+    rl_dir = os.path.join(os.path.expanduser(args.surgicai), "RL")
+    os.chdir(rl_dir)
+    sys.path.insert(0, rl_dir)
+    from stable_baselines3.common.callbacks import CheckpointCallback
+    from stable_baselines3.common.utils import set_random_seed
+    from algorithm_configs_online import get_algorithm_config
+    set_random_seed(args.seed)
+
+    k = STAGES.index(args.stage)
+    d_trans, d_angle = AUTHORS_STAGE_LIMITS[args.stage]
+    trans_tol = args.trans_tol if args.trans_tol is not None else d_trans
+    angle_deg = args.angle_tol_deg if args.angle_tol_deg is not None else d_angle
+    stamp = time.strftime("%Y%m%d_%H%M%S")
+    out = os.path.join(os.path.expanduser(args.out), f"{args.stage}_{args.starts}_seed{args.seed}_{stamp}")
+    os.makedirs(out, exist_ok=True)
+    config = {**vars(args), "trans_tol_cm": trans_tol, "angle_tol_deg": angle_deg, "out_dir": out,
+              "train_seed_base": TRAIN_SEED_BASE}
+    with open(os.path.join(out, "config.json"), "w") as f:
+        json.dump(config, f, indent=2)
+    print(json.dumps(config, indent=2))
+    log = open(os.path.join(out, "train_episodes.jsonl"), "w")
+    steps1 = load_steps("authors", rl_dir)[:7]
+
+    if args.starts == "chain":
+        from Low_level_env_complete import SRC_low_level
+        limits = load_limits("paper", rl_dir)
+        limits[2 * k], limits[2 * k + 1] = trans_tol, np.deg2rad(angle_deg)
+        inner = SRC_low_level(seed=args.seed, render_mode="human", reward_type="sparse", threshold=limits,
+                              max_episode_step=10 ** 9, step_size=load_steps("authors", rl_dir))
+        from RL_algo.td3_BC import TD3_BC
+        upstream = []
+        for stage in STAGES[:k]:
+            path = os.path.join(rl_dir, "Evaluation_model", stage, "TD3_BC", "final_model.zip")
+            print(f"frozen {stage}: {path}")
+            upstream.append(TD3_BC.load(path, env=inner, device="cpu"))
+        env = ChainHandoffEnv(inner, k, upstream, args.max_steps, trans_tol, np.deg2rad(angle_deg), log, args.seed)
+    else:
+        module = importlib.import_module(f"{args.stage}_env")
+        cls = getattr(module, f"SRC_{args.stage.lower()}")
+        inner = cls(seed=args.seed, render_mode="human", reward_type="sparse",
+                    threshold=np.array([trans_tol, np.deg2rad(angle_deg)], dtype=np.float32),
+                    max_episode_step=args.max_steps, step_size=steps1)
+        env = OriginalStartEnv(inner, args.max_steps, log)
+
+    with open(os.path.join(rl_dir, "Expert_traj", args.stage, "all_episodes_merged.pkl"), "rb") as f:
+        expert = pickle.load(f)
+    cfg = get_algorithm_config("TD3_HER_BC", env, args.stage, "sparse", args.seed, expert)
+    params = {**cfg["params"], "tensorboard_log": None, "device": args.device}
+    model = cfg["class"](**params)
+    shipped = os.path.join(rl_dir, "Evaluation_model", args.stage, "TD3_BC", "final_model.zip")
+    model.set_parameters(shipped, exact_match=True, device=model.device)
+    print(f"started from shipped weights: {shipped}")
+
+    t0 = time.time()
+    model.learn(total_timesteps=args.timesteps, progress_bar=False,
+                callback=CheckpointCallback(save_freq=args.save_freq, save_path=os.path.join(out, "checkpoints"),
+                                            name_prefix="model"))
+    model.save(os.path.join(out, "final_model"))
+    env.close()
+    log.close()
+    print(f"\nfinal model: {os.path.join(out, 'final_model.zip')}  ({round(time.time() - t0)} s)")
+    print(f"evaluate:   python3 eval_chain.py --episodes 50 --limits paper "
+          f"--models {args.stage}={os.path.join(out, 'final_model.zip')}")
+
+
+if __name__ == "__main__":
+    main()
