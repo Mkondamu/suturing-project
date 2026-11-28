@@ -68,7 +68,10 @@ class ChainHandoffEnv(gym.Env):
         d = np.asarray(desired_goal).reshape(-1, 7)
         trans = np.linalg.norm(a[:, 0:3] - d[:, 0:3], axis=1)
         ang = np.linalg.norm(a[:, 3:6] - d[:, 3:6], axis=1)
-        return np.where((trans <= self.trans_tol) & (ang <= self.angle_tol), 1.0, 0.0).astype(np.float32)
+        # Same scale as the authors' single-stage envs (subtask_env.compute_reward, sparse): 0 on success,
+        # -1 otherwise. The shipped critic was trained on this scale; the chain env's 1/0 would shift every
+        # Q target by +1 per step and wreck the loaded critic (seed 1 of Nov 27 collapsed this way).
+        return np.where((trans <= self.trans_tol) & (ang <= self.angle_tol), 0.0, -1.0).astype(np.float32)
 
     def _run_upstream(self):
         """Run stages before k with the frozen policies. True if all of them passed."""
