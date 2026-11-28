@@ -186,6 +186,15 @@ def main():
                          "saves time on failed draws")
     ap.add_argument("--trans-tol", type=float, default=None, help="training pass distance, cm (default: authors')")
     ap.add_argument("--angle-tol-deg", type=float, default=None, help="training pass angle, deg (default: authors')")
+    ap.add_argument("--lr", type=float, default=1e-5,
+                    help="learning rate for fine-tuning (authors trained from scratch at 2e-4, too big to start "
+                         "from a trained policy: Nov 27-28 runs at 2e-4 collapsed within 4 episodes)")
+    ap.add_argument("--learning-starts", type=int, default=0,
+                    help="SB3 takes fully RANDOM actions for this many steps before using the policy "
+                         "(authors' default 100); 0 = act with the shipped policy from step 1")
+    ap.add_argument("--actor-freeze-steps", type=int, default=3000,
+                    help="train only the critic for this many env steps, so it adapts to the new starts before "
+                         "the actor is allowed to change")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--out", default="~/projects/suturing-project/results/finetune")
     ap.add_argument("--scene", default="current", choices=["current", "authors"])
@@ -242,16 +251,40 @@ def main():
     with open(os.path.join(rl_dir, "Expert_traj", args.stage, "all_episodes_merged.pkl"), "rb") as f:
         expert = pickle.load(f)
     cfg = get_algorithm_config("TD3_HER_BC", env, args.stage, "sparse", args.seed, expert)
-    params = {**cfg["params"], "tensorboard_log": None, "device": args.device}
+    params = {**cfg["params"], "tensorboard_log": None, "device": args.device,
+              "learning_rate": args.lr, "learning_starts": args.learning_starts}
     model = cfg["class"](**params)
     shipped = os.path.join(rl_dir, "Evaluation_model", args.stage, "TD3_BC", "final_model.zip")
     model.set_parameters(shipped, exact_match=True, device=model.device)
     print(f"started from shipped weights: {shipped}")
 
+    from stable_baselines3.common.callbacks import BaseCallback, CallbackList
+
+    class FreezeActor(BaseCallback):
+        """Make actor optimizer steps no-ops until --actor-freeze-steps env steps have passed."""
+        def __init__(self, steps):
+            super().__init__()
+            self.steps, self.real_step = steps, None
+
+        def _on_training_start(self):
+            if self.steps > 0:
+                self.real_step = self.model.actor.optimizer.step
+                self.model.actor.optimizer.step = lambda *a, **k: None
+                print(f"actor frozen for the first {self.steps} steps (critic-only updates)")
+
+        def _on_step(self):
+            if self.real_step is not None and self.num_timesteps >= self.steps:
+                self.model.actor.optimizer.step = self.real_step
+                self.real_step = None
+                print(f"actor unfrozen at step {self.num_timesteps}")
+            return True
+
     t0 = time.time()
     model.learn(total_timesteps=args.timesteps, progress_bar=False,
-                callback=CheckpointCallback(save_freq=args.save_freq, save_path=os.path.join(out, "checkpoints"),
-                                            name_prefix="model"))
+                callback=CallbackList([FreezeActor(args.actor_freeze_steps),
+                                       CheckpointCallback(save_freq=args.save_freq,
+                                                          save_path=os.path.join(out, "checkpoints"),
+                                                          name_prefix="model")]))
     model.save(os.path.join(out, "final_model"))
     env.close()
     log.close()
