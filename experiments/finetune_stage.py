@@ -41,6 +41,27 @@ AUTHORS_STAGE_LIMITS = {"Approach": (0.3, 10), "Place": (0.5, 10), "Insert": (0.
                         "Regrasp": (0.1, 10), "Pullout": (0.5, 5)}
 
 
+def stage_reward(achieved_goal, desired_goal, kind, trans_tol, angle_tol):
+    """Reward for a batch of goals (cm, rad), shared by both training envs and HER relabelling.
+    sparse  0 on pass, -1 otherwise (authors' default)
+    dense   -(dist/100 + angle/10), the authors' subtask_env dense reward
+    shaped  dense, plus +0.5 within 2x the pass limits and another +0.5 within the pass limits
+            (so +1 per step once it would pass): "closer is better, very close is much better"
+    """
+    a = np.asarray(achieved_goal).reshape(-1, 7)
+    d = np.asarray(desired_goal).reshape(-1, 7)
+    trans = np.linalg.norm(a[:, 0:3] - d[:, 0:3], axis=1)
+    ang = np.linalg.norm(a[:, 3:6] - d[:, 3:6], axis=1)
+    inside = (trans <= trans_tol) & (ang <= angle_tol)
+    if kind == "sparse":
+        return np.where(inside, 0.0, -1.0).astype(np.float32)
+    r = -(trans / 100 + ang / 10)
+    if kind == "shaped":
+        near = (trans <= 2 * trans_tol) & (ang <= 2 * angle_tol)
+        r = r + 0.5 * near + 0.5 * inside
+    return r.astype(np.float32)
+
+
 class ChainHandoffEnv(gym.Env):
     """Gym env whose episodes are the target stage, started from a live chain hand-off."""
 
@@ -65,18 +86,9 @@ class ChainHandoffEnv(gym.Env):
         self.best = None
 
     def compute_reward(self, achieved_goal, desired_goal, info=None):
-        a = np.asarray(achieved_goal).reshape(-1, 7)
-        d = np.asarray(desired_goal).reshape(-1, 7)
-        trans = np.linalg.norm(a[:, 0:3] - d[:, 0:3], axis=1)
-        ang = np.linalg.norm(a[:, 3:6] - d[:, 3:6], axis=1)
-        if self.reward_type == "dense":
-            # The authors' dense reward (subtask_env.compute_reward), also the scale of the expert demos'
-            # stored rewards. It pays for getting closer, so it gives a signal even when nothing passes.
-            return (-(trans / 100 + ang / 10)).astype(np.float32)
-        # Same scale as the authors' single-stage envs (subtask_env.compute_reward, sparse): 0 on success,
-        # -1 otherwise. The shipped critic was trained on this scale; the chain env's 1/0 would shift every
-        # Q target by +1 per step and wreck the loaded critic (seed 1 of Nov 27 collapsed this way).
-        return np.where((trans <= self.trans_tol) & (ang <= self.angle_tol), 0.0, -1.0).astype(np.float32)
+        # sparse is the authors' single-stage scale (0/-1), not the chain env's 1/0, which would shift every
+        # Q target by +1 per step (seed 1 of Nov 27 collapsed this way)
+        return stage_reward(achieved_goal, desired_goal, self.reward_type, self.trans_tol, self.angle_tol)
 
     def _run_upstream(self):
         """Run stages before k with the frozen policies. True if all of them passed."""
@@ -151,12 +163,13 @@ class ChainHandoffEnv(gym.Env):
 class OriginalStartEnv(gym.Wrapper):
     """The authors' single-stage env with jaw zeroed and a step limit, logged like ChainHandoffEnv."""
 
-    def __init__(self, inner, max_steps, log):
+    def __init__(self, inner, max_steps, log, reward_type="sparse", trans_tol=None, angle_tol_rad=None):
         super().__init__(inner)
         self.max_steps, self.log, self.t, self.episode, self.passed = max_steps, log, 0, -1, False
+        self.reward_type, self.trans_tol, self.angle_tol = reward_type, trans_tol, angle_tol_rad
 
     def compute_reward(self, achieved_goal, desired_goal, info=None):
-        return self.env.unwrapped.compute_reward(achieved_goal, desired_goal, info)
+        return stage_reward(achieved_goal, desired_goal, self.reward_type, self.trans_tol, self.angle_tol)
 
     def reset(self, **kwargs):
         if self.episode >= 0:
@@ -170,6 +183,7 @@ class OriginalStartEnv(gym.Wrapper):
         action = np.array(action, dtype=np.float32)
         action[-1] = 0
         obs, reward, terminated, truncated, info = self.env.step(action)
+        reward = float(self.compute_reward(obs["achieved_goal"], obs["desired_goal"])[0])
         self.t += 1
         self.passed = self.passed or bool(info.get("is_success", False))
         truncated = truncated or (not terminated and self.t >= self.max_steps)
@@ -200,9 +214,10 @@ def main():
     ap.add_argument("--actor-freeze-steps", type=int, default=0,
                     help="train only the critic for this many env steps, so it adapts to the new starts before "
                          "the actor is allowed to change")
-    ap.add_argument("--reward", default="sparse", choices=["sparse", "dense"],
+    ap.add_argument("--reward", default="sparse", choices=["sparse", "dense", "shaped"],
                     help="sparse: 0 on pass, -1 otherwise (authors' default). dense: -(dist/100 + angle/10), the "
-                         "authors' dense reward; their own chain (Low_env_init.py) loaded dense-reward Approach, "
+                         "authors' dense reward. shaped: dense plus +0.5 within 2x the pass limits and +0.5 more "
+                         "within them; their own chain (Low_env_init.py) loaded dense-reward Approach, "
                          "Regrasp and Pullout policies that were never released")
     ap.add_argument("--init", default="TD3_HER_BC", choices=["TD3_HER_BC", "TD3_BC", "none"],
                     help="which shipped checkpoint to start from. TD3_HER_BC (default) was trained with these exact "
@@ -230,7 +245,7 @@ def main():
     trans_tol = args.trans_tol if args.trans_tol is not None else d_trans
     angle_deg = args.angle_tol_deg if args.angle_tol_deg is not None else d_angle
     stamp = time.strftime("%Y%m%d_%H%M%S")
-    out = os.path.join(os.path.expanduser(args.out), f"{args.stage}_{args.starts}{'_dense' if args.reward == 'dense' else ''}"
+    out = os.path.join(os.path.expanduser(args.out), f"{args.stage}_{args.starts}{'' if args.reward == 'sparse' else '_' + args.reward}"
                        f"{'_scratch' if args.init == 'none' else ''}_seed{args.seed}_{stamp}")
     os.makedirs(out, exist_ok=True)
     config = {**vars(args), "trans_tol_cm": trans_tol, "angle_tol_deg": angle_deg, "out_dir": out,
@@ -258,14 +273,15 @@ def main():
     else:
         module = importlib.import_module(f"{args.stage}_env")
         cls = getattr(module, f"SRC_{args.stage.lower()}")
-        inner = cls(seed=args.seed, render_mode="human", reward_type=args.reward,
+        inner = cls(seed=args.seed, render_mode="human", reward_type="sparse",
                     threshold=np.array([trans_tol, np.deg2rad(angle_deg)], dtype=np.float32),
                     max_episode_step=args.max_steps, step_size=steps1)
-        env = OriginalStartEnv(inner, args.max_steps, log)
+        env = OriginalStartEnv(inner, args.max_steps, log, args.reward, trans_tol, np.deg2rad(angle_deg))
 
     with open(os.path.join(rl_dir, "Expert_traj", args.stage, "all_episodes_merged.pkl"), "rb") as f:
         expert = pickle.load(f)
-    cfg = get_algorithm_config("TD3_HER_BC", env, args.stage, args.reward, args.seed, expert)
+    cfg = get_algorithm_config("TD3_HER_BC", env, args.stage, "sparse" if args.reward == "sparse" else "dense",
+                               args.seed, expert)
     params = {**cfg["params"], "tensorboard_log": None, "device": args.device,
               "learning_rate": args.lr, "learning_starts": args.learning_starts}
     model = cfg["class"](**params)
