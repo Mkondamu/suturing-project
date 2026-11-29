@@ -45,8 +45,9 @@ class ChainHandoffEnv(gym.Env):
     """Gym env whose episodes are the target stage, started from a live chain hand-off."""
 
     def __init__(self, inner, stage_idx, upstream_models, max_steps, trans_tol, angle_tol_rad, log, train_seed,
-                 upstream_max_steps=150):
+                 upstream_max_steps=150, reward_type="sparse"):
         self.inner = inner
+        self.reward_type = reward_type
         self.seed_base = TRAIN_SEED_BASE + train_seed * 100_000   # each training seed sees its own starts
         self.k = stage_idx                      # 0-based index into STAGES
         self.upstream = upstream_models         # frozen shipped policies for stages before k
@@ -68,6 +69,10 @@ class ChainHandoffEnv(gym.Env):
         d = np.asarray(desired_goal).reshape(-1, 7)
         trans = np.linalg.norm(a[:, 0:3] - d[:, 0:3], axis=1)
         ang = np.linalg.norm(a[:, 3:6] - d[:, 3:6], axis=1)
+        if self.reward_type == "dense":
+            # The authors' dense reward (subtask_env.compute_reward), also the scale of the expert demos'
+            # stored rewards. It pays for getting closer, so it gives a signal even when nothing passes.
+            return (-(trans / 100 + ang / 10)).astype(np.float32)
         # Same scale as the authors' single-stage envs (subtask_env.compute_reward, sparse): 0 on success,
         # -1 otherwise. The shipped critic was trained on this scale; the chain env's 1/0 would shift every
         # Q target by +1 per step and wreck the loaded critic (seed 1 of Nov 27 collapsed this way).
@@ -195,7 +200,11 @@ def main():
     ap.add_argument("--actor-freeze-steps", type=int, default=0,
                     help="train only the critic for this many env steps, so it adapts to the new starts before "
                          "the actor is allowed to change")
-    ap.add_argument("--init", default="TD3_HER_BC", choices=["TD3_HER_BC", "TD3_BC"],
+    ap.add_argument("--reward", default="sparse", choices=["sparse", "dense"],
+                    help="sparse: 0 on pass, -1 otherwise (authors' default). dense: -(dist/100 + angle/10), the "
+                         "authors' dense reward; their own chain (Low_env_init.py) loaded dense-reward Approach, "
+                         "Regrasp and Pullout policies that were never released")
+    ap.add_argument("--init", default="TD3_HER_BC", choices=["TD3_HER_BC", "TD3_BC", "none"],
                     help="which shipped checkpoint to start from. TD3_HER_BC (default) was trained with these exact "
                          "settings and has a trained critic. The shipped TD3_BC was trained with demo_ratio=1.0, "
                          "which in td3_BC.train skips the critic entirely (pure behaviour cloning): its critic is "
@@ -221,7 +230,8 @@ def main():
     trans_tol = args.trans_tol if args.trans_tol is not None else d_trans
     angle_deg = args.angle_tol_deg if args.angle_tol_deg is not None else d_angle
     stamp = time.strftime("%Y%m%d_%H%M%S")
-    out = os.path.join(os.path.expanduser(args.out), f"{args.stage}_{args.starts}_seed{args.seed}_{stamp}")
+    out = os.path.join(os.path.expanduser(args.out), f"{args.stage}_{args.starts}{'_dense' if args.reward == 'dense' else ''}"
+                       f"{'_scratch' if args.init == 'none' else ''}_seed{args.seed}_{stamp}")
     os.makedirs(out, exist_ok=True)
     config = {**vars(args), "trans_tol_cm": trans_tol, "angle_tol_deg": angle_deg, "out_dir": out,
               "train_seed_base": TRAIN_SEED_BASE}
@@ -244,24 +254,27 @@ def main():
             print(f"frozen {stage}: {path}")
             upstream.append(TD3_BC.load(path, env=inner, device="cpu"))
         env = ChainHandoffEnv(inner, k, upstream, args.max_steps, trans_tol, np.deg2rad(angle_deg), log, args.seed,
-                              args.upstream_max_steps)
+                              args.upstream_max_steps, args.reward)
     else:
         module = importlib.import_module(f"{args.stage}_env")
         cls = getattr(module, f"SRC_{args.stage.lower()}")
-        inner = cls(seed=args.seed, render_mode="human", reward_type="sparse",
+        inner = cls(seed=args.seed, render_mode="human", reward_type=args.reward,
                     threshold=np.array([trans_tol, np.deg2rad(angle_deg)], dtype=np.float32),
                     max_episode_step=args.max_steps, step_size=steps1)
         env = OriginalStartEnv(inner, args.max_steps, log)
 
     with open(os.path.join(rl_dir, "Expert_traj", args.stage, "all_episodes_merged.pkl"), "rb") as f:
         expert = pickle.load(f)
-    cfg = get_algorithm_config("TD3_HER_BC", env, args.stage, "sparse", args.seed, expert)
+    cfg = get_algorithm_config("TD3_HER_BC", env, args.stage, args.reward, args.seed, expert)
     params = {**cfg["params"], "tensorboard_log": None, "device": args.device,
               "learning_rate": args.lr, "learning_starts": args.learning_starts}
     model = cfg["class"](**params)
-    shipped = os.path.join(rl_dir, "Evaluation_model", args.stage, args.init, "final_model.zip")
-    model.set_parameters(shipped, exact_match=True, device=model.device)
-    print(f"started from shipped weights: {shipped}")
+    if args.init == "none":
+        print("training from scratch (no shipped weights), as the authors trained each stage")
+    else:
+        shipped = os.path.join(rl_dir, "Evaluation_model", args.stage, args.init, "final_model.zip")
+        model.set_parameters(shipped, exact_match=True, device=model.device)
+        print(f"started from shipped weights: {shipped}")
 
     from stable_baselines3.common.callbacks import BaseCallback, CallbackList
 
