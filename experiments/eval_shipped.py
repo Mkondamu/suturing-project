@@ -64,6 +64,9 @@ def main():
                     help="authors = 1 mm / 3 deg / 0.05 jaw per action, as in SurgicAI RL_training_online.py and "
                          "Model_evaluation.py; env_info = Env_info/<Task>_noise_env_info (0.5 mm / 2 deg), used before Nov 27")
     ap.add_argument("--seed", type=int, default=42, help="evaluation seed")
+    ap.add_argument("--model", default=None,
+                    help="evaluate this .zip instead of the shipped Evaluation_model/<task>/<algo>/final_model.zip "
+                         "(e.g. a model from finetune_stage.py); --algo must name its class (TD3_HER_BC or TD3_BC)")
     ap.add_argument("--out", default="~/projects/suturing-project/results", help="folder for the logs")
     ap.add_argument("--scene", default="current", choices=["current", "authors"],
                     help="current = today's SRC scene; authors = the authors' old SRC fork scene")
@@ -80,6 +83,7 @@ def main():
     out_dir = os.path.expanduser(args.out)
     os.makedirs(out_dir, exist_ok=True)
     # SurgicAI's scripts import each other by bare name, so run from the RL folder
+    model_override = os.path.abspath(os.path.expanduser(args.model)) if args.model else None  # before chdir
     os.chdir(rl_dir)
     sys.path.insert(0, rl_dir)
 
@@ -108,12 +112,13 @@ def main():
                       threshold=threshold, max_episode_step=args.max_steps, step_size=step_size)
 
         mod_name, cls_name = MODEL_CLASSES[args.algo]
-        model_path = os.path.join(rl_dir, "Evaluation_model", args.task, args.algo, "final_model.zip")
+        model_path = model_override or os.path.join(rl_dir, "Evaluation_model", args.task, args.algo,
+                                                    "final_model.zip")
         print(f"loading {model_path}")
         model = getattr(importlib.import_module(mod_name), cls_name).load(model_path, env=env, device="cpu")
 
         stamp = time.strftime("%Y%m%d_%H%M%S")
-        base = os.path.join(out_dir, f"{args.task}_{args.algo}_seed{args.seed}_{stamp}")
+        base = os.path.join(out_dir, f"{args.task}_{args.algo}{'_custom' if model_override else ''}_seed{args.seed}_{stamp}")
         successes, steps_used, lengths = 0, [], []
         t_start = time.time()
         with open(base + ".jsonl", "w") as log:
@@ -146,7 +151,7 @@ def main():
         n = args.episodes
         lo, hi = wilson_interval(successes, n)
         summary = {
-            "task": args.task, "algo": args.algo, "episodes": n, "eval_seed": args.seed,
+            "task": args.task, "algo": args.algo, "model_path": model_path, "episodes": n, "eval_seed": args.seed,
             "threshold_cm_deg": [threshold[0], round(float(np.degrees(threshold[1])), 2)],
             "successes": successes, "success_rate": successes / n, "wilson95": [round(lo, 3), round(hi, 3)],
             "mean_steps": float(np.mean(steps_used)),
