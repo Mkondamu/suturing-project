@@ -1,0 +1,63 @@
+{
+  "algo": "TD3_BC",
+  "episodes": 50,
+  "first_episode": 0,
+  "seed": 42,
+  "limits": "paper",
+  "limits_cm_rad": [
+    0.10000000149011612,
+    0.1745299994945526,
+    0.5,
+    0.1745299994945526,
+    0.5,
+    0.1745299994945526,
+    0.20000000298023224,
+    0.26179999113082886,
+    0.5,
+    0.3490700125694275
+  ],
+  "step_source": "authors",
+  "max_steps_per_stage": 300,
+  "retries": 0,
+  "attempts_used": 0,
+  "backup": 3,
+  "backups_used": 42,
+  "model_overrides": {
+    "Pullout": "/home/manjunath/projects/SurgicAI/RL/Evaluation_model/Pullout/TD3_HER_BC/final_model.zip"
+  },
+  "full_successes": 7,
+  "full_success_rate": 0.14,
+  "wilson95": [
+    0.07,
+    0.262
+  ],
+  "per_stage": {
+    "Approach": {
+      "reached": 50,
+      "passed": 49,
+      "rate_if_reached": 0.98
+    },
+    "Place": {
+      "reached": 49,
+      "passed": 26,
+      "rate_if_reached": 0.531
+    },
+    "Insert": {
+      "reached": 26,
+      "passed": 26,
+      "rate_if_reached": 1.0
+    },
+    "Regrasp": {
+      "reached": 26,
+      "passed": 26,
+      "rate_if_reached": 1.0
+    },
+    "Pullout": {
+      "reached": 26,
+      "passed": 7,
+      "rate_if_reached": 0.269
+    }
+  },
+  "seconds": 1163.8,
+  "note": "fixed stage order, shipped single-seed checkpoints; the paper's 0.52 used a learned stage chooser"
+}
