@@ -1,0 +1,22 @@
+{
+  "task": "Pullout",
+  "algo": "TD3_HER_BC",
+  "model_path": "/home/manjunath/projects/SurgicAI/RL/Evaluation_model/Pullout/TD3_HER_BC/final_model.zip",
+  "episodes": 10,
+  "eval_seed": 42,
+  "threshold_cm_deg": [
+    0.5,
+    5.0
+  ],
+  "successes": 1,
+  "success_rate": 0.1,
+  "wilson95": [
+    0.018,
+    0.404
+  ],
+  "mean_steps": 276.2,
+  "mean_path_mm_successful": 47.95713364332914,
+  "seconds": 137.3,
+  "authors_reported_5_seed_mean": "Success Rate: 1.00 \u00b1 0.00",
+  "note": "one shipped checkpoint, one evaluation seed; the authors' number averages 5 trained seeds"
+}
