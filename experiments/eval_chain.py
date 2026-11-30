@@ -22,6 +22,9 @@ Action step (--step-source):
 --retries N gives each episode N extra stage attempts, a simple stand-in for the paper's unreleased
 high-level controller, which re-chooses a stage after every try (High_level_env.py: up to 200 steps a try).
 
+--backup N is our scripted stage chooser: when Place or Pullout fails, the chain steps back to Approach or
+Regrasp for a fresh hand-off and then goes forward again, at most N times per episode (no training needed).
+
 --trace writes every step to <base>.trace.jsonl (commanded vs measured pose of the active arm, needle
 pose, action), to see where a stage goes wrong. Use it on a few episodes, e.g. --first 0 --episodes 5.
 
@@ -40,6 +43,10 @@ import numpy as np
 from eval_shipped import MODEL_CLASSES, wilson_interval
 
 STAGES = ["Approach", "Place", "Insert", "Regrasp", "Pullout"]  # env task 1..5
+# --backup: when one of these stages fails, redo the stage before it to get a fresh hand-off, then try again.
+# Place -> Approach: re-grasp the needle (task_update(1) opens the jaw). Pullout -> Regrasp: re-grasp the tip.
+# Insert and Regrasp are not backed up: the needle is already through the tissue.
+BACKUP = {"Place": "Approach", "Pullout": "Regrasp"}
 PAPER_LIMITS = [0.1, 10, 0.5, 10, 0.5, 10, 0.2, 15, 0.5, 20]  # cm, deg per stage
 
 
@@ -108,6 +115,10 @@ def main():
                     help="extra attempts per episode (shared by all stages): a failed stage is re-entered from "
                          "where it stopped, with its goal recomputed and a fresh --max-steps budget. "
                          "0 = one try per stage (the baseline)")
+    ap.add_argument("--backup", type=int, default=0,
+                    help="scripted stage chooser (our stand-in for the paper's unreleased controller): up to N times "
+                         "per episode, a failed Place or Pullout sends the chain back one stage (Approach or Regrasp) "
+                         "for a fresh hand-off, then forward again. 0 = off")
     ap.add_argument("--trace", action="store_true",
                     help="also write every step (commanded vs measured arm pose, needle) to <base>.trace.jsonl")
     ap.add_argument("--scene", default="current", choices=["current", "authors"])
@@ -144,12 +155,13 @@ def main():
         models.append(model_cls.load(path, env=env, device=args.device))
 
     stamp = time.strftime("%Y%m%d_%H%M%S")
-    tag = f"_retry{args.retries}" if args.retries else ""
+    tag = (f"_retry{args.retries}" if args.retries else "") + (f"_backup{args.backup}" if args.backup else "")
     base = os.path.join(out_dir, f"chain_{args.algo}_{args.limits}{tag}_seed{args.seed}_{stamp}")
     reached = [0] * len(STAGES)
     passed = [0] * len(STAGES)
     full = 0
     attempts_used = 0
+    backups_used = 0
     t0 = time.time()
     trace = open(base + ".trace.jsonl", "w") if args.trace else None
     with open(base + ".jsonl", "w") as log:
@@ -159,42 +171,55 @@ def main():
             obs, _ = env.reset()
             record = {"episode": ep, "start_seed": start_seed, "stages": []}
             retries_left = args.retries
-            for k, stage in enumerate(STAGES):
-                task = k + 1
-                reached[k] += 1
-                attempt = 0
-                while True:
-                    if attempt > 0:
-                        env.task = 0  # force task_update to re-enter: resets task_step, so the goal is recomputed
-                    env.task_update(task)
-                    obs = env.obs
-                    start, ok, used = None, False, 0
-                    for t in range(args.max_steps):
-                        action, _ = models[k].predict(obs, deterministic=True)
-                        action[-1] = 0  # as the authors' Low_env_init.py: jaw is scripted by the env
-                        obs, _, _, _, _ = env.step(action)
-                        used = t + 1
-                        if trace:
-                            trace.write(json.dumps({"episode": ep, "stage": stage, "attempt": attempt,
-                                                    **trace_row(env, t, action)}) + "\n")
-                        if t == 0:
-                            start = snapshot(env)
-                        if env.subtask_completion:
-                            ok = True
-                            break
-                    end = snapshot(env)
-                    record["stages"].append({"stage": stage, "attempt": attempt, "passed": ok, "steps": used,
-                                             "start": start, "end": end})
-                    print(f"  ep {ep:3d} {stage:8s} try {attempt} {'pass' if ok else 'FAIL'} steps {used:3d} | "
-                          f"start {start['trans_cm']:.3f} cm {start['angle_deg']:.1f} deg -> "
-                          f"end {end['trans_cm']:.3f} cm {end['angle_deg']:.1f} deg")
-                    if ok or retries_left == 0:
+            backups_left = args.backup
+            tries = [0] * len(STAGES)          # attempts of each stage in this episode
+            ever_reached, ever_passed = set(), set()
+            k, ok = 0, False
+            while k < len(STAGES):
+                stage, task = STAGES[k], k + 1
+                ever_reached.add(k)
+                attempt = tries[k]
+                tries[k] += 1
+                if attempt > 0 and env.task == task:
+                    env.task = 0  # same stage again: force task_update to re-enter, so the goal is recomputed
+                env.task_update(task)
+                obs = env.obs
+                start, ok, used = None, False, 0
+                for t in range(args.max_steps):
+                    action, _ = models[k].predict(obs, deterministic=True)
+                    action[-1] = 0  # as the authors' Low_env_init.py: jaw is scripted by the env
+                    obs, _, _, _, _ = env.step(action)
+                    used = t + 1
+                    if trace:
+                        trace.write(json.dumps({"episode": ep, "stage": stage, "attempt": attempt,
+                                                **trace_row(env, t, action)}) + "\n")
+                    if t == 0:
+                        start = snapshot(env)
+                    if env.subtask_completion:
+                        ok = True
                         break
+                end = snapshot(env)
+                record["stages"].append({"stage": stage, "attempt": attempt, "passed": ok, "steps": used,
+                                         "start": start, "end": end})
+                print(f"  ep {ep:3d} {stage:8s} try {attempt} {'pass' if ok else 'FAIL'} steps {used:3d} | "
+                      f"start {start['trans_cm']:.3f} cm {start['angle_deg']:.1f} deg -> "
+                      f"end {end['trans_cm']:.3f} cm {end['angle_deg']:.1f} deg")
+                if ok:
+                    ever_passed.add(k)
+                    k += 1
+                elif backups_left > 0 and stage in BACKUP:
+                    backups_left -= 1
+                    print(f"  ep {ep:3d} back up: {stage} failed, redo {BACKUP[stage]} for a fresh hand-off")
+                    k = STAGES.index(BACKUP[stage])
+                elif retries_left > 0:
                     retries_left -= 1
-                    attempt += 1
-                if not ok:
+                else:
                     break
-                passed[k] += 1
+            for i in ever_reached:
+                reached[i] += 1
+            for i in ever_passed:
+                passed[i] += 1
+            backups_used += args.backup - backups_left
             attempts_used += args.retries - retries_left
             success = record["stages"][-1]["stage"] == STAGES[-1] and record["stages"][-1]["passed"]
             full += int(success)
@@ -216,10 +241,10 @@ def main():
         "algo": args.algo, "episodes": n, "first_episode": args.first, "seed": args.seed,
         "limits": args.limits, "limits_cm_rad": limits.round(5).tolist(),
         "step_source": args.step_source, "max_steps_per_stage": args.max_steps, "retries": args.retries,
-        "attempts_used": attempts_used,
+        "attempts_used": attempts_used, "backup": args.backup, "backups_used": backups_used,
         "model_overrides": overrides,
         "full_successes": full, "full_success_rate": full / n, "wilson95": [round(lo, 3), round(hi, 3)],
-        "per_stage": {s: {"reached": reached[i], "passed": passed[i],
+        "per_stage": {s: {"reached": reached[i], "passed": passed[i],  # episodes that ever reached / passed it
                           "rate_if_reached": round(passed[i] / reached[i], 3) if reached[i] else None}
                       for i, s in enumerate(STAGES)},
         "seconds": round(time.time() - t0, 1),
