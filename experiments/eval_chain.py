@@ -25,6 +25,9 @@ high-level controller, which re-chooses a stage after every try (High_level_env.
 --backup N is our scripted stage chooser: when Place or Pullout fails, the chain steps back to Approach or
 Regrasp for a fresh hand-off and then goes forward again, at most N times per episode (no training needed).
 
+--rewind N is controller v2: a failed Place or Pullout moves its arm back to its pose at the start of the stage,
+gripper still closed (opening it lost the needle every time under --backup), with tries capped at --try-steps.
+
 --trace writes every step to <base>.trace.jsonl (commanded vs measured pose of the active arm, needle
 pose, action), to see where a stage goes wrong. Use it on a few episodes, e.g. --first 0 --episodes 5.
 
@@ -47,6 +50,10 @@ STAGES = ["Approach", "Place", "Insert", "Regrasp", "Pullout"]  # env task 1..5
 # Place -> Approach: re-grasp the needle (task_update(1) opens the jaw). Pullout -> Regrasp: re-grasp the tip.
 # Insert and Regrasp are not backed up: the needle is already through the tissue.
 BACKUP = {"Place": "Approach", "Pullout": "Regrasp"}
+# --rewind (controller v2): when one of these stages fails, move the active arm back to where it was when the stage
+# started, WITHOUT opening the gripper, and try the stage again. Built from the Nov 30 --backup run: every
+# step-back that opened the jaw lost the needle (re-Approach 0/23, re-Regrasp 0/19).
+REWIND_STAGES = {"Place", "Pullout"}
 PAPER_LIMITS = [0.1, 10, 0.5, 10, 0.5, 10, 0.2, 15, 0.5, 20]  # cm, deg per stage
 
 
@@ -97,6 +104,31 @@ def trace_row(env, t, action):
     }
 
 
+def rewind_arm(env, arm, saved, n=40, noise_mm=0.0, rng=None):
+    """Move arm (0 = psm1, 1 = psm2) from its current commanded pose back to `saved` in n small steps, jaw unchanged.
+    Commanded roll/pitch/yaw can be wound past 360 deg; aim for the copy of the saved angle nearest the current one,
+    so the wrist never unwinds full turns, then set the exact saved value (the same physical pose)."""
+    import time as _t
+    cur = np.array(env.psm_goal_list[arm], dtype=np.float64)
+    target = np.array(saved, dtype=np.float64)
+    if noise_mm > 0 and rng is not None:
+        target[0:3] += rng.uniform(-noise_mm, noise_mm, 3) / 1000.0   # small shift so the retry is not a copy
+    near = target.copy()
+    near[3:6] += 2 * np.pi * np.round((cur[3:6] - target[3:6]) / (2 * np.pi))
+    jaw = float(saved[6])
+    for i in range(1, n + 1):
+        p = cur + (near - cur) * i / n
+        p[6] = jaw
+        env.psm_goal_list[arm] = p.astype(np.float32)
+        env.psm_step(env.psm_goal_list[arm], arm + 1)
+        env.world_handle.update()
+        _t.sleep(0.02)
+    target[6] = jaw
+    env.psm_goal_list[arm] = target.astype(np.float32)
+    env.psm_step(env.psm_goal_list[arm], arm + 1)
+    _t.sleep(0.5)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--surgicai", default="~/projects/SurgicAI", help="path to your SurgicAI fork")
@@ -119,6 +151,13 @@ def main():
                     help="scripted stage chooser (our stand-in for the paper's unreleased controller): up to N times "
                          "per episode, a failed Place or Pullout sends the chain back one stage (Approach or Regrasp) "
                          "for a fresh hand-off, then forward again. 0 = off")
+    ap.add_argument("--rewind", type=int, default=0,
+                    help="controller v2: up to N times per episode, a failed Place or Pullout moves its arm back to "
+                         "the pose it had when the stage started (gripper stays closed) and tries again. 0 = off")
+    ap.add_argument("--try-steps", type=int, default=150,
+                    help="with --rewind: step limit per try (passes take <= 112 steps; longer tries only run away)")
+    ap.add_argument("--rewind-noise-mm", type=float, default=0.5,
+                    help="with --rewind: random shift (+/- mm per axis) of the rewind pose, so retries differ")
     ap.add_argument("--trace", action="store_true",
                     help="also write every step (commanded vs measured arm pose, needle) to <base>.trace.jsonl")
     ap.add_argument("--scene", default="current", choices=["current", "authors"])
@@ -155,13 +194,15 @@ def main():
         models.append(model_cls.load(path, env=env, device=args.device))
 
     stamp = time.strftime("%Y%m%d_%H%M%S")
-    tag = (f"_retry{args.retries}" if args.retries else "") + (f"_backup{args.backup}" if args.backup else "")
+    tag = (f"_retry{args.retries}" if args.retries else "") + (f"_backup{args.backup}" if args.backup else "") + \
+          (f"_rewind{args.rewind}" if args.rewind else "")
     base = os.path.join(out_dir, f"chain_{args.algo}_{args.limits}{tag}_seed{args.seed}_{stamp}")
     reached = [0] * len(STAGES)
     passed = [0] * len(STAGES)
     full = 0
     attempts_used = 0
     backups_used = 0
+    rewinds_used = 0
     t0 = time.time()
     trace = open(base + ".trace.jsonl", "w") if args.trace else None
     with open(base + ".jsonl", "w") as log:
@@ -172,6 +213,9 @@ def main():
             record = {"episode": ep, "start_seed": start_seed, "stages": []}
             retries_left = args.retries
             backups_left = args.backup
+            rewinds_left = args.rewind
+            rng = np.random.default_rng(start_seed)   # rewind noise, reproducible per episode
+            stage_start_pose = {}
             tries = [0] * len(STAGES)          # attempts of each stage in this episode
             ever_reached, ever_passed = set(), set()
             k, ok = 0, False
@@ -184,8 +228,12 @@ def main():
                     env.task = 0  # same stage again: force task_update to re-enter, so the goal is recomputed
                 env.task_update(task)
                 obs = env.obs
+                arm = 0 if task >= 4 else 1                   # Regrasp/Pullout use psm1, the others psm2
+                if attempt == 0:
+                    stage_start_pose[k] = np.array(env.psm_goal_list[arm], dtype=np.float32).copy()
+                limit = min(args.max_steps, args.try_steps) if args.rewind else args.max_steps
                 start, ok, used = None, False, 0
-                for t in range(args.max_steps):
+                for t in range(limit):
                     action, _ = models[k].predict(obs, deterministic=True)
                     action[-1] = 0  # as the authors' Low_env_init.py: jaw is scripted by the env
                     obs, _, _, _, _ = env.step(action)
@@ -207,6 +255,10 @@ def main():
                 if ok:
                     ever_passed.add(k)
                     k += 1
+                elif rewinds_left > 0 and stage in REWIND_STAGES:
+                    rewinds_left -= 1
+                    print(f"  ep {ep:3d} rewind: {stage} failed, arm back to its start pose, try again")
+                    rewind_arm(env, arm, stage_start_pose[k], noise_mm=args.rewind_noise_mm, rng=rng)
                 elif backups_left > 0 and stage in BACKUP:
                     backups_left -= 1
                     print(f"  ep {ep:3d} back up: {stage} failed, redo {BACKUP[stage]} for a fresh hand-off")
@@ -220,6 +272,7 @@ def main():
             for i in ever_passed:
                 passed[i] += 1
             backups_used += args.backup - backups_left
+            rewinds_used += args.rewind - rewinds_left
             attempts_used += args.retries - retries_left
             success = record["stages"][-1]["stage"] == STAGES[-1] and record["stages"][-1]["passed"]
             full += int(success)
@@ -242,6 +295,8 @@ def main():
         "limits": args.limits, "limits_cm_rad": limits.round(5).tolist(),
         "step_source": args.step_source, "max_steps_per_stage": args.max_steps, "retries": args.retries,
         "attempts_used": attempts_used, "backup": args.backup, "backups_used": backups_used,
+        "rewind": args.rewind, "rewinds_used": rewinds_used, "try_steps": args.try_steps if args.rewind else None,
+        "rewind_noise_mm": args.rewind_noise_mm if args.rewind else None,
         "model_overrides": overrides,
         "full_successes": full, "full_success_rate": full / n, "wilson95": [round(lo, 3), round(hi, 3)],
         "per_stage": {s: {"reached": reached[i], "passed": passed[i],  # episodes that ever reached / passed it
