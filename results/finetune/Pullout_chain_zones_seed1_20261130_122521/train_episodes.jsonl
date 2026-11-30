@@ -1,0 +1,88 @@
+{"start_seed": 9100000, "discarded": true, "upstream_failed": "Approach"}
+{"episode": 0, "start_seed": 9100001, "passed": false, "steps": 300, "start": [4.2049, 90.389], "best": [0.6385, 30.122], "end": [2.3054, 138.613]}
+{"start_seed": 9100002, "discarded": true, "upstream_failed": "Place"}
+{"start_seed": 9100003, "discarded": true, "upstream_failed": "Place"}
+{"episode": 1, "start_seed": 9100004, "passed": false, "steps": 300, "start": [3.9475, 121.938], "best": [1.0401, 56.591], "end": [1.2644, 605.401]}
+{"episode": 2, "start_seed": 9100005, "passed": false, "steps": 300, "start": [3.8143, 116.207], "best": [0.9502, 9.504], "end": [1.6733, 26.43]}
+{"episode": 3, "start_seed": 9100006, "passed": false, "steps": 300, "start": [3.7944, 118.436], "best": [0.5893, 6.062], "end": [1.7515, 27.765]}
+{"episode": 4, "start_seed": 9100007, "passed": false, "steps": 300, "start": [3.8618, 119.142], "best": [1.9767, 29.451], "end": [26.9928, 676.078]}
+{"episode": 5, "start_seed": 9100008, "passed": false, "steps": 300, "start": [3.8539, 113.666], "best": [2.1794, 30.386], "end": [27.8505, 693.536]}
+{"start_seed": 9100009, "discarded": true, "upstream_failed": "Insert"}
+{"start_seed": 9100010, "discarded": true, "upstream_failed": "Place"}
+{"episode": 6, "start_seed": 9100011, "passed": false, "steps": 300, "start": [4.2881, 93.322], "best": [3.6466, 45.858], "end": [3.6499, 56.846]}
+{"start_seed": 9100012, "discarded": true, "upstream_failed": "Place"}
+{"start_seed": 9100013, "discarded": true, "upstream_failed": "Place"}
+{"start_seed": 9100014, "discarded": true, "upstream_failed": "Place"}
+{"start_seed": 9100015, "discarded": true, "upstream_failed": "Place"}
+{"start_seed": 9100016, "discarded": true, "upstream_failed": "Place"}
+{"episode": 7, "start_seed": 9100017, "passed": false, "steps": 300, "start": [3.8171, 121.485], "best": [1.9114, 23.693], "end": [0.9355, 56.09]}
+{"start_seed": 9100018, "discarded": true, "upstream_failed": "Place"}
+{"start_seed": 9100019, "discarded": true, "upstream_failed": "Place"}
+{"episode": 8, "start_seed": 9100020, "passed": false, "steps": 300, "start": [3.8263, 114.313], "best": [2.9544, 94.161], "end": [3.0153, 98.315]}
+{"start_seed": 9100021, "discarded": true, "upstream_failed": "Insert"}
+{"episode": 9, "start_seed": 9100022, "passed": false, "steps": 300, "start": [3.8172, 121.654], "best": [3.0412, 98.563], "end": [3.1487, 102.985]}
+{"episode": 10, "start_seed": 9100023, "passed": false, "steps": 300, "start": [3.9217, 121.091], "best": [3.7746, 102.005], "end": [3.8087, 102.15]}
+{"start_seed": 9100024, "discarded": true, "upstream_failed": "Place"}
+{"episode": 11, "start_seed": 9100025, "passed": false, "steps": 300, "start": [3.8117, 121.042], "best": [3.358, 74.435], "end": [3.3791, 77.964]}
+{"episode": 12, "start_seed": 9100026, "passed": false, "steps": 300, "start": [3.8299, 118.837], "best": [3.8092, 43.474], "end": [5.282, 295.61]}
+{"episode": 13, "start_seed": 9100027, "passed": false, "steps": 300, "start": [3.8082, 123.457], "best": [4.3699, 63.047], "end": [7.0669, 436.394]}
+{"episode": 14, "start_seed": 9100028, "passed": false, "steps": 300, "start": [3.8569, 118.344], "best": [2.3287, 23.146], "end": [2.467, 23.417]}
+{"episode": 15, "start_seed": 9100029, "passed": false, "steps": 300, "start": [3.8647, 117.761], "best": [1.438, 14.541], "end": [1.7466, 14.137]}
+{"start_seed": 9100030, "discarded": true, "upstream_failed": "Place"}
+{"episode": 16, "start_seed": 9100031, "passed": false, "steps": 300, "start": [3.8869, 122.759], "best": [4.6368, 34.667], "end": [4.7282, 36.319]}
+{"episode": 17, "start_seed": 9100032, "passed": false, "steps": 300, "start": [3.8101, 120.037], "best": [4.3016, 25.582], "end": [4.3618, 25.762]}
+{"start_seed": 9100033, "discarded": true, "upstream_failed": "Insert"}
+{"start_seed": 9100034, "discarded": true, "upstream_failed": "Place"}
+{"start_seed": 9100035, "discarded": true, "upstream_failed": "Place"}
+{"episode": 18, "start_seed": 9100036, "passed": false, "steps": 300, "start": [3.8436, 119.734], "best": [5.2894, 43.428], "end": [5.3369, 43.035]}
+{"start_seed": 9100037, "discarded": true, "upstream_failed": "Place"}
+{"episode": 19, "start_seed": 9100038, "passed": false, "steps": 300, "start": [3.8561, 125.183], "best": [5.5055, 45.45], "end": [5.5419, 44.605]}
+{"episode": 20, "start_seed": 9100039, "passed": false, "steps": 300, "start": [3.8343, 116.852], "best": [1.4799, 30.219], "end": [14.1415, 389.462]}
+{"start_seed": 9100040, "discarded": true, "upstream_failed": "Place"}
+{"episode": 21, "start_seed": 9100041, "passed": false, "steps": 300, "start": [3.8305, 124.111], "best": [1.8999, 31.028], "end": [14.5345, 386.2]}
+{"episode": 22, "start_seed": 9100042, "passed": false, "steps": 300, "start": [3.8364, 118.793], "best": [1.2158, 27.944], "end": [14.8603, 308.771]}
+{"start_seed": 9100043, "discarded": true, "upstream_failed": "Approach"}
+{"start_seed": 9100044, "discarded": true, "upstream_failed": "Place"}
+{"episode": 23, "start_seed": 9100045, "passed": false, "steps": 300, "start": [4.3077, 93.633], "best": [0.7313, 18.106], "end": [1.1798, 19.095]}
+{"episode": 24, "start_seed": 9100046, "passed": false, "steps": 300, "start": [3.8172, 117.17], "best": [0.352, 30.838], "end": [0.3413, 31.161]}
+{"episode": 25, "start_seed": 9100047, "passed": false, "steps": 300, "start": [3.8331, 121.31], "best": [0.3449, 30.253], "end": [0.3427, 30.638]}
+{"episode": 26, "start_seed": 9100048, "passed": false, "steps": 300, "start": [3.8502, 118.763], "best": [1.8857, 31.092], "end": [1.8834, 31.746]}
+{"start_seed": 9100049, "discarded": true, "upstream_failed": "Place"}
+{"start_seed": 9100050, "discarded": true, "upstream_failed": "Place"}
+{"start_seed": 9100051, "discarded": true, "upstream_failed": "Insert"}
+{"episode": 27, "start_seed": 9100052, "passed": false, "steps": 300, "start": [3.8191, 115.423], "best": [0.5444, 29.59], "end": [0.5426, 29.775]}
+{"episode": 28, "start_seed": 9100053, "passed": false, "steps": 300, "start": [4.3321, 89.582], "best": [1.0539, 15.689], "end": [1.0409, 16.401]}
+{"episode": 29, "start_seed": 9100054, "passed": false, "steps": 300, "start": [3.8517, 115.8], "best": [1.8259, 37.236], "end": [1.8477, 37.994]}
+{"start_seed": 9100055, "discarded": true, "upstream_failed": "Place"}
+{"episode": 30, "start_seed": 9100056, "passed": false, "steps": 300, "start": [3.8427, 121.694], "best": [0.3762, 39.311], "end": [0.3853, 39.319]}
+{"episode": 31, "start_seed": 9100057, "passed": false, "steps": 300, "start": [3.8375, 120.615], "best": [0.366, 37.0], "end": [0.3844, 38.207]}
+{"episode": 32, "start_seed": 9100058, "passed": false, "steps": 300, "start": [3.829, 102.827], "best": [0.5811, 22.659], "end": [0.6283, 23.098]}
+{"episode": 33, "start_seed": 9100059, "passed": false, "steps": 300, "start": [3.8467, 123.025], "best": [0.9003, 34.747], "end": [0.9031, 35.272]}
+{"start_seed": 9100060, "discarded": true, "upstream_failed": "Place"}
+{"episode": 34, "start_seed": 9100061, "passed": false, "steps": 300, "start": [3.8726, 123.147], "best": [1.264, 42.15], "end": [0.6384, 46.398]}
+{"start_seed": 9100062, "discarded": true, "upstream_failed": "Approach"}
+{"start_seed": 9100063, "discarded": true, "upstream_failed": "Insert"}
+{"start_seed": 9100064, "discarded": true, "upstream_failed": "Place"}
+{"episode": 35, "start_seed": 9100065, "passed": false, "steps": 300, "start": [3.9562, 124.355], "best": [1.2996, 37.453], "end": [0.4622, 44.598]}
+{"episode": 36, "start_seed": 9100066, "passed": false, "steps": 300, "start": [3.8621, 125.092], "best": [1.0111, 38.731], "end": [0.6803, 40.876]}
+{"episode": 37, "start_seed": 9100067, "passed": false, "steps": 300, "start": [3.9098, 118.606], "best": [0.7605, 21.613], "end": [0.37, 36.182]}
+{"episode": 38, "start_seed": 9100068, "passed": false, "steps": 300, "start": [3.8421, 121.159], "best": [3.75, 38.79], "end": [0.4575, 48.348]}
+{"episode": 39, "start_seed": 9100069, "passed": false, "steps": 300, "start": [3.8339, 129.361], "best": [3.9861, 40.841], "end": [0.3289, 52.583]}
+{"start_seed": 9100070, "discarded": true, "upstream_failed": "Place"}
+{"episode": 40, "start_seed": 9100071, "passed": false, "steps": 300, "start": [4.0017, 109.146], "best": [0.7324, 34.875], "end": [0.3491, 42.312]}
+{"start_seed": 9100072, "discarded": true, "upstream_failed": "Place"}
+{"start_seed": 9100073, "discarded": true, "upstream_failed": "Place"}
+{"start_seed": 9100074, "discarded": true, "upstream_failed": "Place"}
+{"start_seed": 9100075, "discarded": true, "upstream_failed": "Place"}
+{"episode": 41, "start_seed": 9100076, "passed": false, "steps": 300, "start": [3.8645, 130.939], "best": [2.262, 39.906], "end": [0.3533, 56.124]}
+{"episode": 42, "start_seed": 9100077, "passed": false, "steps": 300, "start": [4.0441, 130.395], "best": [3.6981, 45.177], "end": [0.3354, 60.197]}
+{"start_seed": 9100078, "discarded": true, "upstream_failed": "Place"}
+{"start_seed": 9100079, "discarded": true, "upstream_failed": "Place"}
+{"episode": 43, "start_seed": 9100080, "passed": false, "steps": 300, "start": [3.8714, 121.805], "best": [3.8161, 45.907], "end": [0.3007, 53.431]}
+{"episode": 44, "start_seed": 9100081, "passed": false, "steps": 300, "start": [3.8521, 124.668], "best": [1.1019, 41.218], "end": [0.6165, 52.571]}
+{"start_seed": 9100082, "discarded": true, "upstream_failed": "Place"}
+{"start_seed": 9100083, "discarded": true, "upstream_failed": "Place"}
+{"episode": 45, "start_seed": 9100084, "passed": false, "steps": 300, "start": [3.9638, 123.035], "best": [1.3148, 15.616], "end": [1.2799, 54.854]}
+{"episode": 46, "start_seed": 9100085, "passed": false, "steps": 300, "start": [3.9177, 126.77], "best": [4.1059, 43.229], "end": [5.346, 80.251]}
+{"episode": 47, "start_seed": 9100086, "passed": false, "steps": 300, "start": [3.8266, 127.931], "best": [4.0525, 48.122], "end": [5.3652, 91.368]}
+{"start_seed": 9100087, "discarded": true, "upstream_failed": "Place"}
