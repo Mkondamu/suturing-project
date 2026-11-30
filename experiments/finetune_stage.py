@@ -53,6 +53,9 @@ def stage_reward(achieved_goal, desired_goal, kind, trans_tol, angle_tol):
     dense   -(dist/100 + angle/10), the authors' subtask_env dense reward
     zones   0 on pass; -0.2 within 2x the limits, -0.4 within 3x, -0.6 within 5x, -0.8 within 10x, -1 outside;
             plus the dense term, so it also gets credit for moving closer inside a ring
+    smooth  0 on pass, else -min(1, max(dist/limit, angle/limit) / 10): a continuous version of the rings. The worse of
+            distance and angle sets the reward, so whichever is further from its limit always gets a pull
+            (zones gives the angle almost no slope between ring edges: about 0.002 per degree)
     shaped  same as zones (kept so older commands still run). The first version paid +0.5 per step near the
             goal, which made hovering near the goal worth more than passing (the episode ends on a pass).
     """
@@ -63,6 +66,9 @@ def stage_reward(achieved_goal, desired_goal, kind, trans_tol, angle_tol):
     inside = (trans <= trans_tol) & (ang <= angle_tol)
     if kind == "sparse":
         return np.where(inside, 0.0, -1.0).astype(np.float32)
+    if kind == "smooth":
+        worse = np.maximum(trans / trans_tol, ang / angle_tol)
+        return np.where(inside, 0.0, -np.minimum(1.0, worse / 10.0)).astype(np.float32)
     dense = -(trans / 100 + ang / 10)
     if kind == "dense":
         return dense.astype(np.float32)
@@ -246,10 +252,10 @@ def main():
     ap.add_argument("--actor-freeze-steps", type=int, default=0,
                     help="train only the critic for this many env steps, so it adapts to the new starts before "
                          "the actor is allowed to change")
-    ap.add_argument("--reward", default="sparse", choices=["sparse", "dense", "zones", "shaped"],
+    ap.add_argument("--reward", default="sparse", choices=["sparse", "dense", "zones", "smooth", "shaped"],
                     help="sparse: 0 on pass, -1 otherwise (authors' default). dense: -(dist/100 + angle/10). zones: "
                          "rings around the goal (-0.2 within 2x the limits ... -1 outside, 0 on pass) plus the dense "
-                         "term. shaped: same as zones. The authors' own chain (Low_env_init.py) loaded dense-reward "
+                         "term. smooth: -min(1, max(dist/limit, angle/limit)/10), continuous rings. shaped: same as zones. The authors' own chain (Low_env_init.py) loaded dense-reward "
                          "Approach, Regrasp and Pullout policies that were never released")
     ap.add_argument("--init", default="TD3_HER_BC", choices=["TD3_HER_BC", "TD3_BC", "none"],
                     help="which shipped checkpoint to start from. TD3_HER_BC (default) was trained with these exact "
