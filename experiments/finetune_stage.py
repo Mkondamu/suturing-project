@@ -41,12 +41,20 @@ AUTHORS_STAGE_LIMITS = {"Approach": (0.3, 10), "Place": (0.5, 10), "Insert": (0.
                         "Regrasp": (0.1, 10), "Pullout": (0.5, 5)}
 
 
+# --reward zones: rings around the goal, as multiples of the pass limits. Inside the limits the stage passes and the
+# episode ends. Every ring pays more than the one outside it, but every non-passing step is NEGATIVE, so the best
+# thing to do is to finish (hovering in an inner ring still costs reward each step).
+ZONE_RINGS = [(2, -0.2), (3, -0.4), (5, -0.6), (10, -0.8)]   # (x limit, reward per step); outside all: -1.0
+
+
 def stage_reward(achieved_goal, desired_goal, kind, trans_tol, angle_tol):
     """Reward for a batch of goals (cm, rad), shared by both training envs and HER relabelling.
     sparse  0 on pass, -1 otherwise (authors' default)
     dense   -(dist/100 + angle/10), the authors' subtask_env dense reward
-    shaped  dense, plus +0.5 within 2x the pass limits and another +0.5 within the pass limits
-            (so +1 per step once it would pass): "closer is better, very close is much better"
+    zones   0 on pass; -0.2 within 2x the limits, -0.4 within 3x, -0.6 within 5x, -0.8 within 10x, -1 outside;
+            plus the dense term, so it also gets credit for moving closer inside a ring
+    shaped  same as zones (kept so older commands still run). The first version paid +0.5 per step near the
+            goal, which made hovering near the goal worth more than passing (the episode ends on a pass).
     """
     a = np.asarray(achieved_goal).reshape(-1, 7)
     d = np.asarray(desired_goal).reshape(-1, 7)
@@ -55,11 +63,13 @@ def stage_reward(achieved_goal, desired_goal, kind, trans_tol, angle_tol):
     inside = (trans <= trans_tol) & (ang <= angle_tol)
     if kind == "sparse":
         return np.where(inside, 0.0, -1.0).astype(np.float32)
-    r = -(trans / 100 + ang / 10)
-    if kind == "shaped":
-        near = (trans <= 2 * trans_tol) & (ang <= 2 * angle_tol)
-        r = r + 0.5 * near + 0.5 * inside
-    return r.astype(np.float32)
+    dense = -(trans / 100 + ang / 10)
+    if kind == "dense":
+        return dense.astype(np.float32)
+    ring = np.full(trans.shape, -1.0)
+    for mult, value in reversed(ZONE_RINGS):     # outer rings first, inner rings overwrite
+        ring = np.where((trans <= mult * trans_tol) & (ang <= mult * angle_tol), value, ring)
+    return np.where(inside, 0.0, ring + dense).astype(np.float32)
 
 
 class ChainHandoffEnv(gym.Env):
@@ -236,11 +246,11 @@ def main():
     ap.add_argument("--actor-freeze-steps", type=int, default=0,
                     help="train only the critic for this many env steps, so it adapts to the new starts before "
                          "the actor is allowed to change")
-    ap.add_argument("--reward", default="sparse", choices=["sparse", "dense", "shaped"],
-                    help="sparse: 0 on pass, -1 otherwise (authors' default). dense: -(dist/100 + angle/10), the "
-                         "authors' dense reward. shaped: dense plus +0.5 within 2x the pass limits and +0.5 more "
-                         "within them; their own chain (Low_env_init.py) loaded dense-reward Approach, "
-                         "Regrasp and Pullout policies that were never released")
+    ap.add_argument("--reward", default="sparse", choices=["sparse", "dense", "zones", "shaped"],
+                    help="sparse: 0 on pass, -1 otherwise (authors' default). dense: -(dist/100 + angle/10). zones: "
+                         "rings around the goal (-0.2 within 2x the limits ... -1 outside, 0 on pass) plus the dense "
+                         "term. shaped: same as zones. The authors' own chain (Low_env_init.py) loaded dense-reward "
+                         "Approach, Regrasp and Pullout policies that were never released")
     ap.add_argument("--init", default="TD3_HER_BC", choices=["TD3_HER_BC", "TD3_BC", "none"],
                     help="which shipped checkpoint to start from. TD3_HER_BC (default) was trained with these exact "
                          "settings and has a trained critic. The shipped TD3_BC was trained with demo_ratio=1.0, "
