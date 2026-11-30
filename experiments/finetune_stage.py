@@ -167,17 +167,33 @@ class OriginalStartEnv(gym.Wrapper):
         super().__init__(inner)
         self.max_steps, self.log, self.t, self.episode, self.passed = max_steps, log, 0, -1, False
         self.reward_type, self.trans_tol, self.angle_tol = reward_type, trans_tol, angle_tol_rad
+        self.start = self.best = self.last = None
 
     def compute_reward(self, achieved_goal, desired_goal, info=None):
         return stage_reward(achieved_goal, desired_goal, self.reward_type, self.trans_tol, self.angle_tol)
 
-    def reset(self, **kwargs):
-        if self.episode >= 0:
-            self.log.write(json.dumps({"episode": self.episode, "passed": self.passed, "steps": self.t}) + "\n")
+    @staticmethod
+    def _err(obs):
+        a, d = obs["achieved_goal"], obs["desired_goal"]
+        return (round(float(np.linalg.norm(a[0:3] - d[0:3])), 4),
+                round(float(np.degrees(np.linalg.norm(a[3:6] - d[3:6]))), 3))
+
+    def _write(self):
+        if self.episode >= 0 and self.start is not None:
+            self.log.write(json.dumps({"episode": self.episode, "passed": self.passed, "steps": self.t,
+                                       "start": self.start, "best": self.best[:2], "end": self.last}) + "\n")
             self.log.flush()
+
+    def reset(self, **kwargs):
+        self._write()
         self.episode += 1
         self.t, self.passed = 0, False
+        self.start = self.best = self.last = None
         return self.env.reset(**kwargs)
+
+    def close(self):
+        self._write()
+        return super().close()
 
     def step(self, action):
         action = np.array(action, dtype=np.float32)
@@ -185,6 +201,12 @@ class OriginalStartEnv(gym.Wrapper):
         obs, reward, terminated, truncated, info = self.env.step(action)
         reward = float(self.compute_reward(obs["achieved_goal"], obs["desired_goal"])[0])
         self.t += 1
+        self.last = self._err(obs)
+        if self.t == 1:
+            self.start = self.last
+        score = max(self.last[0] / self.trans_tol, np.radians(self.last[1]) / self.angle_tol)
+        if self.best is None or score < self.best[2]:
+            self.best = (*self.last, score)
         self.passed = self.passed or bool(info.get("is_success", False))
         truncated = truncated or (not terminated and self.t >= self.max_steps)
         return obs, reward, terminated, truncated, info
