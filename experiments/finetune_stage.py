@@ -33,7 +33,7 @@ import time
 import gymnasium as gym
 import numpy as np
 
-from eval_chain import STAGES, load_limits, load_steps, errors
+from eval_chain import STAGES, load_limits, load_steps, errors, FAST_LOAD
 
 TRAIN_SEED_BASE = 9_000_000
 # The authors' single-stage pass limits (RL/Env_info/<Stage>_noise_env_info), cm and deg.
@@ -347,7 +347,7 @@ def main():
             cls = getattr(importlib.import_module(mod_name), cls_name)
             path = os.path.join(rl_dir, "Evaluation_model", stage, algo, "final_model.zip")
             print(f"frozen {stage}: {path}")
-            return cls.load(path, env=inner, device="cpu")
+            return cls.load(path, env=inner, device="cpu", custom_objects=FAST_LOAD)
 
         upstream = [load_frozen(stage, args.upstream_algo) for stage in STAGES[:k]]
         next_model = None
