@@ -46,6 +46,11 @@ import numpy as np
 from eval_shipped import MODEL_CLASSES, wilson_interval
 
 STAGES = ["Approach", "Place", "Insert", "Regrasp", "Pullout"]  # env task 1..5
+# Policy-only loading for evaluation. The shipped TD3_HER_BC zips carry the authors' full demo set inside their replay
+# buffer settings (about 15 MB) and a 1e6-step HER buffer; rebuilding that takes minutes per model and is never used
+# by predict(). Replacing those saved settings with a 1-step plain buffer loads the same policy weights in seconds.
+from stable_baselines3.common.buffers import DictReplayBuffer
+FAST_LOAD = {"replay_buffer_class": DictReplayBuffer, "replay_buffer_kwargs": {}, "buffer_size": 1}
 # --backup: when one of these stages fails, redo the stage before it to get a fresh hand-off, then try again.
 # Place -> Approach: re-grasp the needle (task_update(1) opens the jaw). Pullout -> Regrasp: re-grasp the tip.
 # Insert and Regrasp are not backed up: the needle is already through the tissue.
@@ -222,7 +227,7 @@ def main():
         path = os.path.expanduser(overrides.get(stage, os.path.join(rl_dir, "Evaluation_model", stage, args.algo,
                                                                     "final_model.zip")))
         print(f"loading {stage}: {path}")
-        models.append(model_cls.load(path, env=env, device=args.device))
+        models.append(model_cls.load(path, env=env, device=args.device, custom_objects=FAST_LOAD))
 
     stamp = time.strftime("%Y%m%d_%H%M%S")
     tag = (f"_retry{args.retries}" if args.retries else "") + (f"_backup{args.backup}" if args.backup else "") + \
