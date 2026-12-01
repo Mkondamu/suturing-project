@@ -142,6 +142,10 @@ def prealign_arm(env, arm, target_deg, n=40):
     'initiation set', as in skill chaining), so the controller moves the hand-off into it before handing over.
     Returns (angle before, angle after) in deg; no move if already inside or the angles look wrapped (> 180 deg)."""
     import time as _t
+    # SurgicAI computes a stage's goal on the FIRST step after task_update (update_observation, task_step == 1), so
+    # right after task_update env.goal_obs still holds the previous stage's goal. One zero-action step loads it.
+    if env.task_step == 0:
+        env.step(np.zeros(7, dtype=np.float32))
     cur = np.array(env.psm_goal_list[arm], dtype=np.float64)
     goal = np.array(env.goal_obs, dtype=np.float64)
     before = float(np.degrees(np.linalg.norm(cur[3:6] - goal[3:6])))
