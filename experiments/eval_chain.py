@@ -129,6 +129,32 @@ def rewind_arm(env, arm, saved, n=40, noise_mm=0.0, rng=None):
     _t.sleep(0.5)
 
 
+def prealign_arm(env, arm, target_deg, n=40):
+    """Controller step before a stage starts: turn the wrist part of the way toward the stage goal's orientation so the
+    stage starts at most target_deg away from it (the env's own angle measure: norm of the RPY difference). Position
+    and jaw are unchanged. Why: in every saved chain run, Place started under 110 deg passed 78 of 84 times and over
+    110 deg 33 of 112; the HER Pullout 7 of 10 vs 12 of 67. Each policy only works from part of the start space (its
+    'initiation set', as in skill chaining), so the controller moves the hand-off into it before handing over.
+    Returns (angle before, angle after) in deg; no move if already inside or the angles look wrapped (> 180 deg)."""
+    import time as _t
+    cur = np.array(env.psm_goal_list[arm], dtype=np.float64)
+    goal = np.array(env.goal_obs, dtype=np.float64)
+    before = float(np.degrees(np.linalg.norm(cur[3:6] - goal[3:6])))
+    if before <= target_deg or before > 180:
+        return before, before
+    target = cur.copy()
+    target[3:6] = goal[3:6] + (cur[3:6] - goal[3:6]) * (target_deg / before)
+    for i in range(1, n + 1):
+        p = cur + (target - cur) * i / n
+        env.psm_goal_list[arm] = p.astype(np.float32)
+        env.psm_step(env.psm_goal_list[arm], arm + 1)
+        env.world_handle.update()
+        _t.sleep(0.02)
+    _t.sleep(0.3)
+    after = float(np.degrees(np.linalg.norm(np.array(env.psm_goal_list[arm], dtype=np.float64)[3:6] - goal[3:6])))
+    return before, after
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--surgicai", default="~/projects/SurgicAI", help="path to your SurgicAI fork")
@@ -158,6 +184,11 @@ def main():
                     help="with --rewind: step limit per try (passes take <= 112 steps; longer tries only run away)")
     ap.add_argument("--rewind-noise-mm", type=float, default=0.5,
                     help="with --rewind: random shift (+/- mm per axis) of the rewind pose, so retries differ")
+    ap.add_argument("--prealign", type=float, default=0,
+                    help="controller v3: before Place and Pullout start, turn the wrist toward the goal orientation "
+                         "so the stage starts at most this many degrees away (e.g. 100). 0 = off")
+    ap.add_argument("--prealign-stages", default="Place,Pullout",
+                    help="comma list of stages that get --prealign")
     ap.add_argument("--trace", action="store_true",
                     help="also write every step (commanded vs measured arm pose, needle) to <base>.trace.jsonl")
     ap.add_argument("--scene", default="current", choices=["current", "authors"])
@@ -195,7 +226,7 @@ def main():
 
     stamp = time.strftime("%Y%m%d_%H%M%S")
     tag = (f"_retry{args.retries}" if args.retries else "") + (f"_backup{args.backup}" if args.backup else "") + \
-          (f"_rewind{args.rewind}" if args.rewind else "")
+          (f"_rewind{args.rewind}" if args.rewind else "") + (f"_prealign{int(args.prealign)}" if args.prealign else "")
     base = os.path.join(out_dir, f"chain_{args.algo}_{args.limits}{tag}_seed{args.seed}_{stamp}")
     reached = [0] * len(STAGES)
     passed = [0] * len(STAGES)
@@ -203,6 +234,8 @@ def main():
     attempts_used = 0
     backups_used = 0
     rewinds_used = 0
+    prealigns_used = 0
+    prealign_stages = set(args.prealign_stages.split(","))
     t0 = time.time()
     trace = open(base + ".trace.jsonl", "w") if args.trace else None
     with open(base + ".jsonl", "w") as log:
@@ -229,6 +262,14 @@ def main():
                 env.task_update(task)
                 obs = env.obs
                 arm = 0 if task >= 4 else 1                   # Regrasp/Pullout use psm1, the others psm2
+                if attempt == 0 and args.prealign > 0 and stage in prealign_stages:
+                    a0, a1 = prealign_arm(env, arm, args.prealign)
+                    env.step(np.zeros(7, dtype=np.float32))   # refresh the observation from the turned pose
+                    obs = env.obs
+                    if a1 < a0:
+                        prealigns_used += 1
+                        print(f"  ep {ep:3d} prealign: {stage} start angle {a0:.0f} -> {a1:.0f} deg")
+                    record.setdefault("prealign", {})[stage] = [round(a0, 2), round(a1, 2)]
                 if attempt == 0:
                     stage_start_pose[k] = np.array(env.psm_goal_list[arm], dtype=np.float32).copy()
                 limit = min(args.max_steps, args.try_steps) if args.rewind else args.max_steps
@@ -297,6 +338,8 @@ def main():
         "attempts_used": attempts_used, "backup": args.backup, "backups_used": backups_used,
         "rewind": args.rewind, "rewinds_used": rewinds_used, "try_steps": args.try_steps if args.rewind else None,
         "rewind_noise_mm": args.rewind_noise_mm if args.rewind else None,
+        "prealign_deg": args.prealign or None, "prealign_stages": args.prealign_stages if args.prealign else None,
+        "prealigns_used": prealigns_used,
         "model_overrides": overrides,
         "full_successes": full, "full_success_rate": full / n, "wilson95": [round(lo, 3), round(hi, 3)],
         "per_stage": {s: {"reached": reached[i], "passed": passed[i],  # episodes that ever reached / passed it
