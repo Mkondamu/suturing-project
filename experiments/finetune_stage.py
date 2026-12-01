@@ -82,8 +82,13 @@ class ChainHandoffEnv(gym.Env):
     """Gym env whose episodes are the target stage, started from a live chain hand-off."""
 
     def __init__(self, inner, stage_idx, upstream_models, max_steps, trans_tol, angle_tol_rad, log, train_seed,
-                 upstream_max_steps=150, reward_type="sparse"):
+                 upstream_max_steps=150, reward_type="sparse", next_model=None, next_steps=0, next_penalty=5.0):
         self.inner = inner
+        # --next-check: when this stage passes, the frozen NEXT stage runs from the hand-off; if it fails, the passing
+        # step's reward drops by next_penalty. So a pass that leaves a bad hand-off is worth less than a good one.
+        self.next_model, self.next_steps, self.next_penalty = next_model, next_steps, next_penalty
+        self.next_ok = None
+        self.next_stats = [0, 0]                 # [checks, next-stage passes]
         self.reward_type = reward_type
         self.seed_base = TRAIN_SEED_BASE + train_seed * 100_000   # each training seed sees its own starts
         self.k = stage_idx                      # 0-based index into STAGES
@@ -144,6 +149,7 @@ class ChainHandoffEnv(gym.Env):
         self.start = None
         self.best = None
         self.passed = False
+        self.next_ok = None
         return self.inner.obs, {"is_success": False}
 
     def step(self, action):
@@ -159,8 +165,31 @@ class ChainHandoffEnv(gym.Env):
         reward = float(self.compute_reward(obs["achieved_goal"], obs["desired_goal"])[0])
         terminated = bool(self.inner.subtask_completion)
         self.passed = self.passed or terminated
+        if terminated and self.next_model is not None:
+            self.end = (round(trans, 4), round(ang, 3))     # this stage's end, before the next stage moves the arms
+            self.next_ok = self._run_next()
+            self.next_stats[0] += 1
+            self.next_stats[1] += int(self.next_ok)
+            if not self.next_ok:
+                reward -= self.next_penalty
+            print(f"  next-stage check: {STAGES[self.k + 1]} {'pass' if self.next_ok else 'FAIL'} "
+                  f"(running {self.next_stats[1]}/{self.next_stats[0]})")
         truncated = (not terminated) and self.t >= self.max_steps
         return obs, reward, terminated, truncated, {"is_success": terminated}
+
+    def _run_next(self):
+        """Run the frozen next stage from the current hand-off, as eval_chain.py would. True if it passes.
+        The episode has already ended, so the state it leaves behind is thrown away at the next reset."""
+        env = self.inner
+        env.task_update(self.k + 2)
+        obs = env.obs
+        for _ in range(self.next_steps):
+            action, _ = self.next_model.predict(obs, deterministic=True)
+            action[-1] = 0
+            obs, _, _, _, _ = env.step(action)
+            if env.subtask_completion:
+                return True
+        return False
 
     def _finish_episode(self):
         if self.episode < 0 or self.start is None:
@@ -168,7 +197,8 @@ class ChainHandoffEnv(gym.Env):
         trans, ang = errors(self.inner)
         self.log.write(json.dumps({
             "episode": self.episode, "start_seed": self.start_seed, "passed": self.passed, "steps": self.t,
-            "start": self.start, "best": self.best[:2], "end": (round(trans, 4), round(ang, 3)),
+            "start": self.start, "best": self.best[:2], "end": self.end if self.next_ok is not None else
+            (round(trans, 4), round(ang, 3)), "next_ok": self.next_ok,
         }) + "\n")
         self.log.flush()
 
@@ -262,6 +292,16 @@ def main():
                          "settings and has a trained critic. The shipped TD3_BC was trained with demo_ratio=1.0, "
                          "which in td3_BC.train skips the critic entirely (pure behaviour cloning): its critic is "
                          "untrained, so fine-tuning it with an RL loss drives the actor with a random Q")
+    ap.add_argument("--next-check", type=int, default=0,
+                    help="skill-chaining reward: after each pass, run the frozen NEXT stage for up to N steps from the "
+                         "hand-off; if it fails, the passing step's reward is lowered by --next-penalty. 0 = off. "
+                         "Not for Pullout (last stage)")
+    ap.add_argument("--next-penalty", type=float, default=5.0,
+                    help="reward taken off a pass whose hand-off the next stage then fails (default 5)")
+    ap.add_argument("--next-algo", default="TD3_HER_BC", choices=["TD3_HER_BC", "TD3_BC", "BC"],
+                    help="shipped checkpoint for the frozen next stage")
+    ap.add_argument("--upstream-algo", default="TD3_BC", choices=["TD3_HER_BC", "TD3_BC", "BC"],
+                    help="shipped checkpoints for the frozen earlier stages that build each hand-off")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--out", default="~/projects/suturing-project/results/finetune")
     ap.add_argument("--scene", default="current", choices=["current", "authors"])
@@ -284,7 +324,7 @@ def main():
     angle_deg = args.angle_tol_deg if args.angle_tol_deg is not None else d_angle
     stamp = time.strftime("%Y%m%d_%H%M%S")
     out = os.path.join(os.path.expanduser(args.out), f"{args.stage}_{args.starts}{'' if args.reward == 'sparse' else '_' + args.reward}"
-                       f"{'_scratch' if args.init == 'none' else ''}_seed{args.seed}_{stamp}")
+                       f"{'_scratch' if args.init == 'none' else ''}{'_next' if args.next_check else ''}_seed{args.seed}_{stamp}")
     os.makedirs(out, exist_ok=True)
     config = {**vars(args), "trans_tol_cm": trans_tol, "angle_tol_deg": angle_deg, "out_dir": out,
               "train_seed_base": TRAIN_SEED_BASE}
@@ -300,14 +340,23 @@ def main():
         limits[2 * k], limits[2 * k + 1] = trans_tol, np.deg2rad(angle_deg)
         inner = SRC_low_level(seed=args.seed, render_mode="human", reward_type="sparse", threshold=limits,
                               max_episode_step=10 ** 9, step_size=load_steps("authors", rl_dir))
-        from RL_algo.td3_BC import TD3_BC
-        upstream = []
-        for stage in STAGES[:k]:
-            path = os.path.join(rl_dir, "Evaluation_model", stage, "TD3_BC", "final_model.zip")
+        from eval_shipped import MODEL_CLASSES
+
+        def load_frozen(stage, algo):
+            mod_name, cls_name = MODEL_CLASSES[algo]
+            cls = getattr(importlib.import_module(mod_name), cls_name)
+            path = os.path.join(rl_dir, "Evaluation_model", stage, algo, "final_model.zip")
             print(f"frozen {stage}: {path}")
-            upstream.append(TD3_BC.load(path, env=inner, device="cpu"))
+            return cls.load(path, env=inner, device="cpu")
+
+        upstream = [load_frozen(stage, args.upstream_algo) for stage in STAGES[:k]]
+        next_model = None
+        if args.next_check:
+            if k + 1 >= len(STAGES):
+                sys.exit("--next-check needs a next stage; Pullout is the last one")
+            next_model = load_frozen(STAGES[k + 1], args.next_algo)
         env = ChainHandoffEnv(inner, k, upstream, args.max_steps, trans_tol, np.deg2rad(angle_deg), log, args.seed,
-                              args.upstream_max_steps, args.reward)
+                              args.upstream_max_steps, args.reward, next_model, args.next_check, args.next_penalty)
     else:
         module = importlib.import_module(f"{args.stage}_env")
         cls = getattr(module, f"SRC_{args.stage.lower()}")
@@ -361,6 +410,8 @@ def main():
     env.close()
     log.close()
     print(f"\nfinal model: {os.path.join(out, 'final_model.zip')}  ({round(time.time() - t0)} s)")
+    if getattr(env, "next_model", None) is not None:
+        print(f"next-stage checks: {env.next_stats[1]}/{env.next_stats[0]} hand-offs passed {STAGES[k + 1]}")
     print(f"evaluate:   python3 eval_chain.py --episodes 50 --limits paper "
           f"--models {args.stage}={os.path.join(out, 'final_model.zip')}")
 
