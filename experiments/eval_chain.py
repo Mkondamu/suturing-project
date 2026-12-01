@@ -226,8 +226,14 @@ def main():
     for stage in STAGES:
         path = os.path.expanduser(overrides.get(stage, os.path.join(rl_dir, "Evaluation_model", stage, args.algo,
                                                                     "final_model.zip")))
-        print(f"loading {stage}: {path}")
-        models.append(model_cls.load(path, env=env, device=args.device, custom_objects=FAST_LOAD))
+        # a shipped override like .../Evaluation_model/Place/BC/final_model.zip needs its own class (BC, not TD3_BC)
+        folder = os.path.basename(os.path.dirname(path))
+        cls = model_cls
+        if folder in MODEL_CLASSES and folder != args.algo:
+            m, c = MODEL_CLASSES[folder]
+            cls = getattr(importlib.import_module(m), c)
+        print(f"loading {stage}: {path} ({cls.__name__})")
+        models.append(cls.load(path, env=env, device=args.device, custom_objects=FAST_LOAD))
 
     stamp = time.strftime("%Y%m%d_%H%M%S")
     tag = (f"_retry{args.retries}" if args.retries else "") + (f"_backup{args.backup}" if args.backup else "") + \
