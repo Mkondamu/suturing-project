@@ -33,7 +33,7 @@ import time
 import gymnasium as gym
 import numpy as np
 
-from eval_chain import STAGES, load_limits, load_steps, errors, FAST_LOAD
+from eval_chain import STAGES, load_limits, load_steps, errors, FAST_LOAD, prealign_arm
 
 TRAIN_SEED_BASE = 9_000_000
 # The authors' single-stage pass limits (RL/Env_info/<Stage>_noise_env_info), cm and deg.
@@ -82,8 +82,12 @@ class ChainHandoffEnv(gym.Env):
     """Gym env whose episodes are the target stage, started from a live chain hand-off."""
 
     def __init__(self, inner, stage_idx, upstream_models, max_steps, trans_tol, angle_tol_rad, log, train_seed,
-                 upstream_max_steps=150, reward_type="sparse", next_model=None, next_steps=0, next_penalty=5.0):
+                 upstream_max_steps=150, reward_type="sparse", next_model=None, next_steps=0, next_penalty=5.0,
+                 prealign=0.0, prealign_stages=()):
         self.inner = inner
+        # --prealign: the same wrist turn eval_chain.py --prealign does before these stages, so training starts
+        # look like the hand-offs the evaluated controller produces
+        self.prealign, self.prealign_stages = prealign, set(prealign_stages)
         # --next-check: when this stage passes, the frozen NEXT stage runs from the hand-off; if it fails, the passing
         # step's reward drops by next_penalty. So a pass that leaves a bad hand-off is worth less than a good one.
         self.next_model, self.next_steps, self.next_penalty = next_model, next_steps, next_penalty
@@ -116,6 +120,7 @@ class ChainHandoffEnv(gym.Env):
         env = self.inner
         for j, model in enumerate(self.upstream):
             env.task_update(j + 1)
+            self._maybe_prealign(j)
             obs = env.obs
             for _ in range(self.upstream_max_steps):
                 action, _ = model.predict(obs, deterministic=True)
@@ -126,6 +131,16 @@ class ChainHandoffEnv(gym.Env):
             if not env.subtask_completion:
                 return False, STAGES[j]
         return True, None
+
+    def _maybe_prealign(self, j):
+        """Turn the active arm's wrist toward stage j's goal, as eval_chain.py --prealign does at a stage start."""
+        if self.prealign <= 0 or STAGES[j] not in self.prealign_stages:
+            return
+        arm = 0 if j + 1 >= 4 else 1                  # Regrasp/Pullout use psm1, the others psm2
+        a0, a1 = prealign_arm(self.inner, arm, self.prealign)
+        self.inner.step(np.zeros(7, dtype=np.float32))  # refresh the observation from the turned pose
+        if a1 < a0:
+            print(f"  prealign: {STAGES[j]} start angle {a0:.0f} -> {a1:.0f} deg")
 
     def reset(self, seed=None, options=None):
         self._finish_episode()
@@ -143,6 +158,7 @@ class ChainHandoffEnv(gym.Env):
         # re-seed it per training seed so different --seed runs explore differently.
         np.random.seed((start_seed * 7919 + 12345) % (2 ** 32))
         self.inner.task_update(self.k + 1)      # as eval_chain.py: first obs is what the env holds at the switch
+        self._maybe_prealign(self.k)
         self.episode += 1
         self.t = 0
         self.start_seed = start_seed
@@ -302,6 +318,11 @@ def main():
                     help="shipped checkpoint for the frozen next stage")
     ap.add_argument("--upstream-algo", default="TD3_BC", choices=["TD3_HER_BC", "TD3_BC", "BC"],
                     help="shipped checkpoints for the frozen earlier stages that build each hand-off")
+    ap.add_argument("--upstream-models", default=None,
+                    help="per-stage algo for the frozen upstream stages, e.g. Place=TD3_HER_BC (others: --upstream-algo)")
+    ap.add_argument("--prealign", type=float, default=0,
+                    help="deg; turn the wrist to this angle from the goal before --prealign-stages (as eval_chain.py)")
+    ap.add_argument("--prealign-stages", default="Place,Pullout")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--out", default="~/projects/suturing-project/results/finetune")
     ap.add_argument("--scene", default="current", choices=["current", "authors"])
@@ -324,7 +345,9 @@ def main():
     angle_deg = args.angle_tol_deg if args.angle_tol_deg is not None else d_angle
     stamp = time.strftime("%Y%m%d_%H%M%S")
     out = os.path.join(os.path.expanduser(args.out), f"{args.stage}_{args.starts}{'' if args.reward == 'sparse' else '_' + args.reward}"
-                       f"{'_scratch' if args.init == 'none' else ''}{'_next' if args.next_check else ''}_seed{args.seed}_{stamp}")
+                       f"{'_scratch' if args.init == 'none' else ''}{'_next' if args.next_check else ''}"
+                       f"{'_prealign%d' % args.prealign if args.prealign else ''}{'_mixed' if args.upstream_models else ''}"
+                       f"_seed{args.seed}_{stamp}")
     os.makedirs(out, exist_ok=True)
     config = {**vars(args), "trans_tol_cm": trans_tol, "angle_tol_deg": angle_deg, "out_dir": out,
               "train_seed_base": TRAIN_SEED_BASE}
@@ -349,14 +372,22 @@ def main():
             print(f"frozen {stage}: {path}")
             return cls.load(path, env=inner, device="cpu", custom_objects=FAST_LOAD)
 
-        upstream = [load_frozen(stage, args.upstream_algo) for stage in STAGES[:k]]
+        up_algo = {s: args.upstream_algo for s in STAGES}
+        if args.upstream_models:
+            for item in args.upstream_models.split(","):
+                st, algo = item.split("=")
+                if st not in STAGES or algo not in MODEL_CLASSES:
+                    sys.exit(f"--upstream-models: bad entry {item!r}")
+                up_algo[st] = algo
+        upstream = [load_frozen(stage, up_algo[stage]) for stage in STAGES[:k]]
         next_model = None
         if args.next_check:
             if k + 1 >= len(STAGES):
                 sys.exit("--next-check needs a next stage; Pullout is the last one")
             next_model = load_frozen(STAGES[k + 1], args.next_algo)
         env = ChainHandoffEnv(inner, k, upstream, args.max_steps, trans_tol, np.deg2rad(angle_deg), log, args.seed,
-                              args.upstream_max_steps, args.reward, next_model, args.next_check, args.next_penalty)
+                              args.upstream_max_steps, args.reward, next_model, args.next_check, args.next_penalty,
+                              args.prealign, [x for x in args.prealign_stages.split(",") if x])
     else:
         module = importlib.import_module(f"{args.stage}_env")
         cls = getattr(module, f"SRC_{args.stage.lower()}")
