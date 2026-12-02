@@ -28,6 +28,13 @@ Regrasp for a fresh hand-off and then goes forward again, at most N times per ep
 --rewind N is controller v2: a failed Place or Pullout moves its arm back to its pose at the start of the stage,
 gripper still closed (opening it lost the needle every time under --backup), with tries capped at --try-steps.
 
+Data-driven controller (Dec 1, 2026): --prealign-deg sets the wrist-turn target per stage and --rewind-stages
+picks which stages may be retried. Both come from the R3 logs of seeds 42-44 (2,000+ stage tries):
+  Pullout tries that start at >= 100 deg from the goal passed 0 of 172; 90-99 deg 51 of 190; 80-89 deg 44 of 78;
+  under 80 deg 8 of 9. R3 turned the wrist to 100 deg, so most Pullout retries started where it never passes.
+  Insert fails only by ending 10-11 deg from the goal (limit 10) and was never retried.
+  Suggested: --prealign 100 --prealign-deg Pullout=70 --rewind 6 --rewind-stages Place,Insert,Pullout --try-steps 100
+
 --trace writes every step to <base>.trace.jsonl (commanded vs measured pose of the active arm, needle
 pose, action), to see where a stage goes wrong. Use it on a few episodes, e.g. --first 0 --episodes 5.
 
@@ -196,6 +203,11 @@ def main():
     ap.add_argument("--prealign", type=float, default=0,
                     help="controller v3: before Place and Pullout start, turn the wrist toward the goal orientation "
                          "so the stage starts at most this many degrees away (e.g. 100). 0 = off")
+    ap.add_argument("--prealign-deg", default="",
+                    help="per-stage wrist-turn targets that override --prealign, e.g. Pullout=70 or Place=100,Pullout=70 "
+                         "(a stage listed here is turned even if it is not in --prealign-stages)")
+    ap.add_argument("--rewind-stages", default="Place,Pullout",
+                    help="stages that --rewind may retry (comma list); the data-driven controller adds Insert")
     ap.add_argument("--prealign-stages", default="Place,Pullout",
                     help="comma list of stages that get --prealign")
     ap.add_argument("--trace", action="store_true",
@@ -240,8 +252,19 @@ def main():
         models.append(cls.load(path, env=env, device=args.device, custom_objects=FAST_LOAD))
 
     stamp = time.strftime("%Y%m%d_%H%M%S")
+    # wrist-turn target per stage: --prealign for the --prealign-stages, then --prealign-deg overrides
+    prealign_deg = {s: float(args.prealign) for s in args.prealign_stages.split(",") if s} if args.prealign > 0 else {}
+    for kv in filter(None, args.prealign_deg.split(",")):
+        s_, v_ = kv.split("=", 1)
+        assert s_ in STAGES, f"--prealign-deg: unknown stage {s_}"
+        prealign_deg[s_] = float(v_)
+    rewind_stages = set(filter(None, args.rewind_stages.split(",")))
+    assert rewind_stages <= set(STAGES), f"--rewind-stages: unknown stage in {rewind_stages}"
     tag = (f"_retry{args.retries}" if args.retries else "") + (f"_backup{args.backup}" if args.backup else "") + \
-          (f"_rewind{args.rewind}" if args.rewind else "") + (f"_prealign{int(args.prealign)}" if args.prealign else "")
+          (f"_rewind{args.rewind}" if args.rewind else "") + (f"_prealign{int(args.prealign)}" if args.prealign else "") + \
+          "".join(f"_{s_[:2]}{int(v_)}" for s_, v_ in sorted(prealign_deg.items())
+                  if args.prealign_deg and s_ in args.prealign_deg) + \
+          ("_rw" + "".join(s_[:2] for s_ in STAGES if s_ in rewind_stages) if rewind_stages != REWIND_STAGES else "")
     base = os.path.join(out_dir, f"chain_{args.algo}_{args.limits}{tag}_seed{args.seed}_{stamp}")
     reached = [0] * len(STAGES)
     passed = [0] * len(STAGES)
@@ -250,7 +273,6 @@ def main():
     backups_used = 0
     rewinds_used = 0
     prealigns_used = 0
-    prealign_stages = set(args.prealign_stages.split(","))
     t0 = time.time()
     trace = open(base + ".trace.jsonl", "w") if args.trace else None
     with open(base + ".jsonl", "w") as log:
@@ -277,8 +299,8 @@ def main():
                 env.task_update(task)
                 obs = env.obs
                 arm = 0 if task >= 4 else 1                   # Regrasp/Pullout use psm1, the others psm2
-                if attempt == 0 and args.prealign > 0 and stage in prealign_stages:
-                    a0, a1 = prealign_arm(env, arm, args.prealign)
+                if attempt == 0 and stage in prealign_deg:
+                    a0, a1 = prealign_arm(env, arm, prealign_deg[stage])
                     env.step(np.zeros(7, dtype=np.float32))   # refresh the observation from the turned pose
                     obs = env.obs
                     if a1 < a0:
@@ -311,7 +333,7 @@ def main():
                 if ok:
                     ever_passed.add(k)
                     k += 1
-                elif rewinds_left > 0 and stage in REWIND_STAGES:
+                elif rewinds_left > 0 and stage in rewind_stages:
                     rewinds_left -= 1
                     print(f"  ep {ep:3d} rewind: {stage} failed, arm back to its start pose, try again")
                     rewind_arm(env, arm, stage_start_pose[k], noise_mm=args.rewind_noise_mm, rng=rng)
@@ -354,7 +376,8 @@ def main():
         "rewind": args.rewind, "rewinds_used": rewinds_used, "try_steps": args.try_steps if args.rewind else None,
         "rewind_noise_mm": args.rewind_noise_mm if args.rewind else None,
         "prealign_deg": args.prealign or None, "prealign_stages": args.prealign_stages if args.prealign else None,
-        "prealigns_used": prealigns_used,
+        "prealigns_used": prealigns_used, "prealign_deg_per_stage": prealign_deg or None,
+        "rewind_stages": sorted(rewind_stages, key=STAGES.index) if args.rewind else None,
         "model_overrides": overrides,
         "full_successes": full, "full_success_rate": full / n, "wilson95": [round(lo, 3), round(hi, 3)],
         "per_stage": {s: {"reached": reached[i], "passed": passed[i],  # episodes that ever reached / passed it
