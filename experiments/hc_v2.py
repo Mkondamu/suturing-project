@@ -2,8 +2,9 @@
 """Detailed health check for the controller v2 vs R3 runs on seeds 45 and 46.
 
 Run from the experiments folder:  python3 hc_v2.py            (the four v2/R3 runs on seeds 45, 46)
-                                  python3 hc_v2.py BA:45 R3:45  (pick runs: KIND:SEED, KIND = v2, R3 or BA)
+                                  python3 hc_v2.py BA:45 R3:45  (pick runs: KIND:SEED, KIND = v2, R3, BA, BC, REC)
 BA = needle-axis roll (option B) + goal refresh (option A); its log is ../results/eval_BA_seed<SEED>.log.
+BC = learned Pullout test (log eval_BC_seed<SEED>.log); REC = demo recording (log eval_REC_seed<SEED>.log).
 Reads the four logs (../results/eval_{v2,R3}_seed{45,46}.log) and the matching per-episode .jsonl files, and prints
 for each run: progress, success %, failures per stage, how the new rules are firing (wrist turns, Insert retries),
 tries per stage, how many episodes a retry rescued, the strict needle check so far, errors, and the process state.
@@ -39,6 +40,10 @@ def find_jsonl(kind, seed, log_mtime):
     """v2 names carry _Pu70 (no _rollPu), BA names carry _rollPu, R3 names carry neither.
     Take the newest one written after the log started."""
     def kind_of(f):
+        if "_demos" in f:
+            return "REC"
+        if "_Pust" in f:
+            return "BC"
         return "BA" if "_rollPu" in f else "v2" if "_Pu70" in f else "R3"
     files = [f for f in glob.glob(os.path.join(RES, f"chain_TD3_BC_paper_rewind6_prealign100*_seed{seed}_*.jsonl"))
              if not f.endswith(".trace.jsonl") and kind_of(f) == kind]
@@ -47,7 +52,9 @@ def find_jsonl(kind, seed, log_mtime):
 
 
 TITLES = {"v2": "Controller v2 (Pullout 70 deg, Insert retries)", "R3": "R3 (old controller)",
-          "BA": "B+A (roll about needle axis to 70 deg, then refresh Pullout goal)"}
+          "BA": "B+A (roll about needle axis to 70 deg, then refresh Pullout goal)",
+          "BC": "Learned Pullout (copied from the controller's strict passes), no scripted Pullout turn",
+          "REC": "Demo recording (B only, roll as actions)"}
 
 
 def main():

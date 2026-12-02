@@ -41,6 +41,14 @@ needle is in tissue (and twists/drags it). --roll-align Pullout rolls the grippe
 instead (the needle follows its track; capped by --roll-max), and --refresh-goal Pullout recomputes the goal after
 the turn. Each roll logs the needle's actual roll / tilt / drag.
 
+Imitation (Dec 2): --record-demos saves every Pullout step (the observation the policy saw and the action taken,
+including the wrist roll, done through env.step so it is expressed as ordinary actions) to
+results/demos/<run>.demos.jsonl, one line per try. train_bc_pullout.py keeps the tries of strict passes and teaches a
+Pullout policy to do the roll and the pull by itself. Record on NEW seeds (e.g. 100+), never on test seeds 43-48:
+    --roll-align Pullout --prealign-deg Pullout=70 --record-demos --seed 100     (B only, no --refresh-goal)
+Test the learned policy without the scripted Pullout turn:
+    --models ...,Pullout=<bc.zip> --prealign-stages Place --stage-steps Pullout=150
+
 --trace writes every step to <base>.trace.jsonl (commanded vs measured pose of the active arm, needle
 pose, action), to see where a stage goes wrong. Use it on a few episodes, e.g. --first 0 --episodes 5.
 
@@ -120,6 +128,29 @@ def trace_row(env, t, action):
         "cmd_minus_meas_mm": round(float(np.linalg.norm(env.psm_goal_list[i][:3] - measured[:3])) * 1000, 3),
         "needle_world": np.round(env.Frame2Vec(env.needle_kin.get_pose()), 5).tolist(),
     }
+
+
+class DemoTap:
+    """--record-demos: wraps env.step so every step taken while .on is True is stored as (observation the policy saw,
+    action, phase). Steps that bypass env.step (rewind moves) are not recorded."""
+
+    def __init__(self, env):
+        self.env, self.on, self.phase, self.steps = env, False, "policy", []
+        self._step = env.step
+        env.step = self.step
+
+    def step(self, action):
+        if self.on:
+            o = self.env.obs
+            self.steps.append({"phase": self.phase, "a": np.round(np.asarray(action, dtype=np.float64), 6).tolist(),
+                               "o": np.round(o["observation"], 6).tolist(),
+                               "ag": np.round(o["achieved_goal"], 6).tolist(),
+                               "dg": np.round(o["desired_goal"], 6).tolist()})
+        return self._step(action)
+
+    def take(self):
+        out, self.steps = self.steps, []
+        return out
 
 
 def rewind_arm(env, arm, saved, n=40, noise_mm=0.0, rng=None):
@@ -211,7 +242,7 @@ def needle_motion(a, b):
             float(np.linalg.norm(np.asarray(b[:3]) - np.asarray(a[:3])) * 1000))
 
 
-def roll_align_arm(env, arm, target_deg, max_roll_deg=30.0, step_deg=1.0, n=40):
+def roll_align_arm(env, arm, target_deg, max_roll_deg=30.0, step_deg=1.0, n=40, use_env_step=False):
     """Tissue-aware wrist turn (option B): instead of turning the wrist in place, roll the gripper about the NEEDLE's
     own arc axis through the arc centre, the way a surgeon rotates a curved needle along its track. With a firm grip the
     needle then slides along its own path instead of twisting or dragging in the tissue. The roll goes in the direction
@@ -260,12 +291,24 @@ def roll_align_arm(env, arm, target_deg, max_roll_deg=30.0, step_deg=1.0, n=40):
         out.update(after_deg=round(before, 2), needle_roll=0.0, needle_tilt=0.0, needle_drag_mm=0.0)
         return out
     jaw = float(cur[6])
-    for i in range(1, n + 1):
-        pos, rpy = pose_at(chosen * i / n)
-        env.psm_goal_list[arm] = np.array([*pos, *rpy, jaw], dtype=np.float32)
-        env.psm_step(env.psm_goal_list[arm], arm + 1)
-        env.world_handle.update()
-        _t.sleep(0.02)
+    if use_env_step:
+        # --record-demos: make the same roll out of ordinary actions (action = pose change / step size, split so no
+        # action exceeds 1), so a learned policy can copy it. env.step adds action * step size to the commanded pose.
+        size = np.asarray(env.step_size[7 * (env.task - 1):7 * env.task][:6], dtype=np.float64)
+        for i in range(1, n + 1):
+            pos, rpy = pose_at(chosen * i / n)
+            delta = np.array([*pos, *rpy]) - np.asarray(env.psm_goal_list[arm][:6], dtype=np.float64)
+            a6 = delta / size
+            parts = max(1, int(np.ceil(np.max(np.abs(a6)) - 1e-9)))
+            for _ in range(parts):
+                env.step(np.array([*(a6 / parts), 0.0], dtype=np.float32))
+    else:
+        for i in range(1, n + 1):
+            pos, rpy = pose_at(chosen * i / n)
+            env.psm_goal_list[arm] = np.array([*pos, *rpy, jaw], dtype=np.float32)
+            env.psm_step(env.psm_goal_list[arm], arm + 1)
+            env.world_handle.update()
+            _t.sleep(0.02)
     _t.sleep(0.3)
     needle1 = np.asarray(env.Frame2Vec(env.needle_kin.get_pose()), dtype=np.float64)
     nr, nt, nd = needle_motion(needle0, needle1)
@@ -316,6 +359,12 @@ def main():
     ap.add_argument("--refresh-goal", default="",
                     help="stages whose goal is recomputed after the wrist turn (option A), e.g. Pullout: SurgicAI "
                          "sets the Pullout goal from the current grip, so a turn that changes the grip leaves it stale")
+    ap.add_argument("--record-demos", action="store_true",
+                    help="save every Pullout step (observation, action, incl. the --roll-align roll as actions) to "
+                         "results/demos/<run>.demos.jsonl for train_bc_pullout.py")
+    ap.add_argument("--stage-steps", default="",
+                    help="per-stage step limit per try that overrides --try-steps/--max-steps, e.g. Pullout=150 "
+                         "(a learned Pullout that also does the roll needs more steps)")
     ap.add_argument("--rewind-stages", default="Place,Pullout",
                     help="stages that --rewind may retry (comma list); the data-driven controller adds Insert")
     ap.add_argument("--prealign-stages", default="Place,Pullout",
@@ -374,13 +423,18 @@ def main():
     assert roll_stages <= set(prealign_deg), "--roll-align stages need a target: add them to --prealign-stages/-deg"
     assert (roll_stages | refresh_stages) <= set(STAGES), "unknown stage in --roll-align/--refresh-goal"
     assert rewind_stages <= set(STAGES), f"--rewind-stages: unknown stage in {rewind_stages}"
+    stage_steps = {kv.split("=")[0]: int(kv.split("=")[1]) for kv in filter(None, args.stage_steps.split(","))}
+    assert set(stage_steps) <= set(STAGES), "--stage-steps: unknown stage"
+    assert not (args.record_demos and refresh_stages), \
+        "--record-demos with --refresh-goal would teach a goal change the learned policy never sees at test time"
     tag = (f"_retry{args.retries}" if args.retries else "") + (f"_backup{args.backup}" if args.backup else "") + \
           (f"_rewind{args.rewind}" if args.rewind else "") + (f"_prealign{int(args.prealign)}" if args.prealign else "") + \
           "".join(f"_{s_[:2]}{int(v_)}" for s_, v_ in sorted(prealign_deg.items())
                   if args.prealign_deg and s_ in args.prealign_deg) + \
           ("_rw" + "".join(s_[:2] for s_ in STAGES if s_ in rewind_stages) if rewind_stages != REWIND_STAGES else "") + \
           ("_roll" + "".join(s_[:2] for s_ in STAGES if s_ in roll_stages) + f"{int(args.roll_max)}" if roll_stages else "") + \
-          ("_refresh" + "".join(s_[:2] for s_ in STAGES if s_ in refresh_stages) if refresh_stages else "")
+          ("_refresh" + "".join(s_[:2] for s_ in STAGES if s_ in refresh_stages) if refresh_stages else "") + \
+          "".join(f"_{s_[:2]}st{v_}" for s_, v_ in sorted(stage_steps.items())) + ("_demos" if args.record_demos else "")
     base = os.path.join(out_dir, f"chain_{args.algo}_{args.limits}{tag}_seed{args.seed}_{stamp}")
     reached = [0] * len(STAGES)
     passed = [0] * len(STAGES)
@@ -391,6 +445,12 @@ def main():
     prealigns_used = 0
     t0 = time.time()
     trace = open(base + ".trace.jsonl", "w") if args.trace else None
+    tap, demo_log = None, None
+    if args.record_demos:
+        # kept out of results/ itself so wildcards like chain_*_seed45_*.jsonl in the check scripts never pick it up
+        os.makedirs(os.path.join(out_dir, "demos"), exist_ok=True)
+        demo_log = open(os.path.join(out_dir, "demos", os.path.basename(base) + ".demos.jsonl"), "w")
+        tap = DemoTap(env)
     with open(base + ".jsonl", "w") as log:
         for ep in range(args.first, args.first + args.episodes):
             start_seed = args.seed * 1000 + ep
@@ -404,6 +464,7 @@ def main():
             stage_start_pose = {}
             tries = [0] * len(STAGES)          # attempts of each stage in this episode
             ever_reached, ever_passed = set(), set()
+            demo_tries = []
             k, ok = 0, False
             while k < len(STAGES):
                 stage, task = STAGES[k], k + 1
@@ -415,8 +476,10 @@ def main():
                 env.task_update(task)
                 obs = env.obs
                 arm = 0 if task >= 4 else 1                   # Regrasp/Pullout use psm1, the others psm2
+                if tap:
+                    tap.on, tap.phase = stage == "Pullout", "turn"
                 if attempt == 0 and stage in roll_stages:
-                    ra = roll_align_arm(env, arm, prealign_deg[stage], args.roll_max)
+                    ra = roll_align_arm(env, arm, prealign_deg[stage], args.roll_max, use_env_step=bool(tap))
                     env.step(np.zeros(7, dtype=np.float32))   # refresh the observation from the rolled pose
                     obs = env.obs
                     if ra["roll_deg"] != 0:
@@ -453,6 +516,9 @@ def main():
                 if attempt == 0:
                     stage_start_pose[k] = np.array(env.psm_goal_list[arm], dtype=np.float32).copy()
                 limit = min(args.max_steps, args.try_steps) if args.rewind else args.max_steps
+                limit = stage_steps.get(stage, limit)
+                if tap:
+                    tap.phase = "policy"
                 start, ok, used = None, False, 0
                 for t in range(limit):
                     action, _ = models[k].predict(obs, deterministic=True)
@@ -468,6 +534,9 @@ def main():
                         ok = True
                         break
                 end = snapshot(env)
+                if tap and tap.on:
+                    tap.on = False
+                    demo_tries.append({"attempt": attempt, "passed": ok, "steps": tap.take()})
                 record["stages"].append({"stage": stage, "attempt": attempt, "passed": ok, "steps": used,
                                          "start": start, "end": end})
                 print(f"  ep {ep:3d} {stage:8s} try {attempt} {'pass' if ok else 'FAIL'} steps {used:3d} | "
@@ -501,6 +570,11 @@ def main():
             record["failed_stage"] = None if success else record["stages"][-1]["stage"]
             log.write(json.dumps(record) + "\n")
             log.flush()
+            if demo_log:
+                for d in demo_tries:
+                    demo_log.write(json.dumps({"episode": ep, "start_seed": start_seed, "success": success,
+                                               "needle_end": record["stages"][-1]["end"]["needle_world"], **d}) + "\n")
+                demo_log.flush()
             if trace:
                 trace.flush()
             n_done = ep - args.first + 1
@@ -509,6 +583,8 @@ def main():
 
     if trace:
         trace.close()
+    if demo_log:
+        demo_log.close()
     n = args.episodes
     lo, hi = wilson_interval(full, n)
     summary = {
@@ -523,6 +599,7 @@ def main():
         "rewind_stages": sorted(rewind_stages, key=STAGES.index) if args.rewind else None,
         "roll_align": sorted(roll_stages, key=STAGES.index) or None, "roll_max_deg": args.roll_max if roll_stages else None,
         "refresh_goal": sorted(refresh_stages, key=STAGES.index) or None,
+        "stage_steps": stage_steps or None, "record_demos": bool(args.record_demos),
         "model_overrides": overrides,
         "full_successes": full, "full_success_rate": full / n, "wilson95": [round(lo, 3), round(hi, 3)],
         "per_stage": {s: {"reached": reached[i], "passed": passed[i],  # episodes that ever reached / passed it
