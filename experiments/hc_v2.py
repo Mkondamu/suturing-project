@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Detailed health check for the controller v2 vs R3 runs on seeds 45 and 46.
 
-Run from the experiments folder:  python3 hc_v2.py
+Run from the experiments folder:  python3 hc_v2.py            (the four v2/R3 runs on seeds 45, 46)
+                                  python3 hc_v2.py BA:45 R3:45  (pick runs: KIND:SEED, KIND = v2, R3 or BA)
+BA = needle-axis roll (option B) + goal refresh (option A); its log is ../results/eval_BA_seed<SEED>.log.
 Reads the four logs (../results/eval_{v2,R3}_seed{45,46}.log) and the matching per-episode .jsonl files, and prints
 for each run: progress, success %, failures per stage, how the new rules are firing (wrist turns, Insert retries),
 tries per stage, how many episodes a retry rescued, the strict needle check so far, errors, and the process state.
@@ -11,6 +13,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 
 import numpy as np
 
@@ -33,20 +36,27 @@ def ref_centre():
 
 
 def find_jsonl(kind, seed, log_mtime):
-    """v2 file names carry _Pu70_rwPlInPu; R3 names don't. Take the newest one written after the log started."""
+    """v2 names carry _Pu70 (no _rollPu), BA names carry _rollPu, R3 names carry neither.
+    Take the newest one written after the log started."""
+    def kind_of(f):
+        return "BA" if "_rollPu" in f else "v2" if "_Pu70" in f else "R3"
     files = [f for f in glob.glob(os.path.join(RES, f"chain_TD3_BC_paper_rewind6_prealign100*_seed{seed}_*.jsonl"))
-             if not f.endswith(".trace.jsonl") and ("_Pu70" in f) == (kind == "v2")]
+             if not f.endswith(".trace.jsonl") and kind_of(f) == kind]
     files = [f for f in files if os.path.getmtime(f) >= log_mtime - 120] or []
     return max(files, key=os.path.getmtime) if files else None
 
 
+TITLES = {"v2": "Controller v2 (Pullout 70 deg, Insert retries)", "R3": "R3 (old controller)",
+          "BA": "B+A (roll about needle axis to 70 deg, then refresh Pullout goal)"}
+
+
 def main():
     centre = ref_centre()
+    runs = [(a.split(":")[0], int(a.split(":")[1])) for a in sys.argv[1:]] or RUNS
     print("=" * 72)
-    for kind, seed in RUNS:
+    for kind, seed in runs:
         log = os.path.join(RES, f"eval_{kind}_seed{seed}.log")
-        title = f"{'Controller v2 (Pullout 70 deg, Insert retries)' if kind == 'v2' else 'R3 (old controller)'}" \
-                f", seed {seed}"
+        title = f"{TITLES.get(kind, kind)}, seed {seed}"
         print(title)
         if not os.path.exists(log):
             print("  not started yet\n" + "-" * 72)
@@ -68,6 +78,22 @@ def main():
             if t:
                 print(f"  wrist turn {st:8s} {len(t)} times, avg {np.mean([a for a, _ in t]):.0f} -> "
                       f"{np.mean([b for _, b in t]):.0f} deg")
+        rolls = re.findall(r"roll-align: (\w+) start angle (\d+) -> (\d+) deg, roll (-?\d+) deg \| needle roll "
+                           r"(-?\d+) deg, tilt ([\d.]+) deg, drag ([\d.]+) mm", text)
+        if rolls:
+            a = np.array([[float(x) for x in r[1:]] for r in rolls])
+            print(f"  roll (B)   {len(rolls)} times, angle {a[:, 0].mean():.0f} -> {a[:, 1].mean():.0f} deg, "
+                  f"roll {a[:, 2].mean():.0f} deg")
+            print(f"  tissue (B) needle tilt avg {a[:, 4].mean():.1f} max {a[:, 4].max():.1f} deg, "
+                  f"drag avg {a[:, 5].mean():.1f} max {a[:, 5].max():.1f} mm"
+                  + ("   <-- tilt > 5 deg or drag > 3 mm, tell Claude" if a[:, 4].max() > 5 or a[:, 5].max() > 3
+                     else "   (good: needle followed its track)"))
+        refr = re.findall(r"refresh-goal: (\w+) goal moved ([\d.]+) cm, start angle now (\d+) deg", text)
+        if refr:
+            g = np.array([[float(x) for x in r[1:]] for r in refr])
+            print(f"  refresh(A) {len(refr)} times, goal moved avg {g[:, 0].mean():.2f} max {g[:, 0].max():.2f} cm, "
+                  f"start angle after avg {g[:, 1].mean():.0f} max {g[:, 1].max():.0f} deg"
+                  + ("   <-- angle back above 100, refresh undoes the turn" if g[:, 1].mean() > 100 else ""))
         rw = re.findall(r"rewind: (\w+) failed", text)
         print("  retries    " + (", ".join(f"{s} {rw.count(s)}" for s in STAGES if rw.count(s)) or "none"))
         errs = text.count("Traceback")

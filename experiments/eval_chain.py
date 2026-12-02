@@ -35,6 +35,12 @@ picks which stages may be retried. Both come from the R3 logs of seeds 42-44 (2,
   Insert fails only by ending 10-11 deg from the goal (limit 10) and was never retried.
   Suggested: --prealign 100 --prealign-deg Pullout=70 --rewind 6 --rewind-stages Place,Insert,Pullout --try-steps 100
 
+Tissue-aware turn (Dec 2): the 70 deg turn above passed 97/100 by the benchmark but only 52/100 with the needle on
+target: SurgicAI sets the Pullout goal from the grip BEFORE the turn, and turning in place changes the grip while the
+needle is in tissue (and twists/drags it). --roll-align Pullout rolls the gripper about the needle's own arc axis
+instead (the needle follows its track; capped by --roll-max), and --refresh-goal Pullout recomputes the goal after
+the turn. Each roll logs the needle's actual roll / tilt / drag.
+
 --trace writes every step to <base>.trace.jsonl (commanded vs measured pose of the active arm, needle
 pose, action), to see where a stage goes wrong. Use it on a few episodes, e.g. --first 0 --episodes 5.
 
@@ -171,6 +177,103 @@ def prealign_arm(env, arm, target_deg, n=40):
     return before, after
 
 
+def _kdl_to_np(frame):
+    """PyKDL Frame -> (3x3 rotation, 3-vector) as numpy."""
+    m = np.array([[frame.M[i, j] for j in range(3)] for i in range(3)], dtype=np.float64)
+    p = np.array([frame.p[i] for i in range(3)], dtype=np.float64)
+    return m, p
+
+
+def _rpy_to_m(r, p, y):
+    """KDL convention (Rotation.RPY / GetRPY): R = Rz(yaw) Ry(pitch) Rx(roll)."""
+    cr, sr, cp, sp, cy, sy = np.cos(r), np.sin(r), np.cos(p), np.sin(p), np.cos(y), np.sin(y)
+    return np.array([[cy, -sy, 0], [sy, cy, 0], [0, 0, 1]]) @ np.array([[cp, 0, sp], [0, 1, 0], [-sp, 0, cp]]) @ \
+        np.array([[1, 0, 0], [0, cr, -sr], [0, sr, cr]])
+
+
+def _m_to_rpy(m):
+    pitch = np.arctan2(-m[2, 0], np.hypot(m[0, 0], m[1, 0]))
+    return np.array([np.arctan2(m[2, 1], m[2, 2]), pitch, np.arctan2(m[1, 0], m[0, 0])])
+
+
+def _axis_rot(axis, ang):
+    """Rotation matrix for angle ang (rad) about unit axis (Rodrigues)."""
+    k = np.array([[0, -axis[2], axis[1]], [axis[2], 0, -axis[0]], [-axis[1], axis[0], 0]])
+    return np.eye(3) + np.sin(ang) * k + (1 - np.cos(ang)) * k @ k
+
+
+def needle_motion(a, b):
+    """Needle pose a -> b (each [x,y,z,r,p,y], world): roll about its own arc axis (deg), tilt of that axis (deg),
+    drag of the arc centre (mm). The needle is an arc around its frame origin in the frame's x-y plane
+    (utils/needle_kinematics_old.py), so rolling with the centre fixed follows its own track through tissue."""
+    d = _rpy_to_m(*a[3:6]).T @ _rpy_to_m(*b[3:6])
+    return (float(np.degrees(np.arctan2(d[1, 0], d[0, 0]))), float(np.degrees(np.arccos(np.clip(d[2, 2], -1, 1)))),
+            float(np.linalg.norm(np.asarray(b[:3]) - np.asarray(a[:3])) * 1000))
+
+
+def roll_align_arm(env, arm, target_deg, max_roll_deg=30.0, step_deg=1.0, n=40):
+    """Tissue-aware wrist turn (option B): instead of turning the wrist in place, roll the gripper about the NEEDLE's
+    own arc axis through the arc centre, the way a surgeon rotates a curved needle along its track. With a firm grip the
+    needle then slides along its own path instead of twisting or dragging in the tissue. The roll goes in the direction
+    that draws the needle out (negative about the needle's z axis, as every Pullout in our logs does), by the smallest
+    angle that brings the stage start to target_deg from the goal (the env's angle measure), at most max_roll_deg. If no
+    angle reaches the target, the angle with the smallest error is used, if it improves the start by 5 deg or more.
+    Returns a dict for the log: angle before/after, roll used, and the needle's actual roll/tilt/drag during the move."""
+    import time as _t
+    if env.task_step == 0:                      # load this stage's goal first (SurgicAI sets it on the first step)
+        env.step(np.zeros(7, dtype=np.float32))
+    cur = np.array(env.psm_goal_list[arm], dtype=np.float64)
+    goal = np.array(env.goal_obs, dtype=np.float64)
+    before = float(np.degrees(np.linalg.norm(cur[3:6] - goal[3:6])))
+    needle0 = np.asarray(env.Frame2Vec(env.needle_kin.get_pose()), dtype=np.float64)
+    m_wb, p_wb = _kdl_to_np(env.psm_list[arm].get_T_w_b())        # world -> arm base
+    m_n, p_n = _kdl_to_np(env.needle_kin.get_pose())               # needle in world
+    centre = m_wb @ p_n + p_wb                                     # arc centre in the arm base frame
+    axis = m_wb @ m_n[:, 2]                                        # arc axis in the arm base frame
+    g_m = _rpy_to_m(*cur[3:6])
+
+    def pose_at(theta):
+        r = _axis_rot(axis, theta)
+        pos = r @ (cur[0:3] - centre) + centre
+        rpy = _m_to_rpy(r @ g_m)
+        rpy += 2 * np.pi * np.round((cur[3:6] - rpy) / (2 * np.pi))  # keep the commanded angles unwound like before
+        return pos, rpy
+
+    def err(rpy):
+        return float(np.degrees(np.linalg.norm(rpy - goal[3:6])))
+
+    best, chosen = (before, 0.0), None
+    k = 1
+    while k * step_deg <= max_roll_deg + 1e-9:
+        th = -np.deg2rad(k * step_deg)
+        e = err(pose_at(th)[1])
+        if e < best[0]:
+            best = (e, th)
+        if e <= target_deg:
+            chosen = th
+            break
+        k += 1
+    if chosen is None:
+        chosen = best[1] if before - best[0] >= 5.0 else 0.0
+    out = {"before_deg": round(before, 2), "roll_deg": round(float(np.degrees(chosen)), 1)}
+    if before > 180 or chosen == 0.0:
+        out.update(after_deg=round(before, 2), needle_roll=0.0, needle_tilt=0.0, needle_drag_mm=0.0)
+        return out
+    jaw = float(cur[6])
+    for i in range(1, n + 1):
+        pos, rpy = pose_at(chosen * i / n)
+        env.psm_goal_list[arm] = np.array([*pos, *rpy, jaw], dtype=np.float32)
+        env.psm_step(env.psm_goal_list[arm], arm + 1)
+        env.world_handle.update()
+        _t.sleep(0.02)
+    _t.sleep(0.3)
+    needle1 = np.asarray(env.Frame2Vec(env.needle_kin.get_pose()), dtype=np.float64)
+    nr, nt, nd = needle_motion(needle0, needle1)
+    out.update(after_deg=round(err(np.array(env.psm_goal_list[arm][3:6], dtype=np.float64)), 2),
+               needle_roll=round(nr, 1), needle_tilt=round(nt, 1), needle_drag_mm=round(nd, 2))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--surgicai", default="~/projects/SurgicAI", help="path to your SurgicAI fork")
@@ -206,6 +309,13 @@ def main():
     ap.add_argument("--prealign-deg", default="",
                     help="per-stage wrist-turn targets that override --prealign, e.g. Pullout=70 or Place=100,Pullout=70 "
                          "(a stage listed here is turned even if it is not in --prealign-stages)")
+    ap.add_argument("--roll-align", default="",
+                    help="stages whose wrist turn rolls the gripper about the needle's own arc axis instead of turning "
+                         "in place (tissue-aware option B), e.g. Pullout. Uses the --prealign/--prealign-deg target")
+    ap.add_argument("--roll-max", type=float, default=30.0, help="largest roll (deg) --roll-align may use")
+    ap.add_argument("--refresh-goal", default="",
+                    help="stages whose goal is recomputed after the wrist turn (option A), e.g. Pullout: SurgicAI "
+                         "sets the Pullout goal from the current grip, so a turn that changes the grip leaves it stale")
     ap.add_argument("--rewind-stages", default="Place,Pullout",
                     help="stages that --rewind may retry (comma list); the data-driven controller adds Insert")
     ap.add_argument("--prealign-stages", default="Place,Pullout",
@@ -259,12 +369,18 @@ def main():
         assert s_ in STAGES, f"--prealign-deg: unknown stage {s_}"
         prealign_deg[s_] = float(v_)
     rewind_stages = set(filter(None, args.rewind_stages.split(",")))
+    roll_stages = set(filter(None, args.roll_align.split(",")))
+    refresh_stages = set(filter(None, args.refresh_goal.split(",")))
+    assert roll_stages <= set(prealign_deg), "--roll-align stages need a target: add them to --prealign-stages/-deg"
+    assert (roll_stages | refresh_stages) <= set(STAGES), "unknown stage in --roll-align/--refresh-goal"
     assert rewind_stages <= set(STAGES), f"--rewind-stages: unknown stage in {rewind_stages}"
     tag = (f"_retry{args.retries}" if args.retries else "") + (f"_backup{args.backup}" if args.backup else "") + \
           (f"_rewind{args.rewind}" if args.rewind else "") + (f"_prealign{int(args.prealign)}" if args.prealign else "") + \
           "".join(f"_{s_[:2]}{int(v_)}" for s_, v_ in sorted(prealign_deg.items())
                   if args.prealign_deg and s_ in args.prealign_deg) + \
-          ("_rw" + "".join(s_[:2] for s_ in STAGES if s_ in rewind_stages) if rewind_stages != REWIND_STAGES else "")
+          ("_rw" + "".join(s_[:2] for s_ in STAGES if s_ in rewind_stages) if rewind_stages != REWIND_STAGES else "") + \
+          ("_roll" + "".join(s_[:2] for s_ in STAGES if s_ in roll_stages) + f"{int(args.roll_max)}" if roll_stages else "") + \
+          ("_refresh" + "".join(s_[:2] for s_ in STAGES if s_ in refresh_stages) if refresh_stages else "")
     base = os.path.join(out_dir, f"chain_{args.algo}_{args.limits}{tag}_seed{args.seed}_{stamp}")
     reached = [0] * len(STAGES)
     passed = [0] * len(STAGES)
@@ -299,7 +415,19 @@ def main():
                 env.task_update(task)
                 obs = env.obs
                 arm = 0 if task >= 4 else 1                   # Regrasp/Pullout use psm1, the others psm2
-                if attempt == 0 and stage in prealign_deg:
+                if attempt == 0 and stage in roll_stages:
+                    ra = roll_align_arm(env, arm, prealign_deg[stage], args.roll_max)
+                    env.step(np.zeros(7, dtype=np.float32))   # refresh the observation from the rolled pose
+                    obs = env.obs
+                    if ra["roll_deg"] != 0:
+                        prealigns_used += 1
+                        print(f"  ep {ep:3d} roll-align: {stage} start angle {ra['before_deg']:.0f} -> "
+                              f"{ra['after_deg']:.0f} deg, roll {ra['roll_deg']:.0f} deg | needle roll "
+                              f"{ra['needle_roll']:.0f} deg, tilt {ra['needle_tilt']:.1f} deg, drag "
+                              f"{ra['needle_drag_mm']:.1f} mm")
+                    record.setdefault("roll_align", {})[stage] = ra
+                    record.setdefault("prealign", {})[stage] = [ra["before_deg"], ra["after_deg"]]
+                elif attempt == 0 and stage in prealign_deg:
                     a0, a1 = prealign_arm(env, arm, prealign_deg[stage])
                     env.step(np.zeros(7, dtype=np.float32))   # refresh the observation from the turned pose
                     obs = env.obs
@@ -307,6 +435,21 @@ def main():
                         prealigns_used += 1
                         print(f"  ep {ep:3d} prealign: {stage} start angle {a0:.0f} -> {a1:.0f} deg")
                     record.setdefault("prealign", {})[stage] = [round(a0, 2), round(a1, 2)]
+                if attempt == 0 and stage in refresh_stages and stage in record.get("prealign", {}):
+                    # option A: re-enter the stage so SurgicAI recomputes its goal from the grip after the turn
+                    old_goal = np.array(env.goal_obs, dtype=np.float64)
+                    env.task = 0
+                    env.task_update(task)
+                    env.step(np.zeros(7, dtype=np.float32))
+                    obs = env.obs
+                    new_goal = np.array(env.goal_obs, dtype=np.float64)
+                    cur_ = np.array(env.psm_goal_list[arm], dtype=np.float64)
+                    ang_new = float(np.degrees(np.linalg.norm(cur_[3:6] - new_goal[3:6])))
+                    shift_cm = float(np.linalg.norm(new_goal[0:3] - old_goal[0:3]) * 100)
+                    print(f"  ep {ep:3d} refresh-goal: {stage} goal moved {shift_cm:.2f} cm, start angle now "
+                          f"{ang_new:.0f} deg")
+                    record.setdefault("refresh_goal", {})[stage] = {"goal_shift_cm": round(shift_cm, 3),
+                                                                    "angle_after_deg": round(ang_new, 2)}
                 if attempt == 0:
                     stage_start_pose[k] = np.array(env.psm_goal_list[arm], dtype=np.float32).copy()
                 limit = min(args.max_steps, args.try_steps) if args.rewind else args.max_steps
@@ -378,6 +521,8 @@ def main():
         "prealign_deg": args.prealign or None, "prealign_stages": args.prealign_stages if args.prealign else None,
         "prealigns_used": prealigns_used, "prealign_deg_per_stage": prealign_deg or None,
         "rewind_stages": sorted(rewind_stages, key=STAGES.index) if args.rewind else None,
+        "roll_align": sorted(roll_stages, key=STAGES.index) or None, "roll_max_deg": args.roll_max if roll_stages else None,
+        "refresh_goal": sorted(refresh_stages, key=STAGES.index) or None,
         "model_overrides": overrides,
         "full_successes": full, "full_success_rate": full / n, "wilson95": [round(lo, 3), round(hi, 3)],
         "per_stage": {s: {"reached": reached[i], "passed": passed[i],  # episodes that ever reached / passed it
