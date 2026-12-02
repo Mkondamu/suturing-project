@@ -1,0 +1,2010 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+scene profile: current | SIM_POS_DIV=1 | needle topic=/ambf/env/phantom/Needle/State | scene offset=auto
+{
+  "surgicai": "~/projects/SurgicAI",
+  "stage": "Pullout",
+  "starts": "chain",
+  "timesteps": 20000,
+  "save_freq": 5000,
+  "seed": 1,
+  "max_steps": 100,
+  "upstream_max_steps": 150,
+  "trans_tol": null,
+  "angle_tol_deg": 20.0,
+  "lr": 1e-05,
+  "learning_starts": 0,
+  "actor_freeze_steps": 0,
+  "reward": "smooth",
+  "init": "TD3_HER_BC",
+  "next_check": 0,
+  "next_penalty": 5.0,
+  "next_algo": "TD3_HER_BC",
+  "upstream_algo": "TD3_BC",
+  "upstream_models": "Place=TD3_HER_BC",
+  "prealign": 100.0,
+  "prealign_stages": "Place,Pullout",
+  "device": "cuda",
+  "out": "~/projects/suturing-project/results/finetune",
+  "scene": "current",
+  "trans_tol_cm": 0.5,
+  "out_dir": "/home/manjunath/projects/suturing-project/results/finetune/Pullout_chain_smooth_prealign100_mixed_seed1_20261201_173652",
+  "train_seed_base": 9000000
+}
+max episode length is 1000000000
+Seed set
+reward type is sparse
+Grasping Translation threshold: 0.10000000149011612, angle threshold: 0.1745329201221466
+Inserting Translation threshold: 0.5, angle threshold: 0.1745329201221466
+Passing Translation threshold: 0.5, angle threshold: 0.1745329201221466
+Regrasping Translation threshold: 0.20000000298023224, angle threshold: 0.2617993950843811
+Handover Translation threshold: 0.5, angle threshold: 0.3490658402442932
+INFO! No AMBF object namespace found. Attemping rediscovery in 1 second. Attempt:  0 / 5
+INFO! No AMBF object namespace found. Attemping rediscovery in 1 second. Attempt:  1 / 5
+INFO! Found Common Object Namespace as:  /ambf/env/
+scene offset vs old SRC (auto): [   0.0307004,    0.154711,    0.643126]
+psm1_target_ik NAMED OBJECT NOT FOUND
+psm1_palm_joint_ik NAMED OBJECT NOT FOUND
+psm1_target_fk NAMED OBJECT NOT FOUND
+kinematics loaded from /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/kinematic/psm_400006.json  and  /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/tool/LARGE_NEEDLE_DRIVER_400006.json
+psm2_target_ik NAMED OBJECT NOT FOUND
+psm2_palm_joint_ik NAMED OBJECT NOT FOUND
+psm2_target_fk NAMED OBJECT NOT FOUND
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+kinematics loaded from /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/kinematic/psm_400006.json  and  /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/tool/LARGE_NEEDLE_DRIVER_400006.json
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Initialized!!!
+frozen Approach: /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Approach/TD3_BC/final_model.zip
+/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/save_util.py:166: UserWarning: Could not deserialize object lr_schedule. Consider using `custom_objects` argument to replace this object.
+Exception: code() argument 13 must be str, not int
+  warnings.warn(
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+frozen Place: /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Place/TD3_HER_BC/final_model.zip
+/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/save_util.py:166: UserWarning: Could not deserialize object lr_schedule. Consider using `custom_objects` argument to replace this object.
+Exception: code() argument 13 must be str, not int
+  warnings.warn(
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+frozen Insert: /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Insert/TD3_BC/final_model.zip
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+frozen Regrasp: /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Regrasp/TD3_BC/final_model.zip
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+Using cuda device
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+/home/manjunath/projects/SurgicAI/RL/RL_algo/DemoHerReplayBuffer.py:38: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:252.)
+  observations[key] = th.tensor(observations[key], dtype=th.float32, device=self.device)
+started from shipped weights: /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Pullout/TD3_HER_BC/final_model.zip
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 136 -> 100 deg
+Placing complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 100 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 111 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 113 -> 100 deg
+Pullout complete
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 119 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 125 -> 100 deg
+/home/manjunath/venv_surgicai/lib/python3.12/site-packages/gymnasium/core.py:311: UserWarning: [33mWARN: env.compute_reward to get variables from other wrappers is deprecated and will be removed in v1.0, to get this variable you can do `env.unwrapped.compute_reward` for environment variables or `env.get_wrapper_attr('compute_reward')` that will search the reminding wrappers.[0m
+  logger.warn(
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 114 -> 100 deg
+Placing complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 113 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 121 -> 100 deg
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 106 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 114 -> 100 deg
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 90       |
+|    ep_rew_mean     | -47.8    |
+|    success_rate    | 0.25     |
+| time/              |          |
+|    episodes        | 4        |
+|    fps             | 3        |
+|    time_elapsed    | 116      |
+|    total_timesteps | 360      |
+| train/             |          |
+|    actor_loss      | 2.03     |
+|    critic_loss     | 0.222    |
+|    learning_rate   | 1e-05    |
+|    n_updates       | 160      |
+---------------------------------
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Pullout complete
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 126 -> 100 deg
+Pullout complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 100 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 128 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 129 -> 100 deg
+Placing complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 124 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 112 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 123 -> 100 deg
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 89.2     |
+|    ep_rew_mean     | -47.3    |
+|    success_rate    | 0.375    |
+| time/              |          |
+|    episodes        | 8        |
+|    fps             | 3        |
+|    time_elapsed    | 231      |
+|    total_timesteps | 714      |
+| train/             |          |
+|    actor_loss      | 1.79     |
+|    critic_loss     | 0.186    |
+|    learning_rate   | 1e-05    |
+|    n_updates       | 514      |
+---------------------------------
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 134 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 119 -> 100 deg
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 118 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 123 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 129 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 116 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 119 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Regrasping complete
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 92.8     |
+|    ep_rew_mean     | -46.8    |
+|    success_rate    | 0.25     |
+| time/              |          |
+|    episodes        | 12       |
+|    fps             | 3        |
+|    time_elapsed    | 354      |
+|    total_timesteps | 1114     |
+| train/             |          |
+|    actor_loss      | 1.7      |
+|    critic_loss     | 0.153    |
+|    learning_rate   | 1e-05    |
+|    n_updates       | 914      |
+---------------------------------
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 116 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 124 -> 100 deg
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 106 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 123 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 107 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 122 -> 100 deg
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 122 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 123 -> 100 deg
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 94.6     |
+|    ep_rew_mean     | -46.1    |
+|    success_rate    | 0.188    |
+| time/              |          |
+|    episodes        | 16       |
+|    fps             | 3        |
+|    time_elapsed    | 472      |
+|    total_timesteps | 1514     |
+| train/             |          |
+|    actor_loss      | 1.67     |
+|    critic_loss     | 0.132    |
+|    learning_rate   | 1e-05    |
+|    n_updates       | 1314     |
+---------------------------------
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 121 -> 100 deg
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 131 -> 100 deg
+Placing complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 123 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 106 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 133 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 123 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 116 -> 100 deg
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 95.7     |
+|    ep_rew_mean     | -49.6    |
+|    success_rate    | 0.15     |
+| time/              |          |
+|    episodes        | 20       |
+|    fps             | 3        |
+|    time_elapsed    | 589      |
+|    total_timesteps | 1914     |
+| train/             |          |
+|    actor_loss      | 1.67     |
+|    critic_loss     | 0.135    |
+|    learning_rate   | 1e-05    |
+|    n_updates       | 1714     |
+---------------------------------
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 124 -> 100 deg
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 109 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 125 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 128 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 115 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 103 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 122 -> 100 deg
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 96.4     |
+|    ep_rew_mean     | -55.4    |
+|    success_rate    | 0.125    |
+| time/              |          |
+|    episodes        | 24       |
+|    fps             | 3        |
+|    time_elapsed    | 698      |
+|    total_timesteps | 2314     |
+| train/             |          |
+|    actor_loss      | 1.85     |
+|    critic_loss     | 0.147    |
+|    learning_rate   | 1e-05    |
+|    n_updates       | 2114     |
+---------------------------------
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 111 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 121 -> 100 deg
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 136 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 122 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 102 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 121 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 119 -> 100 deg
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 96.9     |
+|    ep_rew_mean     | -59.5    |
+|    success_rate    | 0.107    |
+| time/              |          |
+|    episodes        | 28       |
+|    fps             | 3        |
+|    time_elapsed    | 804      |
+|    total_timesteps | 2714     |
+| train/             |          |
+|    actor_loss      | 2.09     |
+|    critic_loss     | 0.121    |
+|    learning_rate   | 1e-05    |
+|    n_updates       | 2514     |
+---------------------------------
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 137 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 123 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 128 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 122 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 100 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 127 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 126 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 121 -> 100 deg
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 97.3     |
+|    ep_rew_mean     | -60.8    |
+|    success_rate    | 0.0938   |
+| time/              |          |
+|    episodes        | 32       |
+|    fps             | 3        |
+|    time_elapsed    | 923      |
+|    total_timesteps | 3114     |
+| train/             |          |
+|    actor_loss      | 2.35     |
+|    critic_loss     | 0.122    |
+|    learning_rate   | 1e-05    |
+|    n_updates       | 2914     |
+---------------------------------
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 114 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 124 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 123 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 124 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 124 -> 100 deg
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 109 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 122 -> 100 deg
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 97.6     |
+|    ep_rew_mean     | -59.8    |
+|    success_rate    | 0.0833   |
+| time/              |          |
+|    episodes        | 36       |
+|    fps             | 3        |
+|    time_elapsed    | 1037     |
+|    total_timesteps | 3514     |
+| train/             |          |
+|    actor_loss      | 2.48     |
+|    critic_loss     | 0.12     |
+|    learning_rate   | 1e-05    |
+|    n_updates       | 3314     |
+---------------------------------
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 106 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 121 -> 100 deg
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 115 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 106 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 130 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 105 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 121 -> 100 deg
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 97.8     |
+|    ep_rew_mean     | -59.4    |
+|    success_rate    | 0.075    |
+| time/              |          |
+|    episodes        | 40       |
+|    fps             | 3        |
+|    time_elapsed    | 1151     |
+|    total_timesteps | 3914     |
+| train/             |          |
+|    actor_loss      | 2.57     |
+|    critic_loss     | 0.116    |
+|    learning_rate   | 1e-05    |
+|    n_updates       | 3714     |
+---------------------------------
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 122 -> 100 deg
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 106 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 123 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 123 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 114 -> 100 deg
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 132 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 121 -> 100 deg
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 98       |
+|    ep_rew_mean     | -59.4    |
+|    success_rate    | 0.0682   |
+| time/              |          |
+|    episodes        | 44       |
+|    fps             | 3        |
+|    time_elapsed    | 1264     |
+|    total_timesteps | 4314     |
+| train/             |          |
+|    actor_loss      | 2.61     |
+|    critic_loss     | 0.118    |
+|    learning_rate   | 1e-05    |
+|    n_updates       | 4114     |
+---------------------------------
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 119 -> 100 deg
+Placing complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 101 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 116 -> 100 deg
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 111 -> 100 deg
+Placing complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 115 -> 100 deg
+Placing complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 136 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 109 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 123 -> 100 deg
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 119 -> 100 deg
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 98.2     |
+|    ep_rew_mean     | -59.9    |
+|    success_rate    | 0.0625   |
+| time/              |          |
+|    episodes        | 48       |
+|    fps             | 3        |
+|    time_elapsed    | 1407     |
+|    total_timesteps | 4714     |
+| train/             |          |
+|    actor_loss      | 2.69     |
+|    critic_loss     | 0.118    |
+|    learning_rate   | 1e-05    |
+|    n_updates       | 4514     |
+---------------------------------
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 123 -> 100 deg
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 117 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 123 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 110 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 121 -> 100 deg
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 119 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 123 -> 100 deg
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 98.3     |
+|    ep_rew_mean     | -61.9    |
+|    success_rate    | 0.0577   |
+| time/              |          |
+|    episodes        | 52       |
+|    fps             | 3        |
+|    time_elapsed    | 1515     |
+|    total_timesteps | 5114     |
+| train/             |          |
+|    actor_loss      | 2.77     |
+|    critic_loss     | 0.123    |
+|    learning_rate   | 1e-05    |
+|    n_updates       | 4914     |
+---------------------------------
+/home/manjunath/venv_surgicai/lib/python3.12/site-packages/gymnasium/core.py:311: UserWarning: [33mWARN: env.compute_reward to get variables from other wrappers is deprecated and will be removed in v1.0, to get this variable you can do `env.unwrapped.compute_reward` for environment variables or `env.get_wrapper_attr('compute_reward')` that will search the reminding wrappers.[0m
+  logger.warn(
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 116 -> 100 deg
+Placing complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 126 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 123 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 112 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 127 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 115 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 127 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 122 -> 100 deg
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 98.5     |
+|    ep_rew_mean     | -64.3    |
+|    success_rate    | 0.0536   |
+| time/              |          |
+|    episodes        | 56       |
+|    fps             | 3        |
+|    time_elapsed    | 1642     |
+|    total_timesteps | 5514     |
+| train/             |          |
+|    actor_loss      | 2.98     |
+|    critic_loss     | 0.124    |
+|    learning_rate   | 1e-05    |
+|    n_updates       | 5314     |
+---------------------------------
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 124 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 100 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 126 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 130 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 123 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 123 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 103 -> 100 deg
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 98.6     |
+|    ep_rew_mean     | -66.4    |
+|    success_rate    | 0.05     |
+| time/              |          |
+|    episodes        | 60       |
+|    fps             | 3        |
+|    time_elapsed    | 1756     |
+|    total_timesteps | 5914     |
+| train/             |          |
+|    actor_loss      | 3.14     |
+|    critic_loss     | 0.118    |
+|    learning_rate   | 1e-05    |
+|    n_updates       | 5714     |
+---------------------------------
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 127 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 122 -> 100 deg
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 102 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 119 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 119 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 112 -> 100 deg
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 122 -> 100 deg
+Placing complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 112 -> 100 deg
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 98.7     |
+|    ep_rew_mean     | -68.2    |
+|    success_rate    | 0.0469   |
+| time/              |          |
+|    episodes        | 64       |
+|    fps             | 3        |
+|    time_elapsed    | 1870     |
+|    total_timesteps | 6314     |
+| train/             |          |
+|    actor_loss      | 3.34     |
+|    critic_loss     | 0.117    |
+|    learning_rate   | 1e-05    |
+|    n_updates       | 6114     |
+---------------------------------
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 125 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 125 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 113 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 131 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 137 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 123 -> 100 deg
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 134 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 125 -> 100 deg
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 98.7     |
+|    ep_rew_mean     | -69.7    |
+|    success_rate    | 0.0441   |
+| time/              |          |
+|    episodes        | 68       |
+|    fps             | 3        |
+|    time_elapsed    | 1982     |
+|    total_timesteps | 6714     |
+| train/             |          |
+|    actor_loss      | 3.49     |
+|    critic_loss     | 0.118    |
+|    learning_rate   | 1e-05    |
+|    n_updates       | 6514     |
+---------------------------------
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 114 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 125 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 113 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 125 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 122 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 122 -> 100 deg
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 113 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 121 -> 100 deg
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 98.8     |
+|    ep_rew_mean     | -70.9    |
+|    success_rate    | 0.0417   |
+| time/              |          |
+|    episodes        | 72       |
+|    fps             | 3        |
+|    time_elapsed    | 2096     |
+|    total_timesteps | 7114     |
+| train/             |          |
+|    actor_loss      | 3.67     |
+|    critic_loss     | 0.122    |
+|    learning_rate   | 1e-05    |
+|    n_updates       | 6914     |
+---------------------------------
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command

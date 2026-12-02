@@ -1,0 +1,202 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+scene profile: current | SIM_POS_DIV=1 | needle topic=/ambf/env/phantom/Needle/State | scene offset=auto
+{
+  "surgicai": "~/projects/SurgicAI",
+  "stage": "Pullout",
+  "starts": "chain",
+  "timesteps": 20000,
+  "save_freq": 5000,
+  "seed": 1,
+  "max_steps": 100,
+  "upstream_max_steps": 150,
+  "trans_tol": null,
+  "angle_tol_deg": 20.0,
+  "lr": 1e-05,
+  "learning_starts": 0,
+  "actor_freeze_steps": 0,
+  "reward": "smooth",
+  "init": "TD3_HER_BC",
+  "next_check": 0,
+  "next_penalty": 5.0,
+  "next_algo": "TD3_HER_BC",
+  "upstream_algo": "TD3_BC",
+  "upstream_models": "Place=TD3_HER_BC",
+  "prealign": 100.0,
+  "prealign_stages": "Place,Pullout",
+  "device": "auto",
+  "out": "~/projects/suturing-project/results/finetune",
+  "scene": "current",
+  "trans_tol_cm": 0.5,
+  "out_dir": "/home/manjunath/projects/suturing-project/results/finetune/Pullout_chain_smooth_prealign100_mixed_seed1_20261201_154311",
+  "train_seed_base": 9000000
+}
+max episode length is 1000000000
+Seed set
+reward type is sparse
+Grasping Translation threshold: 0.10000000149011612, angle threshold: 0.1745329201221466
+Inserting Translation threshold: 0.5, angle threshold: 0.1745329201221466
+Passing Translation threshold: 0.5, angle threshold: 0.1745329201221466
+Regrasping Translation threshold: 0.20000000298023224, angle threshold: 0.2617993950843811
+Handover Translation threshold: 0.5, angle threshold: 0.3490658402442932
+INFO! No AMBF object namespace found. Attemping rediscovery in 1 second. Attempt:  0 / 5
+INFO! No AMBF object namespace found. Attemping rediscovery in 1 second. Attempt:  1 / 5
+INFO! Found Common Object Namespace as:  /ambf/env/
+scene offset vs old SRC (auto): [   0.0307003,    0.154711,    0.643126]
+psm1_target_ik NAMED OBJECT NOT FOUND
+psm1_palm_joint_ik NAMED OBJECT NOT FOUND
+psm1_target_fk NAMED OBJECT NOT FOUND
+kinematics loaded from /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/kinematic/psm_400006.json  and  /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/tool/LARGE_NEEDLE_DRIVER_400006.json
+psm2_target_ik NAMED OBJECT NOT FOUND
+psm2_palm_joint_ik NAMED OBJECT NOT FOUND
+psm2_target_fk NAMED OBJECT NOT FOUND
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+kinematics loaded from /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/kinematic/psm_400006.json  and  /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/tool/LARGE_NEEDLE_DRIVER_400006.json
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Initialized!!!
+frozen Approach: /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Approach/TD3_BC/final_model.zip
+/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/save_util.py:166: UserWarning: Could not deserialize object lr_schedule. Consider using `custom_objects` argument to replace this object.
+Exception: code() argument 13 must be str, not int
+  warnings.warn(
+/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/save_util.py:166: UserWarning: Could not deserialize object demo_data. Consider using `custom_objects` argument to replace this object.
+Exception: Attempting to deserialize object on a CUDA device but torch.cuda.is_available() is False. If you are running on a CPU-only machine, please use torch.load with map_location=torch.device('cpu') to map your storages to the CPU.
+  warnings.warn(
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+frozen Place: /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Place/TD3_HER_BC/final_model.zip
+/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/save_util.py:166: UserWarning: Could not deserialize object lr_schedule. Consider using `custom_objects` argument to replace this object.
+Exception: code() argument 13 must be str, not int
+  warnings.warn(
+/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/save_util.py:166: UserWarning: Could not deserialize object demo_data. Consider using `custom_objects` argument to replace this object.
+Exception: Attempting to deserialize object on a CUDA device but torch.cuda.is_available() is False. If you are running on a CPU-only machine, please use torch.load with map_location=torch.device('cpu') to map your storages to the CPU.
+  warnings.warn(
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+frozen Insert: /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Insert/TD3_BC/final_model.zip
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+frozen Regrasp: /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Regrasp/TD3_BC/final_model.zip
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+Using cpu device
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+/home/manjunath/projects/SurgicAI/RL/RL_algo/DemoHerReplayBuffer.py:38: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:252.)
+  observations[key] = th.tensor(observations[key], dtype=th.float32, device=self.device)
+started from shipped weights: /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Pullout/TD3_HER_BC/final_model.zip
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 135 -> 100 deg
+Placing complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 100 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 130 -> 100 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 111 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 117 -> 100 deg
+Pullout complete
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  prealign: Place start angle 119 -> 100 deg
+Placing complete
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  prealign: Pullout start angle 125 -> 100 deg
+/home/manjunath/venv_surgicai/lib/python3.12/site-packages/gymnasium/core.py:311: UserWarning: [33mWARN: env.compute_reward to get variables from other wrappers is deprecated and will be removed in v1.0, to get this variable you can do `env.unwrapped.compute_reward` for environment variables or `env.get_wrapper_attr('compute_reward')` that will search the reminding wrappers.[0m
+  logger.warn(
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Traceback (most recent call last):
+  File "/home/manjunath/projects/suturing-project/experiments/finetune_stage.py", line 451, in <module>
+    main()
+  File "/home/manjunath/projects/suturing-project/experiments/finetune_stage.py", line 435, in main
+    model.learn(total_timesteps=args.timesteps, progress_bar=False,
+  File "/home/manjunath/projects/SurgicAI/RL/RL_algo/td3_BC.py", line 236, in learn
+    return super().learn(
+           ^^^^^^^^^^^^^^
+  File "/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/off_policy_algorithm.py", line 328, in learn
+    rollout = self.collect_rollouts(
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/off_policy_algorithm.py", line 560, in collect_rollouts
+    new_obs, rewards, dones, infos = env.step(actions)
+                                     ^^^^^^^^^^^^^^^^^
+  File "/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/vec_env/base_vec_env.py", line 206, in step
+    return self.step_wait()
+           ^^^^^^^^^^^^^^^^
+  File "/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/vec_env/dummy_vec_env.py", line 58, in step_wait
+    obs, self.buf_rews[env_idx], terminated, truncated, self.buf_infos[env_idx] = self.envs[env_idx].step(
+                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/monitor.py", line 94, in step
+    observation, reward, terminated, truncated, info = self.env.step(action)
+                                                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manjunath/projects/suturing-project/experiments/finetune_stage.py", line 174, in step
+    obs, _, _, _, _ = self.inner.step(action)
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manjunath/projects/SurgicAI/RL/Low_level_env_complete.py", line 156, in step
+    self.world_handle.update()
+  File "/home/manjunath/ros_ambf_ws/install/ambf_client/lib/python3.12/site-packages/ambf_client/ambf_world.py", line 83, in update
+    self._pub.publish(self._cmd)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 70, in publish
+    self.__publisher.publish(msg)
+rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423

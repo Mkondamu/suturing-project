@@ -1,0 +1,1605 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+scene profile: current | SIM_POS_DIV=1 | needle topic=/ambf/env/phantom/Needle/State | scene offset=auto
+limits (paper, cm/rad): [0.10000000149011612, 0.1745000034570694, 0.5, 0.1745000034570694, 0.5, 0.1745000034570694, 0.20000000298023224, 0.26179999113082886, 0.5, 0.3490999937057495]
+step size (authors): [0.0010000000474974513, 0.0010000000474974513, 0.0010000000474974513, 0.05235999822616577, 0.05235999822616577, 0.05235999822616577, 0.05000000074505806, 0.0010000000474974513, 0.0010000000474974513, 0.0010000000474974513, 0.05235999822616577, 0.05235999822616577, 0.05235999822616577, 0.05000000074505806, 0.0010000000474974513, 0.0010000000474974513, 0.0010000000474974513, 0.05235999822616577, 0.05235999822616577, 0.05235999822616577, 0.05000000074505806, 0.0010000000474974513, 0.0010000000474974513, 0.0010000000474974513, 0.05235999822616577, 0.05235999822616577, 0.05235999822616577, 0.05000000074505806, 0.0010000000474974513, 0.0010000000474974513, 0.0010000000474974513, 0.05235999822616577, 0.05235999822616577, 0.05235999822616577, 0.05000000074505806]
+max episode length is 1500
+Seed set
+reward type is sparse
+Grasping Translation threshold: 0.10000000149011612, angle threshold: 0.1745329201221466
+Inserting Translation threshold: 0.5, angle threshold: 0.1745329201221466
+Passing Translation threshold: 0.5, angle threshold: 0.1745329201221466
+Regrasping Translation threshold: 0.20000000298023224, angle threshold: 0.2617993950843811
+Handover Translation threshold: 0.5, angle threshold: 0.3490658402442932
+INFO! No AMBF object namespace found. Attemping rediscovery in 1 second. Attempt:  0 / 5
+INFO! Found Common Object Namespace as:  /ambf/env/
+scene offset vs old SRC (auto): [   0.0307003,    0.154711,    0.643126]
+psm1_target_ik NAMED OBJECT NOT FOUND
+psm1_palm_joint_ik NAMED OBJECT NOT FOUND
+psm1_target_fk NAMED OBJECT NOT FOUND
+kinematics loaded from /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/kinematic/psm_400006.json  and  /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/tool/LARGE_NEEDLE_DRIVER_400006.json
+psm2_target_ik NAMED OBJECT NOT FOUND
+psm2_palm_joint_ik NAMED OBJECT NOT FOUND
+psm2_target_fk NAMED OBJECT NOT FOUND
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+kinematics loaded from /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/kinematic/psm_400006.json  and  /home/manjunath/surgical_robotics_challenge/scripts/surgical_robotics_challenge/kinematics/config/tool/LARGE_NEEDLE_DRIVER_400006.json
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Initialized!!!
+loading Approach: /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Approach/TD3_BC/final_model.zip (TD3_BC)
+/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/save_util.py:166: UserWarning: Could not deserialize object lr_schedule. Consider using `custom_objects` argument to replace this object.
+Exception: code() argument 13 must be str, not int
+  warnings.warn(
+/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/save_util.py:166: UserWarning: Could not deserialize object demo_data. Consider using `custom_objects` argument to replace this object.
+Exception: Attempting to deserialize object on a CUDA device but torch.cuda.is_available() is False. If you are running on a CPU-only machine, please use torch.load with map_location=torch.device('cpu') to map your storages to the CPU.
+  warnings.warn(
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+loading Place: /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Place/TD3_HER_BC/final_model.zip (TD3_BC)
+/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/save_util.py:166: UserWarning: Could not deserialize object lr_schedule. Consider using `custom_objects` argument to replace this object.
+Exception: code() argument 13 must be str, not int
+  warnings.warn(
+/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/save_util.py:166: UserWarning: Could not deserialize object demo_data. Consider using `custom_objects` argument to replace this object.
+Exception: Attempting to deserialize object on a CUDA device but torch.cuda.is_available() is False. If you are running on a CPU-only machine, please use torch.load with map_location=torch.device('cpu') to map your storages to the CPU.
+  warnings.warn(
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+loading Insert: /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Insert/TD3_BC/final_model.zip (TD3_BC)
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+loading Regrasp: /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Regrasp/TD3_BC/final_model.zip (TD3_BC)
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+loading Pullout: /home/manjunath/projects/SurgicAI/RL/Evaluation_model/Pullout/TD3_HER_BC/final_model.zip (TD3_BC)
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep   0 Approach try 0 pass steps  60 | start 4.167 cm 103.0 deg -> end 0.073 cm 3.3 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+  ep   0 Place    try 0 FAIL steps 100 | start 2.002 cm 132.4 deg -> end 0.765 cm 23.4 deg
+  ep   0 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Placing complete
+  ep   0 Place    try 1 pass steps  69 | start 2.069 cm 130.2 deg -> end 0.240 cm 17.6 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   0 Insert   try 0 pass steps  48 | start 1.590 cm 129.1 deg -> end 0.089 cm 9.5 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Regrasping complete
+  ep   0 Regrasp  try 0 pass steps  67 | start 4.937 cm 63.3 deg -> end 0.136 cm 9.6 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Pullout complete
+  ep   0 Pullout  try 0 pass steps  56 | start 3.810 cm 96.9 deg -> end 0.442 cm 4.2 deg
+episode   0 | FULL SUCCESS | running 1/1
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep   1 Approach try 0 pass steps  45 | start 3.099 cm 82.1 deg -> end 0.083 cm 1.3 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep   1 Place    try 0 pass steps  68 | start 2.949 cm 109.0 deg -> end 0.330 cm 13.5 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   1 Insert   try 0 pass steps  57 | start 1.211 cm 139.1 deg -> end 0.076 cm 9.9 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep   1 Regrasp  try 0 pass steps  67 | start 5.011 cm 62.6 deg -> end 0.153 cm 8.7 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   1 Pullout  try 0 FAIL steps 100 | start 3.760 cm 118.8 deg -> end 0.945 cm 68.5 deg
+  ep   1 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep   1 Pullout  try 1 FAIL steps 100 | start 3.566 cm 126.8 deg -> end 1.181 cm 114.4 deg
+  ep   1 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Pullout complete
+  ep   1 Pullout  try 2 pass steps  69 | start 3.907 cm 104.0 deg -> end 0.365 cm 16.3 deg
+episode   1 | FULL SUCCESS | running 2/2
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep   2 Approach try 0 pass steps  57 | start 3.940 cm 70.9 deg -> end 0.083 cm 0.3 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep   2 Place    try 0 pass steps  57 | start 2.672 cm 102.3 deg -> end 0.340 cm 10.5 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   2 Insert   try 0 pass steps  56 | start 1.339 cm 143.6 deg -> end 0.056 cm 9.4 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep   2 Regrasp  try 0 pass steps  68 | start 5.020 cm 62.9 deg -> end 0.115 cm 8.6 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   2 Pullout  try 0 FAIL steps 100 | start 3.780 cm 119.4 deg -> end 0.919 cm 68.1 deg
+  ep   2 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep   2 Pullout  try 1 FAIL steps 100 | start 3.607 cm 130.2 deg -> end 1.194 cm 120.1 deg
+  ep   2 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Pullout complete
+  ep   2 Pullout  try 2 pass steps  74 | start 3.941 cm 101.9 deg -> end 0.419 cm 18.1 deg
+episode   2 | FULL SUCCESS | running 3/3
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep   3 Approach try 0 pass steps  64 | start 4.450 cm 64.3 deg -> end 0.098 cm 2.0 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep   3 Place    try 0 pass steps  61 | start 2.830 cm 99.9 deg -> end 0.230 cm 9.2 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   3 Insert   try 0 pass steps  56 | start 1.327 cm 146.2 deg -> end 0.131 cm 8.5 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep   3 Regrasp  try 0 pass steps  67 | start 4.950 cm 61.2 deg -> end 0.145 cm 9.3 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Pullout complete
+  ep   3 Pullout  try 0 pass steps  61 | start 3.788 cm 115.8 deg -> end 0.375 cm 14.1 deg
+episode   3 | FULL SUCCESS | running 4/4
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep   4 Approach try 0 pass steps  73 | start 5.263 cm 58.0 deg -> end 0.061 cm 0.7 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep   4 Place    try 0 pass steps  70 | start 3.672 cm 95.1 deg -> end 0.204 cm 9.7 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   4 Insert   try 0 pass steps  56 | start 1.363 cm 147.7 deg -> end 0.066 cm 9.1 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep   4 Regrasp  try 0 pass steps  67 | start 4.991 cm 61.8 deg -> end 0.149 cm 9.3 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   4 Pullout  try 0 FAIL steps 100 | start 3.800 cm 118.6 deg -> end 0.906 cm 71.2 deg
+  ep   4 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep   4 Pullout  try 1 FAIL steps 100 | start 3.846 cm 109.9 deg -> end 0.978 cm 73.9 deg
+  ep   4 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep   4 Pullout  try 2 FAIL steps 100 | start 3.829 cm 107.2 deg -> end 0.980 cm 72.2 deg
+  ep   4 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep   4 Pullout  try 3 FAIL steps 100 | start 3.880 cm 108.2 deg -> end 0.970 cm 71.1 deg
+  ep   4 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep   4 Pullout  try 4 FAIL steps 100 | start 3.788 cm 115.3 deg -> end 0.974 cm 85.6 deg
+  ep   4 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep   4 Pullout  try 5 FAIL steps 100 | start 3.909 cm 108.2 deg -> end 0.957 cm 66.1 deg
+  ep   4 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep   4 Pullout  try 6 FAIL steps 100 | start 3.903 cm 108.7 deg -> end 0.973 cm 70.5 deg
+episode   4 | failed at Pullout | running 4/5
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep   5 Approach try 0 pass steps  33 | start 3.203 cm 105.2 deg -> end 0.064 cm 7.3 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+  ep   5 Place    try 0 FAIL steps 100 | start 3.276 cm 133.8 deg -> end 3.281 cm 258.6 deg
+  ep   5 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   5 Place    try 1 FAIL steps 100 | start 3.199 cm 139.6 deg -> end 3.055 cm 299.7 deg
+  ep   5 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   5 Place    try 2 FAIL steps 100 | start 3.225 cm 139.0 deg -> end 3.055 cm 299.0 deg
+  ep   5 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   5 Place    try 3 FAIL steps 100 | start 3.250 cm 139.3 deg -> end 3.031 cm 308.4 deg
+  ep   5 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   5 Place    try 4 FAIL steps 100 | start 3.205 cm 139.3 deg -> end 3.053 cm 300.3 deg
+  ep   5 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   5 Place    try 5 FAIL steps 100 | start 3.264 cm 139.1 deg -> end 3.047 cm 301.6 deg
+  ep   5 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   5 Place    try 6 FAIL steps 100 | start 3.221 cm 139.2 deg -> end 3.073 cm 293.0 deg
+episode   5 | failed at Place | running 4/6
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep   6 Approach try 0 pass steps  34 | start 2.971 cm 90.4 deg -> end 0.074 cm 1.9 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep   6 Place    try 0 pass steps  85 | start 3.386 cm 115.1 deg -> end 0.298 cm 22.3 deg
+  ep   6 Insert   try 0 FAIL steps 100 | start 1.339 cm 124.4 deg -> end 0.120 cm 10.4 deg
+episode   6 | failed at Insert | running 4/7
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep   7 Approach try 0 pass steps  63 | start 4.323 cm 69.4 deg -> end 0.080 cm 1.6 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep   7 Place    try 0 pass steps  64 | start 3.350 cm 101.8 deg -> end 0.269 cm 7.6 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   7 Insert   try 0 pass steps  57 | start 1.330 cm 145.1 deg -> end 0.122 cm 8.6 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep   7 Regrasp  try 0 pass steps  67 | start 4.969 cm 61.2 deg -> end 0.153 cm 8.9 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   7 Pullout  try 0 FAIL steps 100 | start 3.794 cm 117.3 deg -> end 0.971 cm 51.5 deg
+  ep   7 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep   7 Pullout  try 1 FAIL steps 100 | start 3.534 cm 128.6 deg -> end 1.116 cm 109.3 deg
+  ep   7 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep   7 Pullout  try 2 FAIL steps 100 | start 3.741 cm 105.1 deg -> end 1.068 cm 63.8 deg
+  ep   7 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep   7 Pullout  try 3 FAIL steps 100 | start 3.558 cm 125.2 deg -> end 1.121 cm 105.4 deg
+  ep   7 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Pullout complete
+  ep   7 Pullout  try 4 pass steps  65 | start 3.827 cm 104.0 deg -> end 0.396 cm 20.2 deg
+episode   7 | FULL SUCCESS | running 5/8
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep   8 Approach try 0 pass steps  81 | start 6.034 cm 60.4 deg -> end 0.079 cm 1.9 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep   8 Place    try 0 pass steps  70 | start 3.985 cm 97.8 deg -> end 0.138 cm 10.2 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   8 Insert   try 0 pass steps  56 | start 1.352 cm 148.6 deg -> end 0.080 cm 8.6 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep   8 Regrasp  try 0 pass steps  67 | start 4.964 cm 62.0 deg -> end 0.141 cm 9.7 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Pullout complete
+  ep   8 Pullout  try 0 pass steps  56 | start 3.841 cm 105.2 deg -> end 0.405 cm 10.5 deg
+episode   8 | FULL SUCCESS | running 6/9
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep   9 Approach try 0 pass steps  55 | start 3.759 cm 96.4 deg -> end 0.071 cm 3.0 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep   9 Place    try 0 pass steps  69 | start 2.289 cm 123.9 deg -> end 0.210 cm 16.0 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep   9 Insert   try 0 pass steps  51 | start 1.451 cm 132.8 deg -> end 0.087 cm 9.5 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep   9 Regrasp  try 0 pass steps  67 | start 4.927 cm 60.9 deg -> end 0.103 cm 9.4 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Pullout complete
+  ep   9 Pullout  try 0 pass steps  61 | start 3.924 cm 113.9 deg -> end 0.250 cm 18.3 deg
+episode   9 | FULL SUCCESS | running 7/10
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  10 Approach try 0 pass steps  73 | start 5.239 cm 87.9 deg -> end 0.079 cm 1.2 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  10 Place    try 0 pass steps  78 | start 3.205 cm 117.2 deg -> end 0.231 cm 17.0 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  10 Insert   try 0 pass steps  49 | start 1.517 cm 132.2 deg -> end 0.138 cm 8.3 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Regrasping complete
+  ep  10 Regrasp  try 0 pass steps  67 | start 4.960 cm 63.9 deg -> end 0.142 cm 9.6 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  10 Pullout  try 0 FAIL steps 100 | start 3.733 cm 111.3 deg -> end 0.953 cm 61.2 deg
+  ep  10 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  10 Pullout  try 1 FAIL steps 100 | start 3.472 cm 127.8 deg -> end 1.075 cm 103.7 deg
+  ep  10 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  10 Pullout  try 2 FAIL steps 100 | start 3.587 cm 112.0 deg -> end 1.071 cm 87.3 deg
+  ep  10 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  10 Pullout  try 3 FAIL steps 100 | start 3.461 cm 124.5 deg -> end 1.079 cm 104.0 deg
+  ep  10 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  10 Pullout  try 4 FAIL steps 100 | start 3.493 cm 127.5 deg -> end 1.078 cm 106.1 deg
+  ep  10 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  10 Pullout  try 5 FAIL steps 100 | start 3.616 cm 108.9 deg -> end 1.115 cm 77.2 deg
+  ep  10 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  10 Pullout  try 6 FAIL steps 100 | start 3.433 cm 125.2 deg -> end 1.079 cm 104.8 deg
+episode  10 | failed at Pullout | running 7/11
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  11 Approach try 0 pass steps  79 | start 5.859 cm 74.5 deg -> end 0.070 cm 2.5 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+  ep  11 Place    try 0 FAIL steps 100 | start 4.062 cm 106.4 deg -> end 0.837 cm 7.4 deg
+  ep  11 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  11 Place    try 1 FAIL steps 100 | start 3.983 cm 102.6 deg -> end 0.832 cm 7.5 deg
+  ep  11 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  11 Place    try 2 FAIL steps 100 | start 4.081 cm 102.6 deg -> end 0.831 cm 7.4 deg
+  ep  11 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  11 Place    try 3 FAIL steps 100 | start 4.036 cm 102.6 deg -> end 0.834 cm 7.6 deg
+  ep  11 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  11 Place    try 4 FAIL steps 100 | start 4.054 cm 102.6 deg -> end 0.833 cm 7.6 deg
+  ep  11 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  11 Place    try 5 FAIL steps 100 | start 4.014 cm 102.7 deg -> end 0.837 cm 7.8 deg
+  ep  11 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  11 Place    try 6 FAIL steps 100 | start 3.976 cm 102.6 deg -> end 0.835 cm 7.6 deg
+episode  11 | failed at Place | running 7/12
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  12 Approach try 0 pass steps  78 | start 5.699 cm 87.9 deg -> end 0.073 cm 1.5 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  12 Place    try 0 pass steps  81 | start 3.683 cm 117.6 deg -> end 0.243 cm 14.6 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  12 Insert   try 0 pass steps  49 | start 1.532 cm 135.1 deg -> end 0.132 cm 7.8 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  12 Regrasp  try 0 pass steps  67 | start 4.963 cm 66.7 deg -> end 0.142 cm 10.6 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Pullout complete
+  ep  12 Pullout  try 0 pass steps  58 | start 3.912 cm 59.9 deg -> end 0.459 cm 16.3 deg
+episode  12 | FULL SUCCESS | running 8/13
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  13 Approach try 0 pass steps  60 | start 4.173 cm 68.8 deg -> end 0.066 cm 1.8 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  13 Place    try 0 pass steps  59 | start 2.671 cm 101.7 deg -> end 0.214 cm 9.7 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  13 Insert   try 0 pass steps  55 | start 1.299 cm 146.6 deg -> end 0.081 cm 9.4 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  13 Regrasp  try 0 pass steps  67 | start 4.960 cm 59.9 deg -> end 0.146 cm 9.4 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Pullout complete
+  ep  13 Pullout  try 0 pass steps  59 | start 3.814 cm 109.5 deg -> end 0.425 cm 13.3 deg
+episode  13 | FULL SUCCESS | running 9/14
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  14 Approach try 0 pass steps  38 | start 2.919 cm 61.9 deg -> end 0.069 cm 2.0 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  14 Place    try 0 pass steps  69 | start 3.194 cm 94.1 deg -> end 0.328 cm 9.6 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  14 Insert   try 0 pass steps  60 | start 1.298 cm 148.0 deg -> end 0.044 cm 10.2 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  14 Regrasp  try 0 pass steps  67 | start 5.004 cm 67.8 deg -> end 0.119 cm 7.2 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  14 Pullout  try 0 FAIL steps 100 | start 3.777 cm 119.4 deg -> end 0.893 cm 96.4 deg
+  ep  14 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  14 Pullout  try 1 FAIL steps 100 | start 3.809 cm 122.5 deg -> end 1.215 cm 118.3 deg
+  ep  14 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  14 Pullout  try 2 FAIL steps 100 | start 3.720 cm 118.1 deg -> end 1.197 cm 118.5 deg
+  ep  14 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  14 Pullout  try 3 FAIL steps 100 | start 3.802 cm 120.9 deg -> end 1.212 cm 117.9 deg
+  ep  14 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  14 Pullout  try 4 FAIL steps 100 | start 3.760 cm 121.8 deg -> end 1.232 cm 127.3 deg
+  ep  14 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  14 Pullout  try 5 FAIL steps 100 | start 3.748 cm 118.8 deg -> end 1.193 cm 116.7 deg
+  ep  14 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  14 Pullout  try 6 FAIL steps 100 | start 3.794 cm 123.1 deg -> end 1.224 cm 123.4 deg
+episode  14 | failed at Pullout | running 9/15
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  15 Approach try 0 pass steps  71 | start 5.022 cm 87.8 deg -> end 0.077 cm 1.7 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  15 Place    try 0 pass steps  73 | start 3.376 cm 116.8 deg -> end 0.232 cm 16.5 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  15 Insert   try 0 pass steps  51 | start 1.494 cm 132.3 deg -> end 0.134 cm 8.7 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Regrasping complete
+  ep  15 Regrasp  try 0 pass steps  67 | start 4.928 cm 61.1 deg -> end 0.116 cm 9.3 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Pullout complete
+  ep  15 Pullout  try 0 pass steps  55 | start 3.868 cm 101.3 deg -> end 0.403 cm 13.0 deg
+episode  15 | FULL SUCCESS | running 10/16
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  16 Approach try 0 pass steps  51 | start 3.521 cm 73.0 deg -> end 0.068 cm 1.5 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  16 Place    try 0 pass steps  63 | start 2.809 cm 103.7 deg -> end 0.265 cm 9.1 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  16 Insert   try 0 pass steps  55 | start 1.231 cm 145.0 deg -> end 0.082 cm 9.7 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  16 Regrasp  try 0 pass steps  67 | start 4.977 cm 61.5 deg -> end 0.144 cm 9.4 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  16 Pullout  try 0 FAIL steps 100 | start 3.800 cm 117.8 deg -> end 0.919 cm 65.8 deg
+  ep  16 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  16 Pullout  try 1 FAIL steps 100 | start 3.595 cm 132.2 deg -> end 1.178 cm 123.7 deg
+  ep  16 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  16 Pullout  try 2 FAIL steps 100 | start 3.908 cm 104.8 deg -> end 0.988 cm 51.9 deg
+  ep  16 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  16 Pullout  try 3 FAIL steps 100 | start 3.796 cm 111.2 deg -> end 1.018 cm 76.6 deg
+  ep  16 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  16 Pullout  try 4 FAIL steps 100 | start 3.838 cm 106.7 deg -> end 0.981 cm 71.4 deg
+  ep  16 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  16 Pullout  try 5 FAIL steps 100 | start 3.915 cm 107.2 deg -> end 0.975 cm 68.0 deg
+  ep  16 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  16 Pullout  try 6 FAIL steps 100 | start 3.546 cm 128.2 deg -> end 1.167 cm 119.7 deg
+episode  16 | failed at Pullout | running 10/17
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  17 Approach try 0 pass steps  29 | start 3.112 cm 89.7 deg -> end 0.092 cm 6.4 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+  ep  17 Place    try 0 FAIL steps 100 | start 3.638 cm 114.0 deg -> end 3.361 cm 220.4 deg
+  ep  17 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  17 Place    try 1 FAIL steps 100 | start 3.625 cm 118.7 deg -> end 3.025 cm 293.9 deg
+  ep  17 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  17 Place    try 2 FAIL steps 100 | start 3.541 cm 118.7 deg -> end 3.068 cm 278.1 deg
+  ep  17 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  17 Place    try 3 FAIL steps 100 | start 3.543 cm 118.7 deg -> end 3.044 cm 286.2 deg
+  ep  17 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  17 Place    try 4 FAIL steps 100 | start 3.598 cm 118.8 deg -> end 3.001 cm 302.3 deg
+  ep  17 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  17 Place    try 5 FAIL steps 100 | start 3.545 cm 118.8 deg -> end 3.047 cm 284.8 deg
+  ep  17 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  17 Place    try 6 FAIL steps 100 | start 3.530 cm 118.7 deg -> end 3.047 cm 284.7 deg
+episode  17 | failed at Place | running 10/18
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  18 Approach try 0 pass steps  61 | start 4.205 cm 105.4 deg -> end 0.076 cm 4.9 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  18 Place    try 0 pass steps  75 | start 2.232 cm 135.9 deg -> end 0.254 cm 16.0 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  18 Insert   try 0 pass steps  50 | start 1.625 cm 130.0 deg -> end 0.080 cm 8.9 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  18 Regrasp  try 0 pass steps  67 | start 4.925 cm 60.9 deg -> end 0.109 cm 9.2 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Pullout complete
+  ep  18 Pullout  try 0 pass steps  55 | start 3.885 cm 102.9 deg -> end 0.403 cm 13.4 deg
+episode  18 | FULL SUCCESS | running 11/19
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  19 Approach try 0 pass steps  40 | start 2.889 cm 62.0 deg -> end 0.070 cm 1.0 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+  ep  19 Place    try 0 FAIL steps 100 | start 3.462 cm 94.4 deg -> end 0.772 cm 36.4 deg
+  ep  19 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  19 Place    try 1 FAIL steps 100 | start 3.418 cm 94.8 deg -> end 0.769 cm 36.9 deg
+  ep  19 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  19 Place    try 2 FAIL steps 100 | start 3.476 cm 94.8 deg -> end 0.766 cm 36.8 deg
+  ep  19 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  19 Place    try 3 FAIL steps 100 | start 3.408 cm 94.9 deg -> end 0.770 cm 37.1 deg
+  ep  19 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  19 Place    try 4 FAIL steps 100 | start 3.442 cm 94.9 deg -> end 0.766 cm 36.8 deg
+  ep  19 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  19 Place    try 5 FAIL steps 100 | start 3.392 cm 94.8 deg -> end 0.770 cm 37.0 deg
+  ep  19 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  19 Place    try 6 FAIL steps 100 | start 3.487 cm 94.7 deg -> end 0.759 cm 36.2 deg
+episode  19 | failed at Place | running 11/20
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  20 Approach try 0 pass steps  52 | start 3.569 cm 78.4 deg -> end 0.071 cm 0.6 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  20 Place    try 0 pass steps  61 | start 2.820 cm 107.5 deg -> end 0.320 cm 9.4 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  20 Insert   try 0 pass steps  56 | start 1.365 cm 141.9 deg -> end 0.056 cm 9.1 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  20 Regrasp  try 0 pass steps  67 | start 5.014 cm 62.8 deg -> end 0.157 cm 8.6 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  20 Pullout  try 0 FAIL steps 100 | start 3.788 cm 121.0 deg -> end 0.895 cm 82.4 deg
+  ep  20 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  20 Pullout  try 1 FAIL steps 100 | start 3.589 cm 131.8 deg -> end 1.173 cm 129.0 deg
+  ep  20 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  20 Pullout  try 2 FAIL steps 100 | start 3.985 cm 104.5 deg -> end 0.845 cm 51.1 deg
+  ep  20 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  20 Pullout  try 3 FAIL steps 100 | start 3.563 cm 131.4 deg -> end 1.175 cm 129.3 deg
+  ep  20 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  20 Pullout  try 4 FAIL steps 100 | start 3.984 cm 106.8 deg -> end 0.845 cm 57.4 deg
+  ep  20 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  20 Pullout  try 5 FAIL steps 100 | start 3.563 cm 132.3 deg -> end 1.177 cm 129.9 deg
+  ep  20 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  20 Pullout  try 6 FAIL steps 100 | start 3.992 cm 106.6 deg -> end 0.827 cm 57.7 deg
+episode  20 | failed at Pullout | running 11/21
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  21 Approach try 0 pass steps  55 | start 3.803 cm 68.8 deg -> end 0.063 cm 2.1 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  21 Place    try 0 pass steps  60 | start 2.716 cm 101.0 deg -> end 0.265 cm 9.0 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  21 Insert   try 0 pass steps  56 | start 1.359 cm 146.6 deg -> end 0.053 cm 9.7 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  21 Regrasp  try 0 pass steps  67 | start 5.016 cm 62.6 deg -> end 0.158 cm 8.7 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  21 Pullout  try 0 FAIL steps 100 | start 3.768 cm 119.0 deg -> end 0.925 cm 70.3 deg
+  ep  21 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  21 Pullout  try 1 FAIL steps 100 | start 3.549 cm 128.7 deg -> end 1.179 cm 119.8 deg
+  ep  21 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Pullout complete
+  ep  21 Pullout  try 2 pass steps  71 | start 3.968 cm 104.9 deg -> end 0.415 cm 19.6 deg
+episode  21 | FULL SUCCESS | running 12/22
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  22 Approach try 0 pass steps  52 | start 3.577 cm 94.4 deg -> end 0.082 cm 1.9 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  22 Place    try 0 pass steps  71 | start 2.136 cm 120.3 deg -> end 0.205 cm 18.1 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  22 Insert   try 0 pass steps  53 | start 1.402 cm 131.9 deg -> end 0.091 cm 9.7 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  22 Regrasp  try 0 pass steps  67 | start 4.937 cm 58.8 deg -> end 0.118 cm 9.2 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Pullout complete
+  ep  22 Pullout  try 0 pass steps  55 | start 3.899 cm 107.7 deg -> end 0.423 cm 16.7 deg
+episode  22 | FULL SUCCESS | running 13/23
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  23 Approach try 0 pass steps  72 | start 5.186 cm 87.6 deg -> end 0.065 cm 1.4 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+  ep  23 Place    try 0 FAIL steps 100 | start 3.057 cm 116.6 deg -> end 0.753 cm 14.4 deg
+  ep  23 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Placing complete
+  ep  23 Place    try 1 pass steps  71 | start 3.039 cm 112.0 deg -> end 0.235 cm 18.4 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  23 Insert   try 0 pass steps  49 | start 1.512 cm 133.2 deg -> end 0.146 cm 8.5 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  23 Regrasp  try 0 pass steps  67 | start 4.934 cm 65.9 deg -> end 0.134 cm 10.5 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Pullout complete
+  ep  23 Pullout  try 0 pass steps  57 | start 3.872 cm 57.0 deg -> end 0.471 cm 17.2 deg
+episode  23 | FULL SUCCESS | running 14/24
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  24 Approach try 0 pass steps  67 | start 4.737 cm 66.9 deg -> end 0.069 cm 0.5 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  24 Place    try 0 pass steps  67 | start 3.292 cm 100.5 deg -> end 0.253 cm 9.1 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  24 Insert   try 0 pass steps  55 | start 1.393 cm 144.9 deg -> end 0.122 cm 8.3 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  24 Regrasp  try 0 pass steps  67 | start 4.954 cm 62.3 deg -> end 0.145 cm 9.3 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Pullout complete
+  ep  24 Pullout  try 0 pass steps  61 | start 3.803 cm 116.3 deg -> end 0.367 cm 13.3 deg
+episode  24 | FULL SUCCESS | running 15/25
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  25 Approach try 0 pass steps  38 | start 2.964 cm 75.1 deg -> end 0.066 cm 3.6 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  25 Place    try 0 pass steps  69 | start 3.156 cm 102.1 deg -> end 0.424 cm 15.4 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  25 Insert   try 0 pass steps  61 | start 1.349 cm 138.0 deg -> end 0.044 cm 10.4 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  25 Regrasp  try 0 pass steps  68 | start 5.090 cm 71.0 deg -> end 0.081 cm 8.7 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  25 Pullout  try 0 FAIL steps 100 | start 3.977 cm 123.5 deg -> end 0.671 cm 74.5 deg
+  ep  25 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  25 Pullout  try 1 FAIL steps 100 | start 3.856 cm 132.0 deg -> end 1.118 cm 105.1 deg
+  ep  25 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  25 Pullout  try 2 FAIL steps 100 | start 4.293 cm 105.2 deg -> end 0.535 cm 28.5 deg
+  ep  25 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  25 Pullout  try 3 FAIL steps 100 | start 3.858 cm 122.0 deg -> end 1.266 cm 101.0 deg
+  ep  25 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  25 Pullout  try 4 FAIL steps 100 | start 3.856 cm 135.7 deg -> end 1.187 cm 117.4 deg
+  ep  25 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  25 Pullout  try 5 FAIL steps 100 | start 3.879 cm 131.7 deg -> end 1.130 cm 105.7 deg
+  ep  25 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  25 Pullout  try 6 FAIL steps 100 | start 3.845 cm 130.5 deg -> end 1.149 cm 108.4 deg
+episode  25 | failed at Pullout | running 15/26
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  26 Approach try 0 pass steps  36 | start 3.030 cm 101.3 deg -> end 0.065 cm 3.7 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+  ep  26 Place    try 0 FAIL steps 100 | start 3.099 cm 127.4 deg -> end 0.617 cm 14.1 deg
+  ep  26 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  26 Place    try 1 FAIL steps 100 | start 3.125 cm 127.4 deg -> end 0.600 cm 13.2 deg
+  ep  26 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  26 Place    try 2 FAIL steps 100 | start 3.144 cm 127.4 deg -> end 0.608 cm 13.8 deg
+  ep  26 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  26 Place    try 3 FAIL steps 100 | start 3.089 cm 127.4 deg -> end 0.606 cm 13.9 deg
+  ep  26 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  26 Place    try 4 FAIL steps 100 | start 3.148 cm 127.4 deg -> end 0.606 cm 13.7 deg
+  ep  26 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  26 Place    try 5 FAIL steps 100 | start 3.094 cm 127.4 deg -> end 0.618 cm 14.6 deg
+  ep  26 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  26 Place    try 6 FAIL steps 100 | start 3.148 cm 127.3 deg -> end 0.605 cm 13.7 deg
+episode  26 | failed at Place | running 15/27
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  27 Approach try 0 pass steps  34 | start 3.001 cm 108.6 deg -> end 0.075 cm 9.2 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  27 Place    try 0 FAIL steps 100 | start 3.367 cm 137.4 deg -> end 0.612 cm 22.9 deg
+  ep  27 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  27 Place    try 1 FAIL steps 100 | start 3.384 cm 137.0 deg -> end 0.588 cm 23.6 deg
+  ep  27 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  27 Place    try 2 FAIL steps 100 | start 3.329 cm 137.0 deg -> end 0.613 cm 26.2 deg
+  ep  27 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  27 Place    try 3 FAIL steps 100 | start 3.329 cm 136.8 deg -> end 0.599 cm 21.8 deg
+  ep  27 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  27 Place    try 4 FAIL steps 100 | start 3.353 cm 137.1 deg -> end 0.612 cm 24.0 deg
+  ep  27 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  27 Place    try 5 FAIL steps 100 | start 3.296 cm 137.0 deg -> end 0.609 cm 21.8 deg
+  ep  27 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  27 Place    try 6 FAIL steps 100 | start 3.333 cm 137.1 deg -> end 0.608 cm 24.6 deg
+episode  27 | failed at Place | running 15/28
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  28 Approach try 0 pass steps  34 | start 2.852 cm 77.7 deg -> end 0.080 cm 4.9 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  28 Place    try 0 pass steps  75 | start 3.463 cm 104.2 deg -> end 0.367 cm 16.2 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  28 Insert   try 0 pass steps  67 | start 1.261 cm 134.7 deg -> end 0.057 cm 10.6 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  28 Regrasp  try 0 pass steps  68 | start 5.063 cm 64.6 deg -> end 0.125 cm 8.4 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  28 Pullout  try 0 FAIL steps 100 | start 3.816 cm 122.2 deg -> end 0.880 cm 84.6 deg
+  ep  28 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  28 Pullout  try 1 FAIL steps 100 | start 3.690 cm 135.8 deg -> end 1.224 cm 131.6 deg
+  ep  28 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  28 Pullout  try 2 FAIL steps 100 | start 4.092 cm 104.4 deg -> end 0.508 cm 44.4 deg
+  ep  28 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  28 Pullout  try 3 FAIL steps 100 | start 3.603 cm 138.0 deg -> end 1.179 cm 129.3 deg
+  ep  28 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  28 Pullout  try 4 FAIL steps 100 | start 4.105 cm 104.3 deg -> end 0.531 cm 45.1 deg
+  ep  28 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  28 Pullout  try 5 FAIL steps 100 | start 3.640 cm 140.0 deg -> end 1.216 cm 135.2 deg
+  ep  28 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  28 Pullout  try 6 FAIL steps 100 | start 4.065 cm 104.6 deg -> end 0.539 cm 47.6 deg
+episode  28 | failed at Pullout | running 15/29
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  29 Approach try 0 pass steps  56 | start 3.880 cm 95.8 deg -> end 0.080 cm 0.9 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  29 Place    try 0 pass steps  68 | start 2.208 cm 123.2 deg -> end 0.235 cm 17.7 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  29 Insert   try 0 pass steps  51 | start 1.378 cm 129.2 deg -> end 0.089 cm 10.1 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  29 Regrasp  try 0 pass steps  67 | start 4.960 cm 61.0 deg -> end 0.143 cm 8.9 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  29 Pullout  try 0 FAIL steps 100 | start 3.799 cm 118.0 deg -> end 0.933 cm 56.3 deg
+  ep  29 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  29 Pullout  try 1 FAIL steps 100 | start 3.563 cm 127.9 deg -> end 1.123 cm 111.9 deg
+  ep  29 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  29 Pullout  try 2 FAIL steps 100 | start 3.796 cm 105.1 deg -> end 1.012 cm 61.1 deg
+  ep  29 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  29 Pullout  try 3 FAIL steps 100 | start 3.571 cm 128.4 deg -> end 1.128 cm 114.4 deg
+  ep  29 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  29 Pullout  try 4 FAIL steps 100 | start 3.749 cm 110.4 deg -> end 0.994 cm 75.3 deg
+  ep  29 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  29 Pullout  try 5 FAIL steps 100 | start 3.840 cm 105.2 deg -> end 1.047 cm 59.8 deg
+  ep  29 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  29 Pullout  try 6 FAIL steps 100 | start 3.550 cm 122.0 deg -> end 1.143 cm 120.2 deg
+episode  29 | failed at Pullout | running 15/30
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  30 Approach try 0 pass steps  66 | start 4.595 cm 78.3 deg -> end 0.069 cm 2.4 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  30 Place    try 0 pass steps  67 | start 3.246 cm 108.6 deg -> end 0.223 cm 11.3 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  30 Insert   try 0 pass steps  53 | start 1.266 cm 143.2 deg -> end 0.098 cm 9.6 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  30 Regrasp  try 0 pass steps  67 | start 4.958 cm 62.2 deg -> end 0.134 cm 9.5 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Pullout complete
+  ep  30 Pullout  try 0 pass steps  66 | start 3.804 cm 116.5 deg -> end 0.354 cm 18.8 deg
+episode  30 | FULL SUCCESS | running 16/31
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  31 Approach try 0 pass steps  74 | start 5.274 cm 107.3 deg -> end 0.075 cm 3.8 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+  ep  31 Place    try 0 FAIL steps 100 | start 3.067 cm 139.7 deg -> end 0.607 cm 14.9 deg
+  ep  31 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  31 Place    try 1 FAIL steps 100 | start 3.191 cm 130.4 deg -> end 0.698 cm 27.9 deg
+  ep  31 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  31 Place    try 2 FAIL steps 100 | start 3.186 cm 135.7 deg -> end 0.666 cm 27.6 deg
+  ep  31 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  31 Place    try 3 FAIL steps 100 | start 3.158 cm 135.7 deg -> end 0.665 cm 27.8 deg
+  ep  31 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  31 Place    try 4 FAIL steps 100 | start 3.152 cm 135.5 deg -> end 0.668 cm 28.2 deg
+  ep  31 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  31 Place    try 5 FAIL steps 100 | start 3.171 cm 135.8 deg -> end 0.669 cm 28.3 deg
+  ep  31 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  31 Place    try 6 FAIL steps 100 | start 3.175 cm 135.4 deg -> end 0.668 cm 28.5 deg
+episode  31 | failed at Place | running 16/32
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+  ep  32 Approach try 0 FAIL steps 100 | start 3.057 cm 108.5 deg -> end 1.175 cm 11.3 deg
+episode  32 | failed at Approach | running 16/33
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  33 Approach try 0 pass steps  59 | start 4.034 cm 85.1 deg -> end 0.067 cm 2.2 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  33 Place    try 0 pass steps  61 | start 2.983 cm 113.4 deg -> end 0.328 cm 13.2 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  33 Insert   try 0 pass steps  54 | start 1.390 cm 137.7 deg -> end 0.067 cm 8.8 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  33 Regrasp  try 0 pass steps  67 | start 4.972 cm 61.3 deg -> end 0.147 cm 8.8 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  33 Pullout  try 0 FAIL steps 100 | start 3.806 cm 118.7 deg -> end 0.884 cm 64.7 deg
+  ep  33 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  33 Pullout  try 1 FAIL steps 100 | start 3.547 cm 129.3 deg -> end 1.158 cm 119.1 deg
+  ep  33 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  33 Pullout  try 2 FAIL steps 100 | start 3.922 cm 105.4 deg -> end 0.945 cm 55.9 deg
+  ep  33 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  33 Pullout  try 3 FAIL steps 100 | start 3.568 cm 128.4 deg -> end 1.129 cm 114.6 deg
+  ep  33 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  33 Pullout  try 4 FAIL steps 100 | start 3.804 cm 107.1 deg -> end 0.956 cm 69.3 deg
+  ep  33 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  33 Pullout  try 5 FAIL steps 100 | start 3.555 cm 126.7 deg -> end 1.130 cm 114.6 deg
+  ep  33 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  33 Pullout  try 6 FAIL steps 100 | start 3.876 cm 105.5 deg -> end 0.956 cm 59.5 deg
+episode  33 | failed at Pullout | running 16/34
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  34 Approach try 0 pass steps  52 | start 3.600 cm 70.6 deg -> end 0.072 cm 0.4 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  34 Place    try 0 pass steps  61 | start 2.733 cm 101.4 deg -> end 0.315 cm 8.7 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  34 Insert   try 0 pass steps  56 | start 1.347 cm 143.9 deg -> end 0.054 cm 9.5 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  34 Regrasp  try 0 pass steps  68 | start 5.021 cm 63.0 deg -> end 0.116 cm 8.6 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  34 Pullout  try 0 FAIL steps 100 | start 3.785 cm 119.2 deg -> end 0.916 cm 66.3 deg
+  ep  34 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  34 Pullout  try 1 FAIL steps 100 | start 3.551 cm 137.2 deg -> end 1.211 cm 129.0 deg
+  ep  34 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Pullout complete
+  ep  34 Pullout  try 2 pass steps  76 | start 3.997 cm 101.8 deg -> end 0.378 cm 17.5 deg
+episode  34 | FULL SUCCESS | running 17/35
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  35 Approach try 0 pass steps  49 | start 3.454 cm 95.3 deg -> end 0.065 cm 1.9 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  35 Place    try 0 pass steps  72 | start 2.421 cm 121.2 deg -> end 0.265 cm 19.8 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  35 Insert   try 0 pass steps  57 | start 1.481 cm 126.3 deg -> end 0.059 cm 10.1 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  35 Regrasp  try 0 pass steps  68 | start 5.005 cm 59.9 deg -> end 0.094 cm 7.8 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Pullout complete
+  ep  35 Pullout  try 0 pass steps  59 | start 4.043 cm 88.6 deg -> end 0.424 cm 5.1 deg
+episode  35 | FULL SUCCESS | running 18/36
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  36 Approach try 0 pass steps  47 | start 3.237 cm 92.9 deg -> end 0.072 cm 2.3 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  36 Place    try 0 pass steps  72 | start 2.633 cm 118.7 deg -> end 0.228 cm 18.2 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  36 Insert   try 0 pass steps  53 | start 1.323 cm 131.7 deg -> end 0.090 cm 10.4 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  36 Regrasp  try 0 pass steps  67 | start 4.948 cm 60.8 deg -> end 0.140 cm 9.0 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  36 Pullout  try 0 FAIL steps 100 | start 3.794 cm 117.0 deg -> end 0.976 cm 52.7 deg
+  ep  36 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  36 Pullout  try 1 FAIL steps 100 | start 3.537 cm 120.3 deg -> end 1.131 cm 113.1 deg
+  ep  36 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  36 Pullout  try 2 FAIL steps 100 | start 3.830 cm 103.1 deg -> end 1.105 cm 55.0 deg
+  ep  36 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  36 Pullout  try 3 FAIL steps 100 | start 3.525 cm 129.0 deg -> end 1.153 cm 112.3 deg
+  ep  36 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  36 Pullout  try 4 FAIL steps 100 | start 3.791 cm 102.8 deg -> end 1.090 cm 58.8 deg
+  ep  36 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  36 Pullout  try 5 FAIL steps 100 | start 3.578 cm 125.2 deg -> end 1.124 cm 105.7 deg
+  ep  36 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  36 Pullout  try 6 FAIL steps 100 | start 3.782 cm 104.4 deg -> end 1.122 cm 58.6 deg
+episode  36 | failed at Pullout | running 18/37
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  37 Approach try 0 pass steps  64 | start 4.431 cm 101.9 deg -> end 0.077 cm 2.8 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+  ep  37 Place    try 0 FAIL steps 100 | start 2.159 cm 131.7 deg -> end 0.788 cm 23.0 deg
+  ep  37 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Placing complete
+  ep  37 Place    try 1 pass steps  67 | start 2.235 cm 128.2 deg -> end 0.248 cm 18.3 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  37 Insert   try 0 pass steps  49 | start 1.512 cm 128.1 deg -> end 0.098 cm 8.7 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Regrasping complete
+  ep  37 Regrasp  try 0 pass steps  67 | start 4.946 cm 64.2 deg -> end 0.134 cm 9.7 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Pullout complete
+  ep  37 Pullout  try 0 pass steps  57 | start 3.829 cm 94.3 deg -> end 0.392 cm 1.7 deg
+episode  37 | FULL SUCCESS | running 19/38
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  38 Approach try 0 pass steps  29 | start 2.855 cm 73.6 deg -> end 0.076 cm 5.9 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  38 Place    try 0 pass steps  80 | start 3.696 cm 101.2 deg -> end 0.384 cm 20.0 deg
+  ep  38 Insert   try 0 FAIL steps 100 | start 1.233 cm 133.7 deg -> end 0.124 cm 10.4 deg
+episode  38 | failed at Insert | running 19/39
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  39 Approach try 0 pass steps  53 | start 3.662 cm 96.5 deg -> end 0.063 cm 2.6 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  39 Place    try 0 pass steps  68 | start 2.442 cm 123.2 deg -> end 0.263 cm 19.8 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  39 Insert   try 0 pass steps  53 | start 1.500 cm 126.2 deg -> end 0.056 cm 10.2 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  39 Regrasp  try 0 pass steps  68 | start 5.022 cm 65.4 deg -> end 0.111 cm 8.2 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  39 Pullout  try 0 FAIL steps 100 | start 3.817 cm 121.6 deg -> end 0.826 cm 70.7 deg
+  ep  39 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  39 Pullout  try 1 FAIL steps 100 | start 3.692 cm 133.9 deg -> end 1.185 cm 120.8 deg
+  ep  39 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  39 Pullout  try 2 FAIL steps 100 | start 4.062 cm 103.9 deg -> end 0.710 cm 39.4 deg
+  ep  39 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  39 Pullout  try 3 FAIL steps 100 | start 3.620 cm 138.8 deg -> end 1.198 cm 126.3 deg
+  ep  39 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  39 Pullout  try 4 FAIL steps 100 | start 4.039 cm 103.8 deg -> end 0.730 cm 39.5 deg
+  ep  39 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  39 Pullout  try 5 FAIL steps 100 | start 3.582 cm 137.7 deg -> end 1.167 cm 124.2 deg
+  ep  39 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  39 Pullout  try 6 FAIL steps 100 | start 4.017 cm 103.6 deg -> end 0.709 cm 39.0 deg
+episode  39 | failed at Pullout | running 19/40
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  40 Approach try 0 pass steps  51 | start 3.495 cm 96.6 deg -> end 0.071 cm 2.9 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  40 Place    try 0 pass steps  72 | start 2.312 cm 122.8 deg -> end 0.216 cm 21.4 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  40 Insert   try 0 pass steps  51 | start 1.438 cm 129.6 deg -> end 0.089 cm 9.8 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  40 Regrasp  try 0 pass steps  67 | start 4.916 cm 60.0 deg -> end 0.106 cm 9.2 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Pullout complete
+  ep  40 Pullout  try 0 pass steps  55 | start 3.894 cm 104.8 deg -> end 0.432 cm 18.1 deg
+episode  40 | FULL SUCCESS | running 20/41
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  41 Approach try 0 pass steps  64 | start 4.375 cm 88.5 deg -> end 0.075 cm 3.0 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  41 Place    try 0 pass steps  67 | start 3.061 cm 116.8 deg -> end 0.180 cm 16.3 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  41 Insert   try 0 pass steps  51 | start 1.357 cm 135.6 deg -> end 0.099 cm 9.6 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  41 Regrasp  try 0 pass steps  67 | start 4.954 cm 63.0 deg -> end 0.132 cm 9.5 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Pullout complete
+  ep  41 Pullout  try 0 pass steps  59 | start 3.846 cm 118.9 deg -> end 0.401 cm 15.1 deg
+episode  41 | FULL SUCCESS | running 21/42
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  42 Approach try 0 pass steps  74 | start 5.340 cm 58.8 deg -> end 0.072 cm 2.5 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  42 Place    try 0 pass steps  73 | start 3.995 cm 95.8 deg -> end 0.149 cm 9.0 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  42 Insert   try 0 pass steps  57 | start 1.313 cm 147.0 deg -> end 0.078 cm 8.5 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  42 Regrasp  try 0 pass steps  66 | start 4.953 cm 63.9 deg -> end 0.152 cm 9.2 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  42 Pullout  try 0 FAIL steps 100 | start 3.811 cm 119.5 deg -> end 0.969 cm 67.4 deg
+  ep  42 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  42 Pullout  try 1 FAIL steps 100 | start 3.902 cm 108.4 deg -> end 1.081 cm 67.1 deg
+  ep  42 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  42 Pullout  try 2 FAIL steps 100 | start 3.583 cm 135.8 deg -> end 1.150 cm 120.7 deg
+  ep  42 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Pullout complete
+  ep  42 Pullout  try 3 pass steps  67 | start 3.989 cm 106.6 deg -> end 0.403 cm 12.0 deg
+episode  42 | FULL SUCCESS | running 22/43
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  43 Approach try 0 pass steps  54 | start 3.705 cm 74.1 deg -> end 0.076 cm 0.4 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  43 Place    try 0 pass steps  60 | start 2.848 cm 104.4 deg -> end 0.333 cm 9.3 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  43 Insert   try 0 pass steps  56 | start 1.335 cm 142.8 deg -> end 0.058 cm 9.4 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  43 Regrasp  try 0 pass steps  68 | start 5.018 cm 62.8 deg -> end 0.114 cm 8.6 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  43 Pullout  try 0 FAIL steps 100 | start 3.780 cm 119.2 deg -> end 0.910 cm 68.4 deg
+  ep  43 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  43 Pullout  try 1 FAIL steps 100 | start 3.582 cm 129.0 deg -> end 1.201 cm 120.0 deg
+  ep  43 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  43 Pullout  try 2 FAIL steps 100 | start 4.018 cm 105.2 deg -> end 1.031 cm 46.1 deg
+  ep  43 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  43 Pullout  try 3 FAIL steps 100 | start 3.514 cm 134.8 deg -> end 1.166 cm 123.8 deg
+  ep  43 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  43 Pullout  try 4 FAIL steps 100 | start 3.912 cm 104.6 deg -> end 1.083 cm 49.3 deg
+  ep  43 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  43 Pullout  try 5 FAIL steps 100 | start 3.520 cm 135.1 deg -> end 1.181 cm 125.9 deg
+  ep  43 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  43 Pullout  try 6 FAIL steps 100 | start 3.972 cm 105.2 deg -> end 0.972 cm 50.3 deg
+episode  43 | failed at Pullout | running 22/44
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  44 Approach try 0 pass steps  47 | start 3.229 cm 102.9 deg -> end 0.072 cm 5.7 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  44 Place    try 0 pass steps  80 | start 2.601 cm 130.2 deg -> end 0.218 cm 19.9 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  44 Insert   try 0 pass steps  51 | start 1.451 cm 129.2 deg -> end 0.096 cm 9.8 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  44 Regrasp  try 0 pass steps  67 | start 4.930 cm 60.8 deg -> end 0.134 cm 9.1 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Pullout complete
+  ep  44 Pullout  try 0 pass steps  64 | start 3.797 cm 116.4 deg -> end 0.357 cm 15.4 deg
+episode  44 | FULL SUCCESS | running 23/45
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  45 Approach try 0 pass steps  61 | start 4.199 cm 102.3 deg -> end 0.074 cm 3.8 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  45 Place    try 0 pass steps  71 | start 2.239 cm 131.7 deg -> end 0.228 cm 19.4 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  45 Insert   try 0 pass steps  50 | start 1.556 cm 128.9 deg -> end 0.089 cm 8.9 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Regrasping complete
+  ep  45 Regrasp  try 0 pass steps  67 | start 4.915 cm 61.0 deg -> end 0.103 cm 9.3 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Pullout complete
+  ep  45 Pullout  try 0 pass steps  55 | start 3.876 cm 102.0 deg -> end 0.411 cm 13.3 deg
+episode  45 | FULL SUCCESS | running 24/46
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  46 Approach try 0 pass steps  76 | start 5.457 cm 105.2 deg -> end 0.076 cm 3.6 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+  ep  46 Place    try 0 FAIL steps 100 | start 3.263 cm 137.1 deg -> end 0.629 cm 11.5 deg
+  ep  46 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  46 Place    try 1 FAIL steps 100 | start 3.401 cm 129.8 deg -> end 0.693 cm 28.0 deg
+  ep  46 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  46 Place    try 2 FAIL steps 100 | start 3.398 cm 132.7 deg -> end 0.683 cm 28.3 deg
+  ep  46 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  46 Place    try 3 FAIL steps 100 | start 3.360 cm 132.6 deg -> end 0.663 cm 23.9 deg
+  ep  46 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  46 Place    try 4 FAIL steps 100 | start 3.347 cm 132.6 deg -> end 0.694 cm 29.5 deg
+  ep  46 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  46 Place    try 5 FAIL steps 100 | start 3.398 cm 132.7 deg -> end 0.684 cm 28.5 deg
+  ep  46 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  46 Place    try 6 FAIL steps 100 | start 3.363 cm 132.7 deg -> end 0.682 cm 27.8 deg
+episode  46 | failed at Place | running 24/47
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  47 Approach try 0 pass steps  30 | start 2.790 cm 67.5 deg -> end 0.079 cm 4.2 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  47 Place    try 0 pass steps  75 | start 3.784 cm 97.9 deg -> end 0.423 cm 13.8 deg
+  ep  47 Insert   try 0 FAIL steps 100 | start 1.264 cm 141.5 deg -> end 0.120 cm 10.2 deg
+episode  47 | failed at Insert | running 24/48
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  48 Approach try 0 pass steps  72 | start 5.172 cm 107.2 deg -> end 0.069 cm 2.9 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+  ep  48 Place    try 0 FAIL steps 100 | start 2.701 cm 140.5 deg -> end 0.582 cm 26.3 deg
+  ep  48 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  48 Place    try 1 FAIL steps 100 | start 2.733 cm 122.2 deg -> end 0.768 cm 12.0 deg
+  ep  48 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  48 Place    try 2 FAIL steps 100 | start 2.608 cm 137.5 deg -> end 0.634 cm 13.7 deg
+  ep  48 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  48 Place    try 3 FAIL steps 100 | start 2.716 cm 123.0 deg -> end 0.765 cm 11.5 deg
+  ep  48 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  48 Place    try 4 FAIL steps 100 | start 2.657 cm 137.4 deg -> end 0.634 cm 13.6 deg
+  ep  48 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  48 Place    try 5 FAIL steps 100 | start 2.708 cm 122.6 deg -> end 0.766 cm 11.3 deg
+  ep  48 rewind: Place failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  48 Place    try 6 FAIL steps 100 | start 2.632 cm 137.5 deg -> end 0.634 cm 13.8 deg
+episode  48 | failed at Place | running 24/49
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Releasing Grasped Object
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/CameraFrame command
+reset!!!
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+Grasping complete
+  ep  49 Approach try 0 pass steps  36 | start 2.901 cm 89.0 deg -> end 0.068 cm 2.0 deg
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Placing complete
+  ep  49 Place    try 0 pass steps  79 | start 3.249 cm 113.7 deg -> end 0.281 cm 19.3 deg
+Inserting complete
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  49 Insert   try 0 pass steps  65 | start 1.282 cm 130.6 deg -> end 0.069 cm 10.7 deg
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Watch Dog Expired, Resetting /ambf/env/phantom/Needle command
+Releasing Grasped Object
+Regrasping complete
+  ep  49 Regrasp  try 0 pass steps  68 | start 5.015 cm 58.2 deg -> end 0.104 cm 8.2 deg
+Watch Dog Expired, Resetting /ambf/env/psm2/baselinksimple command
+  ep  49 Pullout  try 0 FAIL steps 100 | start 3.936 cm 106.8 deg -> end 1.048 cm 63.7 deg
+  ep  49 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+  ep  49 Pullout  try 1 FAIL steps 100 | start 3.831 cm 129.5 deg -> end 1.255 cm 119.1 deg
+  ep  49 rewind: Pullout failed, arm back to its start pose, try again
+Watch Dog Expired, Resetting /ambf/env/psm1/baselinksimple command
+Pullout complete
+  ep  49 Pullout  try 2 pass steps  78 | start 4.151 cm 99.2 deg -> end 0.379 cm 18.7 deg
+episode  49 | FULL SUCCESS | running 25/50
+
+SUMMARY
+{
+  "algo": "TD3_BC",
+  "episodes": 50,
+  "first_episode": 0,
+  "seed": 43,
+  "limits": "paper",
+  "limits_cm_rad": [
+    0.10000000149011612,
+    0.1745299994945526,
+    0.5,
+    0.1745299994945526,
+    0.5,
+    0.1745299994945526,
+    0.20000000298023224,
+    0.26179999113082886,
+    0.5,
+    0.3490700125694275
+  ],
+  "step_source": "authors",
+  "max_steps_per_stage": 300,
+  "retries": 0,
+  "attempts_used": 0,
+  "backup": 0,
+  "backups_used": 0,
+  "rewind": 6,
+  "rewinds_used": 146,
+  "try_steps": 100,
+  "rewind_noise_mm": 0.5,
+  "prealign_deg": null,
+  "prealign_stages": null,
+  "prealigns_used": 0,
+  "model_overrides": {
+    "Place": "/home/manjunath/projects/SurgicAI/RL/Evaluation_model/Place/TD3_HER_BC/final_model.zip",
+    "Pullout": "/home/manjunath/projects/SurgicAI/RL/Evaluation_model/Pullout/TD3_HER_BC/final_model.zip"
+  },
+  "full_successes": 25,
+  "full_success_rate": 0.5,
+  "wilson95": [
+    0.366,
+    0.634
+  ],
+  "per_stage": {
+    "Approach": {
+      "reached": 50,
+      "passed": 49,
+      "rate_if_reached": 0.98
+    },
+    "Place": {
+      "reached": 49,
+      "passed": 40,
+      "rate_if_reached": 0.816
+    },
+    "Insert": {
+      "reached": 40,
+      "passed": 37,
+      "rate_if_reached": 0.925
+    },
+    "Regrasp": {
+      "reached": 37,
+      "passed": 37,
+      "rate_if_reached": 1.0
+    },
+    "Pullout": {
+      "reached": 37,
+      "passed": 25,
+      "rate_if_reached": 0.676
+    }
+  },
+  "seconds": 1448.9,
+  "note": "fixed stage order, shipped single-seed checkpoints; the paper's 0.52 used a learned stage chooser"
+}
+
+logs: /home/manjunath/projects/suturing-project/results/chain_TD3_BC_paper_rewind6_seed43_20261201_145515.jsonl and /home/manjunath/projects/suturing-project/results/chain_TD3_BC_paper_rewind6_seed43_20261201_145515.summary.json
+terminate called without an active exception
