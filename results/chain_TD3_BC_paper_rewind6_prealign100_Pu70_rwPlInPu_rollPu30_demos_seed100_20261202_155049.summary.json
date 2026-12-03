@@ -1,0 +1,87 @@
+{
+  "algo": "TD3_BC",
+  "episodes": 50,
+  "first_episode": 0,
+  "seed": 100,
+  "limits": "paper",
+  "limits_cm_rad": [
+    0.10000000149011612,
+    0.1745299994945526,
+    0.5,
+    0.1745299994945526,
+    0.5,
+    0.1745299994945526,
+    0.20000000298023224,
+    0.26179999113082886,
+    0.5,
+    0.3490700125694275
+  ],
+  "step_source": "authors",
+  "max_steps_per_stage": 300,
+  "retries": 0,
+  "attempts_used": 0,
+  "backup": 0,
+  "backups_used": 0,
+  "rewind": 6,
+  "rewinds_used": 36,
+  "try_steps": 100,
+  "rewind_noise_mm": 0.5,
+  "prealign_deg": 100.0,
+  "prealign_stages": "Place,Pullout",
+  "prealigns_used": 82,
+  "prealign_deg_per_stage": {
+    "Place": 100.0,
+    "Pullout": 70.0
+  },
+  "rewind_stages": [
+    "Place",
+    "Insert",
+    "Pullout"
+  ],
+  "roll_align": [
+    "Pullout"
+  ],
+  "roll_max_deg": 30.0,
+  "refresh_goal": null,
+  "stage_steps": null,
+  "record_demos": true,
+  "model_overrides": {
+    "Place": "/home/manjunath/projects/SurgicAI/RL/Evaluation_model/Place/TD3_HER_BC/final_model.zip",
+    "Pullout": "/home/manjunath/projects/SurgicAI/RL/Evaluation_model/Pullout/TD3_HER_BC/final_model.zip"
+  },
+  "full_successes": 43,
+  "full_success_rate": 0.86,
+  "wilson95": [
+    0.738,
+    0.93
+  ],
+  "per_stage": {
+    "Approach": {
+      "reached": 50,
+      "passed": 49,
+      "rate_if_reached": 0.98
+    },
+    "Place": {
+      "reached": 49,
+      "passed": 47,
+      "rate_if_reached": 0.959
+    },
+    "Insert": {
+      "reached": 47,
+      "passed": 43,
+      "rate_if_reached": 0.915
+    },
+    "Regrasp": {
+      "reached": 43,
+      "passed": 43,
+      "rate_if_reached": 1.0
+    },
+    "Pullout": {
+      "reached": 43,
+      "passed": 43,
+      "rate_if_reached": 1.0
+    }
+  },
+  "seconds": 1006.7,
+  "note": "fixed stage order, shipped single-seed checkpoints; the paper's 0.52 used a learned stage chooser"
+}

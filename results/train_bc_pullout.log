@@ -1,0 +1,31 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/save_util.py:166: UserWarning: Could not deserialize object lr_schedule. Consider using `custom_objects` argument to replace this object.
+Exception: code() argument 13 must be str, not int
+  warnings.warn(
+/home/manjunath/venv_surgicai/lib/python3.12/site-packages/stable_baselines3/common/save_util.py:166: UserWarning: Could not deserialize object demo_data. Consider using `custom_objects` argument to replace this object.
+Exception: Attempting to deserialize object on a CUDA device but torch.cuda.is_available() is False. If you are running on a CPU-only machine, please use torch.load with map_location=torch.device('cpu') to map your storages to the CPU.
+  warnings.warn(
+/home/manjunath/projects/suturing-project/experiments/train_bc_pullout.py:170: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  total += float(loss) * len(idx)
+demo lines 185, episodes 178, strict-pass episodes 123, kept steps 10581 (turn 5166, pull 5415)
+train 105 episodes / 9039 steps, validation 18 episodes / 1542 steps
+before training: validation MSE 0.1751
+epoch    1 | train MSE 0.0459 | validation MSE 0.0233 | best 0.0233
+epoch   25 | train MSE 0.0054 | validation MSE 0.0060 | best 0.0055
+epoch   50 | train MSE 0.0043 | validation MSE 0.0048 | best 0.0045
+epoch   75 | train MSE 0.0040 | validation MSE 0.0047 | best 0.0042
+epoch  100 | train MSE 0.0040 | validation MSE 0.0040 | best 0.0040
+epoch  125 | train MSE 0.0039 | validation MSE 0.0040 | best 0.0040
+epoch  150 | train MSE 0.0036 | validation MSE 0.0041 | best 0.0037
+epoch  175 | train MSE 0.0036 | validation MSE 0.0041 | best 0.0037
+epoch  200 | train MSE 0.0034 | validation MSE 0.0036 | best 0.0036
+epoch  225 | train MSE 0.0036 | validation MSE 0.0040 | best 0.0036
+epoch  250 | train MSE 0.0033 | validation MSE 0.0037 | best 0.0035
+epoch  275 | train MSE 0.0039 | validation MSE 0.0043 | best 0.0035
+epoch  300 | train MSE 0.0034 | validation MSE 0.0053 | best 0.0035
+
+saved /home/manjunath/projects/suturing-project/results/bc/Pullout_BC_20261202_172137/final_model.zip  (best validation MSE 0.0035, 1399 s)
