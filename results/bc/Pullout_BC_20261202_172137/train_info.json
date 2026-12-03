@@ -1,0 +1,14 @@
+{
+  "demos": [
+    "../results/demos/*.demos.jsonl"
+  ],
+  "strict_episodes": 123,
+  "train_steps": 9039,
+  "val_steps": 1542,
+  "best_val_mse": 0.0034864372573792934,
+  "epochs": 300,
+  "lr": 0.0003,
+  "init": "/home/manjunath/projects/SurgicAI/RL/Evaluation_model/Pullout/TD3_HER_BC/final_model.zip",
+  "keep_turn_from_failed": true,
+  "seconds": 1399.2
+}
